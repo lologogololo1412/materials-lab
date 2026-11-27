@@ -1,0 +1,2319 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f7f4"><meta name="description" content="材料科学基础互动实验。观察铁碳合金的冷却组织，旋转金属晶胞，逐帧研究位错的运动。"><title>铁碳相图实验台 · 材科实验室</title><style>:root{--paper:#f5f7f4;--panel:#fff;--ink:#172f2b;--muted:#52685f;--line:#d9e1d9;--accent:#08674f;--deep:#075840;--mint:#e4f2e9;--dark:#0b2928;--mono:'IBM Plex Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:Inter,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC',system-ui,sans-serif;font-family:var(--sans);color:var(--ink);background:var(--paper);font-synthesis:weight}
+*{box-sizing:border-box}body{margin:0;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit}button,a,input{touch-action:manipulation}a{color:inherit;text-decoration:none}button{border:0;background:transparent;color:inherit;cursor:pointer}input,textarea{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e6a446;outline-offset:3px}button:hover,a:hover{transition:background .16s,color .16s,border-color .16s}button:disabled{opacity:.55;cursor:default}button[hidden],[hidden]{display:none!important}h1,h2,h3,p{margin:0}i[data-i]{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex:none}i[data-i] svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.sr,.skip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip:focus{clip:auto;z-index:100;top:8px;left:8px;width:auto;height:auto;background:white;padding:12px}.shell:focus{outline:none}
+.top{background:#fcfdfa;border-bottom:1px solid var(--line)}.top-inner,.shell,.footer{width:min(1344px,calc(100% - clamp(36px,8vw,136px)));margin-inline:auto}.top-inner{height:72px;display:flex;align-items:center;gap:60px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:760;letter-spacing:.02em;line-height:1.18;color:#183b30;white-space:nowrap}.brand small{font:600 9px/1.2 var(--mono);letter-spacing:.19em;display:block;margin-top:4px;color:#4c6b59}.brandmark{display:grid;place-items:center;width:39px;height:39px;background:#104d3e;color:#dff6e7;border-radius:10px}.brandmark svg{width:32px;height:32px}.mainnav{display:flex;align-self:stretch;gap:27px}.mainnav a{position:relative;display:flex;align-items:center;gap:6px;color:#5c6c64;font-size:14px;font-weight:550;padding-inline:4px;white-space:nowrap}.mainnav a:hover{color:var(--accent)}.mainnav a[aria-current=page]{color:#0b634b;font-weight:710}.mainnav a[aria-current=page]:after{content:'';position:absolute;bottom:0;left:1px;right:1px;height:3px;background:#226c51;border-radius:2px 2px 0 0}.mainnav i{width:16px;height:16px}.teacher-btn,.offline-button,.plain-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #cdd9cf;border-radius:8px;background:#fcfdfb;color:#294e3f;font-weight:620;padding:8px 14px;white-space:nowrap}.teacher-btn{margin-left:auto}.teacher-btn:hover,.offline-button:hover,.plain-button:hover{background:#e8f1e9;border-color:#9ab9a6}.teacher-btn[aria-pressed=true]{background:var(--deep);color:white}.shell{padding-bottom:30px;min-height:calc(100vh - 162px)}.intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:31px 0 24px}.eyebrow,.mini-label{display:flex;align-items:center;gap:8px;color:#557164;font-size:12px;font-weight:620;letter-spacing:.045em}.eyeline{width:23px;height:2px;background:#4d8e72;border-radius:2px}.eyebrow b,.footer b{font-weight:400;color:#a2b2a6;margin-inline:1px}.intro h1{font-size:clamp(34px,3.25vw,48px);letter-spacing:-.048em;line-height:1.25;font-weight:740;margin:7px 0 5px}.intro p{color:#627369;font-size:14px;letter-spacing:.02em}.offline-button{align-self:flex-end;margin-bottom:3px;background:transparent}.offline-button i,.plain-button i{width:16px;height:16px}
+.alloy-card{border:1px solid var(--line);background:var(--panel);border-radius:13px;display:flex;gap:22px;align-items:center;padding:15px 20px;margin-bottom:19px}.manual-c{min-width:220px;border-right:1px solid var(--line);padding-right:22px;flex:0 0 24%}.mini-label{font-size:12px;letter-spacing:.04em}.mini-label i{width:15px;height:15px}.carbon-value{display:flex;align-items:center;gap:5px;margin-top:3px}.carbon-value input[type=number]{width:4.15ch;font:600 26px/1.3 var(--mono);border:0;border-bottom:1px dashed #a7b8ab;background:transparent;color:#134939;padding:0;border-radius:0}.carbon-value>span{font:11px var(--mono);white-space:nowrap;color:#677b6e}.carbon-value input[type=range]{margin-left:9px;min-width:40px;width:100%}.preset-block{min-width:0;flex:1}.presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:5px}.presets button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#f6f8f5;padding:5px 4px;border-radius:6px;border:1px solid #e5eae4;line-height:1.38;color:#3d564a;font-size:12px;font-weight:570;white-space:nowrap}.presets button small{font:10.5px/1.35 var(--mono);color:#687b6f}.presets button:hover{background:#e8f1e9}.presets button[aria-pressed=true]{border-color:#6e9f88;background:#e2f0e6;color:#12583d}.presets button[aria-pressed=true] small{color:#276d4f}
+.bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(282px,1fr);gap:18px;align-items:stretch}.sim-card,.micro-card,.reading,.path-card,.understanding,.sheet,.plateau{border:1px solid var(--line);border-radius:14px;background:var(--panel)}.sim-card{overflow:hidden;background:white;display:flex;flex-direction:column}.visual{flex:1;position:relative;isolation:isolate;color:#e0f6e9;background:radial-gradient(ellipse at 40% 50%,#153b38 0,#0d302f 55%,#092927 100%);display:flex;flex-direction:column;overflow:hidden}.visual:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.25;background-image:radial-gradient(#4d7b6c .6px,transparent .8px);background-size:13px 13px}.visual-head{display:flex;align-items:center;justify-content:space-between;padding:17px 23px 0;flex:none;gap:9px}.visual-kicker{display:flex;align-items:center;gap:7px;color:#a4c5b7;font-size:10.5px;font-weight:550;letter-spacing:.12em}.visual-kicker>span{width:6px;height:6px;border-radius:50%;background:#86d4ae;box-shadow:0 0 7px #71ceac66}.visual-head h2{margin-top:1px;font-size:clamp(20px,1.7vw,26px);letter-spacing:.01em;font-weight:640;line-height:1.25}.graph-tools{display:flex;gap:7px;align-self:flex-start}.graph-tools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 8px;border:1px solid #4a6960;border-radius:6px;color:#c4dccf;background:#1740358c;font-size:11px;height:30px}.graph-tools button:hover,.graph-tools button[aria-pressed=true]{background:#2a554b;color:white}.graph-tools i{width:14px;height:14px}.graph-tools .scene-size{width:30px;padding:0}.visual #scene-wrap{position:relative;min-height:200px;height:clamp(212px,18.1vw,278px);margin:0 9px 0 1px;flex:1}.visual canvas,.micro-stage canvas{display:block;width:100%;height:100%;touch-action:none}#scene{cursor:crosshair;position:absolute;inset:0}.scene-legend{display:flex;padding:0 24px 13px;align-items:center;gap:18px;color:#c1d8c9;font-size:10.5px}.scene-legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}.scene-legend b{width:19px;border-top:2px solid #a5d5b4}.scene-legend .path-key{border:0;height:2px;background:repeating-linear-gradient(90deg,#f3bd6d 0 5px,transparent 5px 8px)}.scene-legend .tie-key{border:0;height:2px;background:repeating-linear-gradient(90deg,#9acfe0 0 2px,transparent 2px 5px)}.scene-legend small{font-size:10px;color:#a9c3b6;margin-left:auto}.transport{display:flex;align-items:center;gap:15px;padding:12px 17px;background:white;min-height:58px;flex:none}.play-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-radius:7px;padding:8px 14px;background:#0c624b;color:#fff;font-weight:640;font-size:13px}.play-btn:hover{background:#084c39}.play-btn i{width:14px;height:14px}.play-btn svg{fill:currentColor!important}.timeline{display:flex;align-items:center;gap:11px;flex:1;min-width:15px}.timeline label{white-space:nowrap;color:#5c7065;font-size:12px}.timeline input{width:100%}input[type=range]{--fill:0%;appearance:none;-webkit-appearance:none;height:5px;background:linear-gradient(90deg,#387f61 0 var(--fill),#dce7dc var(--fill) 100%);border-radius:8px;cursor:pointer;margin:9px 0;accent-color:var(--accent)}input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #297b5b;box-shadow:0 0 0 1px #347c5c22}input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #297b5b}.speed,.icon-button{color:#456454;display:grid;place-items:center;height:29px;min-width:29px;border:1px solid #dde5dc;border-radius:6px}.speed{font:600 12px var(--mono);padding-inline:6px}.icon-button{border-color:transparent}.icon-button i{width:16px;height:16px}.speed:hover,.icon-button:hover{background:#ebf2ec}
+.micro-card{padding:16px 18px 15px;display:flex;flex-direction:column;min-width:0}.micro-head,.micro-head>div,.card-heading,.analysis-heading{display:flex;align-items:center}.micro-head,.analysis-heading{justify-content:space-between;gap:10px}.micro-head>div,.card-heading{gap:9px}.small-icon{display:inline-grid;width:29px;height:29px;place-items:center;color:#317453;background:#e9f3eb;border-radius:7px;flex:none}.small-icon i{width:17px;height:17px}.small-icon.sand{color:#92672f;background:#f6f0e1}.micro-head h2,.card-heading h3{font-size:17px;font-weight:675;letter-spacing:-.02em}.subtle-tag{color:#68776b;font-size:11px;background:#f1f4ef;padding:2px 8px;border-radius:5px;border:1px solid #e4e9e0}.micro-stage{width:100%;position:relative;height:clamp(150px,12.2vw,198px);min-height:120px;border-radius:8px;overflow:hidden;background:#153334;margin-top:12px;isolation:isolate;flex:1}.micro-stage canvas{position:absolute;inset:0;touch-action:auto}.micro-corners{position:absolute;inset:10px;opacity:.6;pointer-events:none;background:linear-gradient(#d5e7cc,#d5e7cc) top left/9px 1px no-repeat,linear-gradient(#d5e7cc,#d5e7cc) top left/1px 9px no-repeat,linear-gradient(#d5e7cc,#d5e7cc) top right/9px 1px no-repeat,linear-gradient(#d5e7cc,#d5e7cc) top right/1px 9px no-repeat,linear-gradient(#d5e7cc,#d5e7cc) bottom left/9px 1px no-repeat,linear-gradient(#d5e7cc,#d5e7cc) bottom left/1px 9px no-repeat,linear-gradient(#d5e7cc,#d5e7cc) bottom right/9px 1px no-repeat,linear-gradient(#d5e7cc,#d5e7cc) bottom right/1px 9px no-repeat}.micro-stamp{position:absolute;bottom:13px;left:15px;border:1px solid #a4bd9e75;border-radius:4px;padding:1px 7px;color:#ecf4db;background:#1b342ce8;display:flex;align-items:center;gap:5px;font:550 10px/1.7 var(--mono)}.micro-stamp b{width:5px;height:5px;border-radius:50%;background:#b6d7a5}.temp-field{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0 5px;border-bottom:1px solid #e2e8e0}.temp-field label{display:flex;align-items:center;gap:7px;color:#607567;font-size:12px;font-weight:600}.temp-field label i{width:15px;height:15px}.temp-field>div{display:flex;align-items:baseline;gap:4px}.temp-field input{font:600 25px/1.2 var(--mono);width:6ch;text-align:right;max-width:130px;padding:0;background:transparent;border:0;border-radius:0;color:#203f33;border-bottom:1px dashed #c1ccbd}.temp-field b{font:500 13px var(--mono);color:#63806b}.micro-caption{padding-top:7px}.micro-caption h3{font-size:14px;font-weight:700}.micro-caption p{font-size:12px;line-height:1.6;color:#5c6b62;margin-top:2px;min-height:1.6em}
+.analysis-heading{margin:25px 0 12px}.analysis-heading .eyebrow{font-size:10.5px}.analysis-heading .eyeline{width:16px}.analysis-heading h2{font-size:25px;letter-spacing:-.045em;margin-top:2px}.plain-button{font-size:12px;padding:7px 11px}.readings{display:grid;grid-template-columns:1fr 1fr;gap:17px}.reading,.path-card,.sheet{padding:17px 20px}.card-heading>span:last-child:not(.small-icon){margin-left:auto;color:#6b7c71;font-size:11px}.massbar{display:flex;border-radius:4px;overflow:hidden;height:8px;background:#e5eae3;margin:13px 0 8px}.massbar>span{height:100%;min-width:0}.mass-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:0}.mass-table th{font-weight:450;color:#66796b;font-size:11px;white-space:nowrap}.mass-table th,.mass-table td{text-align:right;padding:3px 0 3px 5px}.mass-table th:first-child,.mass-table td:first-child{text-align:left;padding-left:0}.mass-table td:not(:first-child){font:550 13px var(--mono);color:#2b4636}.mass-table td small{font-size:10px;color:#68806e}.dot{width:8px;height:8px;display:inline-block;vertical-align:middle;border-radius:2px;margin-right:6px}.mass-table .sym{font:500 11px var(--mono);color:#607767;margin-left:5px}.path-card,.understanding{margin-top:16px}.path-card .card-heading{margin-bottom:13px}#events{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:7px}.event{border:1px solid #dde6dc;border-radius:7px;padding:9px 10px;text-align:left;display:flex;flex-direction:column;color:#425e4f;gap:3px;min-height:68px}.event:hover,.event.active{border-color:#79a88a;background:#edf5eb}.event .et{font:600 13px var(--mono);color:#23634d}.event .et small{font:10px var(--sans);color:#637b68;margin-left:6px}.event strong{font-size:12px}.event .ef{font-size:11px;line-height:1.4;color:#5f7568}.understanding{font-size:13px;overflow:hidden}.understanding summary{font-weight:630;display:flex;align-items:center;gap:9px;padding:13px 18px;cursor:pointer;list-style:none}.understanding summary::-webkit-details-marker{display:none}.understanding summary i:last-child{margin-left:auto}.understanding[open] summary i:last-child{transform:rotate(180deg)}#equation{padding:0 19px 16px;color:#4a6052;line-height:1.8}.formula{font-family:var(--mono);color:#295943}.plateau{display:flex;align-items:center;gap:16px;margin-top:13px;padding:12px 16px;background:#fff9ed;border-color:#e8d5ac}.plateau strong{color:#76582b}.plateau p,.plateau label{font-size:12px;color:#725d3d}.plateau label{margin-left:auto;white-space:nowrap}.plateau input{width:min(25%,210px)}.plateau output{min-width:55px;font:600 14px var(--mono);text-align:right}
+.sheet{margin:0 0 15px}.sheet h2{font-size:20px;margin:0 0 8px}.sheet h3{font-size:15px;margin:0 0 4px}.sheet p,.sheet li{color:#4c6354;line-height:1.85}.sheet ul,.sheet ol{margin:7px 0;padding-left:22px}.sheet a:not(.plain-button){color:var(--accent);text-decoration:underline;text-underline-offset:3px}.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.guide-grid .sheet{margin:0}.guide-grid+.sheet{margin-top:15px}.guide-table{width:100%;border-collapse:collapse;font-size:13px}.guide-table td,.guide-table th{text-align:left;border-bottom:1px solid var(--line);padding:8px 5px}.guide-table td:first-child,.guide-table th{white-space:nowrap}.guide-table tr:last-child td{border-bottom:none}.record-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;color:#5c7064}.record-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.record-row strong{display:block}.record-row p{font-size:13px}.record-row textarea{border:1px solid var(--line);padding:7px 9px;border-radius:6px;width:100%;resize:vertical;min-height:44px;margin-top:7px}.record-row .buttons{display:flex;align-items:flex-start;gap:6px}.empty{display:grid;place-items:center;text-align:center;padding:35px}.empty .small-icon{margin-bottom:10px}.empty .plain-button{margin-top:16px}.teacher-strip{display:flex;align-items:center;gap:12px;background:#e8f2e9;border:1px solid #c4d9c7;border-radius:10px;padding:12px 16px;margin:0 0 15px}.teacher-strip>div{flex:1}.teacher-strip p{font-size:13px;line-height:1.65}.teacher-strip small{color:#506e58}.teacher-strip .plain-button{background:white}.answer{color:#295f48;font-weight:600}.footer{border-top:1px solid var(--line);min-height:68px;display:flex;align-items:center;gap:18px;color:#718277;font-size:11px}.footer>span:first-child,.footer a{display:inline-flex;align-items:center;gap:5px}.footer a{margin-left:auto}.footer i{width:14px;height:14px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,12px);background:#143b2e;color:white;opacity:0;pointer-events:none;transition:.16s;border-radius:7px;padding:9px 15px;font-size:13px;max-width:90vw;z-index:100}.toast.visible{opacity:1;transform:translate(-50%,0)}body.expanded{overflow:hidden}body.expanded .bench{position:fixed;inset:0;z-index:60;background:var(--paper);padding:clamp(8px,2vw,27px);grid-template-columns:minmax(0,2fr) minmax(250px,1fr);align-content:stretch}body.expanded .visual #scene-wrap{height:auto}body.expanded .micro-stage{max-height:none}.presenting .mass-table{font-size:15px}.presenting .mass-table td:not(:first-child){font-size:15px}.presenting .micro-caption p{font-size:14px}
+@media(min-width:1550px){.intro{padding-top:37px;padding-bottom:28px}.bench{grid-template-columns:1.85fr 1fr}.visual #scene-wrap{height:275px}}
+@media(max-width:1050px){.top-inner{gap:35px}.top-inner,.shell,.footer{width:calc(100% - 44px)}.alloy-card{gap:13px;padding:12px 14px}.manual-c{min-width:176px;flex-basis:21%;padding-right:13px}.presets{gap:4px}.bench{gap:12px;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr)}.micro-card{padding:13px}.scene-legend{gap:11px;padding-inline:15px}.scene-legend small{display:none}.visual-head{padding-inline:17px}.transport{padding:10px 12px;gap:9px}.timeline label{display:none}.micro-head h2{font-size:16px}.reading{padding:15px}.visual #scene-wrap{height:220px}.presets button{font-size:11px}}
+@media(max-width:750px){.top-inner,.shell,.footer{width:calc(100% - 32px)}.top-inner{height:58px;gap:16px}.brand{font-size:16px;gap:7px}.brandmark{width:32px;height:32px;border-radius:8px}.brandmark svg{width:28px;height:28px}.brand small{font-size:8px}.mainnav{gap:10px}.mainnav a{font-size:12px;padding-inline:1px}.mainnav i{display:none}.teacher-btn{font-size:12px;padding:6px 9px}.teacher-btn i{width:15px;height:15px}.intro{padding:23px 0 18px}.intro h1{font-size:34px}.intro p{font-size:13px}.eyebrow{font-size:11px}.alloy-card{align-items:stretch;gap:10px}.manual-c{flex-basis:22%;min-width:132px}.carbon-value{flex-wrap:wrap;gap:3px}.carbon-value input[type=number]{font-size:23px}.carbon-value input[type=range]{flex:0 0 100%;margin:5px 0 0;height:3px}.presets{grid-template-columns:repeat(3,1fr)}.presets button{flex-direction:row;gap:3px}.bench{grid-template-columns:minmax(0,1.4fr) minmax(218px,1fr)}.micro-stage{height:140px}.visual #scene-wrap{height:214px}.visual-head{padding:12px 12px 0}.visual-head h2{font-size:20px}.scene-legend{gap:8px;font-size:9px}.scene-legend b{width:13px}.graph-tools{gap:4px}.graph-tools button{height:26px}.graph-tools button span{display:none}.graph-tools .scene-size{width:26px}.play-btn{padding:7px 9px}.micro-head>div{gap:5px}.micro-card{padding:10px}.micro-head .small-icon{width:24px;height:24px}.micro-caption p{font-size:11px}.readings{gap:10px}.reading{padding:12px}.card-heading{gap:6px}.card-heading h3{font-size:15px}.analysis-heading{margin-top:18px}}
+@media(max-width:615px){.top-inner{display:grid;height:auto;grid-template-columns:1fr auto;gap:0;padding-top:9px}.mainnav{grid-row:2;grid-column:1/-1;gap:20px;padding-top:7px}.mainnav a{padding:5px 2px 8px;font-size:12px}.mainnav i{display:inline-flex;width:14px;height:14px}.teacher-btn{grid-row:1;grid-column:2}.intro{align-items:flex-end;position:relative}.intro h1{font-size:31px}.intro p{margin-top:3px;font-size:12px;max-width:29em}.offline-button{position:absolute;right:0;top:22px;font-size:11px;gap:5px;padding:5px 8px;margin:0}.offline-button i{width:13px;height:13px}.eyeline{width:16px}.alloy-card{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}.manual-c{display:flex;align-items:center;gap:11px;border-right:0;padding:0}.carbon-value{flex:1;flex-wrap:nowrap;margin:0}.carbon-value input[type=range]{flex:1;min-width:24px;margin:0 0 0 8px}.mini-label{font-size:11px}.preset-block>.mini-label{display:none}.presets{margin:0;gap:4px}.presets button{padding:4px 2px}.bench{grid-template-columns:1fr;gap:10px}.visual-head{padding:13px 15px 0}.visual #scene-wrap{height:210px}.scene-legend{padding-bottom:10px}.scene-legend small{display:block;font-size:9px}.graph-tools button span{display:inline}.micro-card{padding:12px;display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);grid-template-rows:auto auto;gap:8px 12px}.micro-head{grid-column:1/-1}.micro-stage{height:131px;min-height:0;margin-top:0;grid-column:1}.micro-info{align-self:center}.temp-field{padding-top:0;align-items:flex-start;flex-direction:column;gap:0}.temp-field input{text-align:left;width:auto;max-width:5.6ch;font-size:23px}.temp-field b{font-size:12px}.micro-caption{padding-top:4px}.micro-caption h3{font-size:13px}.readings,.guide-grid{grid-template-columns:1fr}.card-heading h3{font-size:16px}.analysis-heading h2{font-size:23px}.reading,.sheet,.path-card{padding:13px}.mass-table{font-size:13px}.plateau{flex-wrap:wrap;gap:5px 8px}.plateau>div{width:100%}.plateau label{margin:0}.plateau input{flex:1}.plateau output{font-size:12px}.teacher-strip{flex-wrap:wrap;padding:10px;gap:7px}.teacher-strip>div{flex-basis:calc(100% - 42px)}.teacher-strip .plain-button{padding:4px 7px;font-size:11px}body.expanded .bench{overflow-y:auto;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(300px,1fr) auto}body.expanded .micro-card{height:auto}body.expanded .micro-stage{height:110px}.record-row{grid-template-columns:1fr}.record-actions{align-items:flex-start}.footer{gap:10px;font-size:10px}.footer span:nth-child(2){display:none}.understanding summary{padding:12px}.guide-table{font-size:11px}}
+@media(max-width:365px){.top-inner,.shell,.footer{width:calc(100% - 22px)}.presets button small{font-size:9px}.scene-legend small{display:none}.transport{gap:6px}.offline-button{top:17px}.micro-card{column-gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+.mask-readings .readout{color:transparent!important;background:repeating-linear-gradient(135deg,#eef3eb 0 4px,#f7faf5 4px 8px);background-clip:content-box;user-select:none}.mask-readings .readout small,.mask-readings #equation{visibility:hidden}.mask-readings .massbar{opacity:.2}.carbon-value input[type=number]{width:5.2ch;flex:none}
+@media(min-width:751px){.visual #scene-wrap{min-height:clamp(225px,18.2vw,276px)}.presenting .visual #scene-wrap{min-height:clamp(300px,27vw,430px)}}
+
+.cx-types { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 18px; }
+.cx-type,.cx-model-card,.cx-aside,.cx-explore { background:#fff; border:1px solid var(--line); border-radius:14px; }
+.cx-type { display:flex; align-items:center; text-align:left; padding:8px 16px; gap:13px; min-height:65px; }
+.cx-type canvas { width:49px; height:43px; flex:none; }
+.cx-type strong,.cx-type small { display:block; }
+.cx-type strong { font:650 18px/1.35 var(--mono); letter-spacing:.02em; }
+.cx-type small { font-size:13px; color:#4b6657; }
+.cx-indicator { margin-left:auto; border-radius:50%; width:13px; height:13px; border:1px solid #bacbbf; flex:none; }
+.cx-type[aria-pressed=true] { background:#e9f3e9; border-color:#79a087; }
+.cx-type[aria-pressed=true] .cx-indicator { border:4px solid #468367; background:#fff; }
+.cx-type:hover { background:#f0f5ef; }
+.cx-workbench { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr); gap:17px; }
+.cx-model-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; }
+.cx-dark { display:flex; flex:1; flex-direction:column; position:relative; isolation:isolate; color:#e8f5e9; background:radial-gradient(ellipse at 47% 49%,#1c453d,#103632 56%,#0a2928); }
+.cx-dark::before { content:''; position:absolute; z-index:-1; inset:0; opacity:.26; background-image:radial-gradient(#578276 .7px,transparent .9px); background-size:12px 12px; }
+.cx-view-head { position:absolute; z-index:2; top:16px; left:20px; right:17px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; }
+.cx-view-head .graph-tools { pointer-events:auto; }
+.cx-view-head h2 { margin-top:2px; font-size:clamp(21px,1.75vw,28px); line-height:1.25; font-weight:650; }
+.cx-view-head .visual-kicker b { font-weight:540; }
+.cx-stage { position:relative; flex:1; min-height:clamp(290px,24vw,365px); }
+#cx-canvas { position:absolute; width:100%; height:100%; inset:0; display:block; cursor:grab; touch-action:none; outline-offset:-3px; }
+.cx-scene-foot,.cx-tools,.cx-zoom,.cx-heading,.cx-calchead,.cx-explore-top,.cx-pager,#cx-legend { display:flex; align-items:center; }
+.cx-scene-foot { min-height:27px; padding:1px 18px 10px; font-size:12px; line-height:1.3; color:#c3d7c9; gap:10px; justify-content:space-between; }
+#cx-legend { gap:12px; flex-wrap:wrap; }
+#cx-legend span { display:inline-flex; align-items:center; gap:5px; }
+#cx-legend b { width:7px; height:7px; border-radius:50%; }
+.cx-tools { padding:10px 15px; justify-content:space-between; gap:8px; min-height:51px; }
+.cx-segment { display:inline-flex; padding:3px; gap:2px; background:#eff3ed; border-radius:7px; align-items:center; }
+.cx-segment button { border:1px solid transparent; border-radius:5px; padding:4px 10px; color:#596e5d; font-size:13px; }
+.cx-segment button[aria-pressed=true] { color:#26593e; background:white; box-shadow:0 1px 3px #28463026; font-weight:650; }
+.cx-zoom { gap:8px; }
+.cx-zoom button,.cx-pager button { min-width:28px; height:28px; display:grid; place-items:center; padding:0 4px; border:1px solid var(--line); border-radius:5px; color:#41644e; background:#fff; }
+.cx-zoom button:hover,.cx-pager button:hover { background:#eaf2eb; }
+.cx-zoom output { font:600 12px var(--mono); min-width:36px; text-align:center; color:#4d6356; }
+.cx-zoom i { width:15px; height:15px; }.cx-zoom>span { height:16px; border-left:1px solid var(--line); }
+.cx-aside { padding:17px 18px; min-width:0; }
+.cx-heading { gap:9px; }.cx-heading h2 { font-size:18px; font-weight:680; letter-spacing:-.025em; }.cx-heading>span:last-child:not(.small-icon) { margin-left:auto; color:#607868; font-size:12px; }
+#cx-form-wrap { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:10px 0 1px; color:#5e7364; font-size:13px; }
+#cx-form .cx-segment button { font-size:13px; }
+.cx-stats { margin-top:9px; display:grid; grid-template-columns:1fr 1fr; column-gap:15px; }
+.cx-stat { text-align:left; padding:8px 0 7px; border-bottom:1px solid #dfe7de; position:relative; }
+.cx-stat span { display:block; color:#5f7366; font-size:13px; }.cx-stat strong { display:block; color:#315740; font:640 24px/1.3 var(--mono); }
+.cx-stat:hover span,.cx-stat[aria-pressed=true] span { color:#176c47; }.cx-stat[aria-pressed=true]::after { content:''; position:absolute; width:5px; height:5px; border-radius:50%; background:#77a68b; right:5px; top:12px; }
+.cx-calculator { margin-top:13px; }.cx-calchead { justify-content:space-between; gap:6px; }.cx-calchead h3 { font-size:16px; font-weight:660; }
+.cx-calchead button { font-size:12px; color:#2c694c; padding:3px 6px; border-radius:4px; text-decoration:underline; text-underline-offset:3px; }
+.cx-eq { margin:7px 0; padding:7px 10px; background:#f6f1e6; color:#634d2c; border-left:2px solid #bf9f61; font:550 16px/1.45 var(--mono); }
+.cx-lengths { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:7px; align-items:end; }
+.cx-lengths label,.cx-calc-note { font-size:12px; color:#536959; }.cx-lengths label>span { display:flex; align-items:center; background:#fbfcf8; border:1px solid var(--line); border-radius:5px; padding:2px 6px; gap:4px; }
+.cx-lengths label input { min-width:0; width:100%; padding:2px 0; font:620 15px/1.45 var(--mono); background:transparent; border:0; color:#254f38; }
+.cx-lengths small { font:11px var(--mono); color:#61766a; }.cx-lengths em,#cx-height em { font:italic 15px Georgia,serif; }.cx-equal { color:#76977d; padding:3px 0; }
+#cx-height { display:flex; justify-content:space-between; font-size:13px; color:#4d6955; padding:6px 0 0; }
+#cx-height b { font:600 14px var(--mono); }.cx-calc-note { margin-top:7px; line-height:1.6; }
+.cx-explore { margin-top:16px; padding:16px 19px; }.cx-explore-top { justify-content:space-between; gap:12px; }
+.cx-modes { display:flex; flex-wrap:wrap; gap:4px; }.cx-modes button { border:1px solid transparent; border-radius:6px; padding:5px 9px; color:#516956; font-size:14px; }
+.cx-modes button:hover { background:#f0f5ed; }.cx-modes button[aria-pressed=true] { border-color:#aecdb6; background:#eaf2e9; color:#205d3f; font-weight:640; }
+.cx-observation { display:flex; align-items:flex-start; justify-content:space-between; padding-top:12px; margin-top:12px; border-top:1px solid var(--line); gap:14px; }
+.cx-observation h3 { font-size:17px; margin-bottom:4px; }.cx-observation p { font-size:14px; line-height:1.75; color:#4d6555; }
+.cx-observation .cx-detail-line { color:#476d52; font-size:13px; margin-top:4px; }
+.cx-selection { flex:none; display:grid; justify-items:end; gap:7px; }.cx-pager { gap:5px; }.cx-pager span { min-width:74px; text-align:center; color:#4c6855; font-size:12px; }.cx-pager button { font-size:18px; }
+#cx-all-wrap { display:flex; align-items:center; gap:3px; color:#4b6d52; font-size:12px; cursor:pointer; }#cx-all { accent-color:#286f49; }
+.cx-reference .analysis-heading { margin-top:23px; }.cx-tablewrap { overflow-x:auto; }.cx-table th,.cx-table td { text-align:center; padding:8px 5px; }.cx-table th:first-child,.cx-table td:first-child,.cx-table td:last-child { text-align:left; }
+.cx-table td:last-child { font:500 13px var(--mono); }.cx-table td small { margin-left:7px; color:#5c7261; }.cx-table tr.cx-current td { background:#edf5ed; }.cx-tablewrap p { margin-top:9px; font-size:13px; }
+.cx-sources>div { padding:0 17px 14px; }.cx-sources p { color:#506958; font-size:13px; line-height:1.8; }.cx-sources a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+.crystal-mode .mainnav [data-nav=guide],.crystal-mode .mainnav [data-nav=records] { display:none; }
+.cx-masked .cx-stat strong,.cx-masked .cx-eq,.cx-masked #cx-height b,.cx-masked .cx-lengths input,.cx-masked #cx-topic,.cx-masked #cx-explanation,.cx-masked #cx-detail-line { visibility:hidden; }
+.cx-masked #cx-reference { display:none; }.cx-expanded { overflow:hidden; }.cx-expanded #cx-model-card { position:fixed; inset:0; z-index:75; border:0; border-radius:0; }.cx-expanded .cx-stage { min-height:0; }.cx-expanded .cx-tools { justify-content:center; gap:38px; }
+@media(max-width:900px) { .cx-workbench { grid-template-columns:minmax(0,1.45fr) minmax(275px,1fr); gap:11px; }.cx-type { padding:7px 11px; }.cx-explore-top { align-items:flex-start; }.cx-modes { justify-content:flex-end; }.cx-aside { padding:14px; } }
+@media(max-width:750px) { .cx-workbench { grid-template-columns:1fr; }.cx-types { gap:5px; margin-bottom:10px; }.cx-type { justify-content:center; min-height:54px; gap:4px; padding:5px 2px; border-radius:9px; }.cx-type canvas { width:31px; height:29px; }.cx-type strong { font-size:15px; }.cx-type small { font-size:12px; }.cx-indicator { display:none; }.cx-stage { min-height:275px; }.cx-view-head { top:10px; left:13px; right:12px; }.cx-view-head h2 { font-size:20px; }.cx-scene-foot { padding-inline:12px; font-size:10px; }.cx-tools { padding:6px 10px; }.cx-aside { padding:13px 15px; }.cx-stats { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }.cx-stat span { font-size:12px; }.cx-stat strong { font-size:21px; }.cx-calculator { margin-top:9px; }.cx-explore { padding:13px; }.cx-explore-top { display:block; }.cx-modes { margin-top:9px; justify-content:flex-start; gap:4px; }.cx-modes button { padding:5px 7px; font-size:13px; }.cx-observation { display:block; }.cx-selection { margin-top:9px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }.cx-table { min-width:610px; }.cx-table td small { display:block; margin-left:0; }.crystal-mode .intro h1 { font-size:clamp(27px,6.4vw,36px); }.crystal-mode .intro p { max-width:100%; padding-right:3px; }.mainnav { gap:10px; }.cx-expanded .cx-stage { min-height:0; } }
+@media(max-width:365px) { .cx-type canvas { display:none; }.cx-view-head .visual-kicker { font-size:9px; }.cx-scene-foot { font-size:9px; }.cx-stats { grid-template-columns:1fr 1fr; } }
+
+.dislocation-mode .mainnav [data-nav=guide],.dislocation-mode .mainnav [data-nav=records] {display:none}
+#dislocations-page {--dl-clay:#a85032;--dl-emerald:#146447;--dl-paper:#fafbf6;--dl-border:#d8e1d7}
+.dl-intro p {font-size:15px}
+.dl-modes {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-bottom:18px}
+.dl-modes button {display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:8px 6px;border:1px solid var(--dl-border);border-radius:9px;background:#fff;color:#3d5c4c;font-size:15px;font-weight:600;white-space:nowrap}
+.dl-modes button:hover {background:#eaf2eb}
+.dl-modes button[aria-pressed=true] {background:#195641;border-color:#195641;color:#f1fbef}
+.dl-modes svg {width:29px;height:29px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.dl-bench {display:grid;grid-template-columns:minmax(0,2.35fr) minmax(265px,1fr);align-items:start;gap:18px}
+.dl-theatre,.dl-conditions,.dl-readout {min-width:0;border-radius:14px;border:1px solid var(--dl-border);background:#fff;overflow:hidden}
+.dl-film-head {display:flex;align-items:center;justify-content:space-between;padding:14px 21px 12px;background:var(--dl-paper);gap:10px;border-bottom:1px solid #e2e9dd}
+.dl-projection {font-size:12px;color:#5f7868;font-weight:580;letter-spacing:.03em;margin-bottom:1px}
+.dl-film-head h2 {font-size:clamp(20px,2vw,27px);font-weight:680;line-height:1.4;letter-spacing:-.035em}
+.dl-figure-tools {display:flex;gap:6px}.dl-figure-tools button,.dl-rate,.dl-reset,.dl-fig-foot>button {display:flex;align-items:center;justify-content:center;gap:5px;min-width:29px;min-height:30px;border:1px solid #ced9cd;background:#fcfdfa;border-radius:6px;color:#496555;cursor:pointer}
+.dl-figure-tools button {padding:3px 9px;font-size:13px}.dl-figure-tools button:last-child {padding:4px 7px}
+.dl-figure-tools button[aria-pressed=true] {border-color:#93ad98;background:#e7f1e7;color:#295f43}
+.dl-figure-tools i,.dl-reset i {width:15px;height:15px}.dl-window {position:relative;overflow:auto;min-width:0;background:var(--dl-paper);overscroll-behavior-x:contain}
+.dl-figure {width:100%;aspect-ratio:800/404;position:relative}
+#dl-canvas {width:100%;height:100%;display:block;outline-offset:-3px}
+.dl-fig-foot {display:flex;align-items:center;justify-content:space-between;gap:9px;padding:5px 18px 10px;background:var(--dl-paper);border-bottom:1px solid var(--dl-border);color:#526c59;min-height:38px}
+.dl-legend {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:12px}
+.dl-legend span {display:inline-flex;align-items:center;gap:5px}
+.dl-legend i {width:14px;height:3px;border-radius:2px;flex:none}
+.dl-fig-foot>button {padding:1px 7px;min-height:24px;font:600 11px var(--mono)}
+.dl-transport {display:flex;align-items:center;gap:10px;padding:13px 17px}
+.dl-play {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;min-width:100px;white-space:nowrap;border-radius:7px;background:#155f46;color:white;font-weight:630;padding:6px 11px;font-size:14px}
+.dl-play:hover {background:#0f4e3a}.dl-play i {width:15px;height:15px}.dl-play svg {fill:currentColor!important}
+.dl-time {display:flex;min-width:0;flex:1;align-items:center;gap:8px}
+.dl-time label {font-size:13px;white-space:nowrap;color:#5a6b5f}.dl-time input {width:100%;min-width:12px}.dl-time output {min-width:4ch;text-align:right;font:600 12px var(--mono);color:#476452}
+.dl-rate {padding:3px 6px;min-width:32px;font:600 12px var(--mono)}.dl-reset {padding:4px 6px}.dl-rate:hover,.dl-reset:hover,.dl-figure-tools button:hover,.dl-fig-foot button:hover {background:#eaf3e9}
+.dl-frames-block {padding:9px 17px 15px;border-top:1px solid #edf0e8}
+.dl-frames-title {display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#38583f;font-weight:640;margin-bottom:7px}
+.dl-frames-title small {color:#65786a;font-weight:450;font-size:12px}
+.dl-frames {display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:5px}
+.dl-frames button {border-radius:5px;border:1px solid #dce4da;background:#f7faf5;font-size:13px;padding:5px 3px;line-height:1.45;color:#526c58}
+.dl-frames button[aria-current=step] {color:#1d6140;border-color:#93b79a;background:#e7f2e7;font-weight:650}
+.dl-notes {display:grid;gap:13px;align-content:start}
+.dl-conditions,.dl-readout {padding:16px 18px 17px}
+.dl-cap {display:flex;gap:9px;align-items:center}.dl-cap h2 {font-size:18px;font-weight:675;letter-spacing:-.025em}
+.dl-cap .warm {background:#f6ece2;color:#9d5939}
+.dl-control-group {margin-top:12px}.dl-control-group h3,.dl-control-head label {font-size:14px;font-weight:600;color:#4c6654}
+.dl-control-head {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dl-control-head i {font:italic 15px Georgia,serif;color:#42624f}.dl-control-head output {font:650 17px var(--mono);color:#254b35}
+#dl-ratio {width:100%;margin:12px 0 10px}
+.dl-seg,.dl-presets {display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.dl-seg button,.dl-presets button {border:1px solid #d5dfd4;color:#496750;background:#f9fbf7;font-size:14px;border-radius:6px;min-height:31px;padding:4px 10px}
+.dl-seg button[aria-pressed=true],.dl-presets button[aria-pressed=true] {background:#e8f2e8;border-color:#9fbea4;color:#1a6040;font-weight:650}
+.dl-presets {margin-top:0}.dl-presets button {min-height:26px;padding:2px 8px;font-size:12px}
+.dl-hint,.dl-condition-note {font-size:13px;line-height:1.65;color:#526c58}.dl-hint {margin-top:8px}.dl-condition-note {margin-top:11px}.dl-condition-note:empty {display:none}
+.dl-law {margin:12px 0 8px;background:#f5efe4;border-left:3px solid #c69864;padding:7px 10px;color:#6c4b2b;font:560 clamp(15px,1.23vw,17px)/1.5 var(--mono);letter-spacing:-.01em}
+.dl-data {margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 8px}
+.dl-data dt,.dl-data dd {padding:5px 0;border-bottom:1px solid #e8ece5;font-size:14px;line-height:1.5}
+.dl-data dt {color:#607666}.dl-data dd {margin:0;text-align:right;color:#244a35;font-weight:620}
+.dl-readout h3 {font-size:16px;line-height:1.5;margin:13px 0 3px;color:#254c37}
+.dl-stage-body {font-size:15px;line-height:1.72;color:#49614f}
+.dl-notebook {margin-top:14px}.dl-notebook .dl-table-wrap {overflow-x:auto;padding:0 16px 15px}
+.dl-table th,.dl-table td {font-size:14px;line-height:1.6}.dl-table td:first-child {font-weight:630}.dl-table th:nth-child(2) {min-width:7.5em}
+.dl-method {padding:0 18px 16px}.dl-method p {font-size:14px;color:#4b6551;line-height:1.8;margin-top:6px}
+.dl-links {display:flex;flex-wrap:wrap;gap:3px 16px}.dl-links a {color:#196845;text-underline-offset:3px;text-decoration:underline}
+.dl-masked .dl-law,.dl-masked .dl-data,.dl-masked #dl-stage-title,.dl-masked #dl-stage-body,.dl-masked #dl-reference {display:none}
+body.dl-expanded {overflow:hidden}.dl-expanded #dl-theatre {position:fixed;inset:0;z-index:82;border:0;border-radius:0;display:flex;flex-direction:column}
+.dl-expanded .dl-window {flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:flex-start}
+.dl-expanded .dl-figure {margin:auto;flex:none}
+.dl-expanded .dl-film-head {padding-top:10px;padding-bottom:8px}.dl-expanded .dl-transport {padding-block:8px}
+@media(max-width:1000px){.dl-bench{grid-template-columns:minmax(0,1.95fr) minmax(238px,1fr);gap:12px}.dl-modes button{gap:5px;font-size:14px}.dl-modes svg{width:24px;height:24px}.dl-conditions,.dl-readout{padding:13px 14px}.dl-legend{gap:6px 11px}}
+@media(max-width:840px){.dl-bench{grid-template-columns:1fr}.dl-notes{grid-template-columns:1fr 1.25fr;align-items:start}.dl-modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dl-modes button{min-height:40px}.dl-modes svg{width:22px;height:22px}}
+@media(max-width:615px){.dl-intro h1{font-size:30px}.dl-intro p{font-size:13px;margin-top:6px}.dl-modes{margin-bottom:11px}.dl-modes button{font-size:13px;gap:5px;padding:4px 2px}.dl-film-head{padding:10px 12px 8px}.dl-film-head h2{font-size:21px}.dl-projection{font-size:11px}.dl-legend{font-size:11px;gap:3px 9px}.dl-legend i{width:10px}.dl-fig-foot{padding:3px 9px 6px;min-height:29px}.dl-transport{gap:6px;padding:10px 9px}.dl-play{min-width:82px;font-size:13px}.dl-time{gap:4px}.dl-time label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.dl-rate,.dl-reset{min-width:25px}.dl-frames-block{padding:7px 9px 10px}.dl-frames button{font-size:12px}.dl-notes{grid-template-columns:1fr;gap:9px}.dl-table{min-width:550px}.dl-method{padding:0 13px 12px}.mainnav{gap:clamp(4px,1.8vw,12px)}.mainnav a{white-space:nowrap}.mainnav{overflow-x:auto}.dl-expanded .dl-film-head{padding:5px 10px}.dl-expanded .dl-frames-block{padding-block:4px}.dl-expanded .dl-frames-title{display:none}}
+@media(max-width:390px){.dl-modes svg{width:18px;height:18px}.dl-modes button{gap:3px}.mainnav{gap:5px}.mainnav i{display:none}}
+@media(max-height:460px) and (orientation:landscape){.dl-expanded .dl-frames-block{display:none}.dl-expanded .dl-film-head h2{font-size:16px}.dl-expanded .dl-projection{display:none}.dl-expanded .dl-fig-foot{min-height:23px;padding-block:0}.dl-expanded .dl-transport{padding-block:3px}}
+</style></head><body data-start="dislocations">
+<a class="skip" href="#main">跳至实验内容</a><header class="top"><div class="top-inner"><a class="brand" href="#lab" aria-label="材科实验室首页"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 4.5 30 11.4v13.3L18 31.5 6 24.7V11.4Z" stroke="currentColor" stroke-width="1.6"/><path d="m6 11.4 12 7 12-7M18 18.4v13.1m-6-23.6 12 7v6.5l-6 3.5-6-3.5v-6.5l12-7" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="18" cy="18.4" r="2.4" fill="#c5f3d9"/></svg></span><span>材科实验室<small>MATSCI LAB</small></span></a><nav class="mainnav" aria-label="主导航"><a href="#lab" data-nav="lab"><i data-i="lab"></i>铁碳相图</a><a href="#crystals" data-nav="crystals"><i data-i="cube"></i>晶体结构</a><a href="#dislocations" data-nav="dislocations"><i data-i="disloc"></i>位错运动</a><a href="#guide" data-nav="guide"><i data-i="book"></i>读图手册</a><a href="#records" data-nav="records"><i data-i="notebook"></i>观察记录</a></nav><button class="teacher-btn" id="teacher" aria-pressed="false"><i data-i="monitor"></i><span>教师演示</span></button></div></header>
+<main id="main" class="shell" tabindex="-1"><section id="lab-page"><div class="intro"><div><div class="eyebrow"><span class="eyeline"></span>材料科学基础 <b>/</b> 二元相图</div><h1>铁碳相图实验台</h1><p>沿等成分冷却路径，观察合金从液态到室温的组织演变。</p></div><a class="offline-button" data-download href="./materials-lab.html" download="materials-lab.html"><i data-i="download"></i>下载离线版</a></div>
+<section class="alloy-card" aria-labelledby="alloy-title"><div class="manual-c"><div class="mini-label"><i data-i="sliders"></i><label id="alloy-title" for="carbon-input">合金含碳量</label></div><div class="carbon-value"><input type="number" id="carbon-input" value="3.00" min="0" max="6.70" step="0.001" inputmode="decimal" aria-label="合金含碳量，质量百分数"><span>wt.% C</span><input type="range" id="carbon-range" min="0" max="6.70" step="0.001" value="3" aria-label="调节合金含碳量"></div></div><div class="preset-block"><div class="mini-label">典型成分</div><div id="presets" class="presets"></div></div></section><div id="teacher-strip" hidden></div>
+<div class="bench" id="bench"><article class="sim-card" aria-labelledby="sim-title"><div class="visual" id="visual"><div class="visual-head"><div><div class="visual-kicker"><span></span>亚稳平衡相图</div><h2 id="sim-title">Fe–Fe₃C 相图</h2></div><div class="graph-tools"><button id="zoom" title="放大当前成分附近的相区" aria-pressed="false"><i data-i="search"></i><span>局部放大</span></button><button class="scene-size" id="expand" aria-label="放大实验视图" title="放大实验视图"><i data-i="expand"></i></button></div></div><div id="scene-wrap"><canvas id="scene" aria-label="铁碳相图，可点按或拖动以选择成分和温度" aria-describedby="graph-desc" role="img"></canvas><span class="sr" id="graph-desc"></span></div><div class="scene-legend"><span><b class="line-key"></b>相界线</span><span><b class="path-key"></b>冷却路径</span><span><b class="tie-key"></b>等温连线</span><small>点按图中位置取点</small></div></div>
+<div class="transport"><button id="play" class="play-btn"><i data-i="play"></i><span>开始冷却</span></button><div class="timeline"><label for="time-range">冷却进程</label><input id="time-range" type="range" min="0" max="10000" step="1" value="0" aria-label="调节冷却进程，向右降温"></div><button id="speed" class="speed" aria-label="切换播放速度">1×</button><button id="restart" class="icon-button" aria-label="回到高温液态" title="回到高温液态"><i data-i="reset"></i></button></div></article>
+<aside class="micro-card" aria-labelledby="micro-title"><div class="micro-head"><div><span class="small-icon"><i data-i="microscope"></i></span><h2 id="micro-title">显微组织</h2></div><span class="subtle-tag">形貌示意</span></div><div class="micro-stage"><canvas id="micro-canvas" role="img" aria-labelledby="micro-title" aria-describedby="micro-alt"></canvas><div class="micro-corners" aria-hidden="true"></div><span class="micro-stamp"><b></b><span id="micro-symbol"></span></span></div><span id="micro-alt" class="sr"></span><div class="micro-info"><div class="temp-field"><label for="temp-input"><i data-i="thermo"></i>当前温度</label><div><input id="temp-input" inputmode="decimal" type="number" min="20" max="1600" step="0.1" value="1250" aria-label="当前温度，摄氏度"><b>°C</b></div></div><div class="micro-caption"><h3 id="phase-title"></h3><p id="phase-caption"></p></div></div></aside></div>
+<section class="plateau" id="plateau" hidden><div><strong id="plateau-name"></strong><p>温度保持恒定，拖动进度观察转变。</p></div><label for="reaction-range">反应进度</label><input type="range" id="reaction-range" min="0" max="1000" step="1" value="0"><output id="reaction-percent" for="reaction-range"></output></section>
+<div class="analysis-heading"><div><div class="eyebrow"><span class="eyeline"></span>定量分析</div><h2>当前状态读数</h2></div><button id="capture" class="plain-button"><i data-i="bookmark"></i>记录此状态</button></div><div class="readings"><article class="reading"><div class="card-heading"><span class="small-icon"><i data-i="layers"></i></span><h3>相组成</h3><span>按质量计</span></div><div id="phase-readings"></div></article><article class="reading"><div class="card-heading"><span class="small-icon sand"><i data-i="grains"></i></span><h3>组织组成物</h3><span>按形成来源计</span></div><div id="micro-readings"></div></article></div>
+<section class="path-card"><div class="card-heading"><span class="small-icon"><i data-i="route"></i></span><h3>冷却反应路径</h3><span>点按节点定位温度</span></div><div id="events"></div></section><details class="understanding"><summary><i data-i="book"></i> 当前状态如何计算？<i data-i="down"></i></summary><div id="equation"></div></details></section>
+<section id="crystals-page" hidden>
+  <div class="intro"><div><div class="eyebrow"><span class="eyeline"></span>材料科学基础 <b>/</b> 晶体结构</div><h1>金属晶体结构实验台</h1><p>转动晶胞，找出原子的相切方向，观察间隙由哪些原子围成。</p></div><a class="offline-button" data-download href="./materials-lab.html" download="materials-lab.html"><i data-i="download"></i>下载离线版</a></div>
+  <nav class="cx-types" id="cx-types" aria-label="选择晶体结构"></nav>
+  <div id="cx-teach" class="teacher-strip" hidden><span class="small-icon"><i data-i="monitor"></i></span><div><small>课堂提问</small><p id="cx-question"></p><p class="answer" id="cx-answer" hidden></p></div><button class="plain-button" id="cx-reveal">揭示答案</button></div>
+  <div class="cx-workbench">
+    <article id="cx-model-card" class="cx-model-card"><div class="cx-dark">
+      <div class="cx-view-head"><div><div class="visual-kicker"><span></span><b id="cx-view-kind">三维晶胞</b></div><h2 id="cx-view-title">体心立方晶胞</h2></div><div class="graph-tools"><button id="cx-camera" aria-label="切换晶胞视角" title="切换斜视、正视及俯视"><i data-i="eye"></i><span id="cx-view-label">斜视图</span></button><button id="cx-expand" aria-label="放大晶胞视图" title="放大晶胞视图"><i data-i="expand"></i></button></div></div>
+      <div class="cx-stage"><canvas id="cx-canvas" tabindex="0" role="img" aria-label="可旋转和缩放的三维金属晶胞" aria-describedby="cx-canvas-desc cx-instructions"></canvas></div>
+      <div class="cx-scene-foot"><div id="cx-legend"></div><span id="cx-instructions">拖动旋转 · 滚轮或双指缩放</span></div><p id="cx-canvas-desc" class="sr"></p>
+    </div><div class="cx-tools"><div class="cx-segment" id="cx-rep" aria-label="原子模型"><button data-rep="open" aria-pressed="true">缩球模型</button><button data-rep="packed" aria-pressed="false">硬球模型</button></div><div class="cx-zoom"><button aria-label="缩小晶胞" id="cx-minus">−</button><output id="cx-zoom-value">100%</output><button aria-label="放大晶胞" id="cx-plus">+</button><span></span><button aria-label="恢复默认晶胞视图" title="复位视图" id="cx-reset"><i data-i="reset"></i></button></div></div></article>
+    <aside class="cx-aside"><div class="cx-heading"><span class="small-icon"><i data-i="cube"></i></span><h2>晶胞参数</h2><span id="cx-unit-note">立方晶胞</span></div>
+      <div id="cx-form-wrap" hidden><span>选取晶胞</span><div id="cx-form" class="cx-segment"><button data-form="hex">完整六棱柱</button><button data-form="prim">平行六面体原胞</button></div></div><div class="cx-stats" id="cx-stats"></div>
+      <div class="cx-calculator"><div class="cx-calchead"><h3>晶胞常数与原子半径</h3><button id="cx-contact">看相切方向</button></div><p id="cx-eq" class="cx-eq"></p>
+      <div class="cx-lengths"><label>原子半径 <em>r</em><span><input type="number" id="cx-r" inputmode="decimal" min="0" step="any" value="125" aria-label="原子半径 r，皮米"><small>pm</small></span></label><span class="cx-equal" aria-hidden="true">⇄</span><label>晶胞常数 <em>a</em><span><input id="cx-a" type="number" min="0" step="any" inputmode="decimal" aria-label="晶胞常数 a，皮米"><small>pm</small></span></label></div>
+      <div id="cx-height" hidden></div><p class="cx-calc-note" id="cx-calc-note"></p></div>
+    </aside>
+  </div>
+  <section class="cx-explore"><div class="cx-explore-top"><div class="cx-heading"><span class="small-icon"><i data-i="layers"></i></span><h2>观察任务</h2></div><nav class="cx-modes" id="cx-modes" aria-label="观察任务"></nav></div>
+  <div class="cx-observation"><div><h3 id="cx-topic"></h3><p id="cx-explanation"></p><p class="cx-detail-line" id="cx-detail-line"></p></div><div class="cx-selection"><div class="cx-pager" id="cx-pager"><button id="cx-prev" aria-label="上一位置">‹</button><span id="cx-pos-number"></span><button id="cx-next" aria-label="下一位置">›</button></div><label id="cx-all-wrap" hidden><input type="checkbox" id="cx-all">标出全部间隙中心</label></div></div></section>
+  <section class="cx-reference" id="cx-reference"><div class="analysis-heading"><h2>三种晶体结构对照</h2></div><div class="sheet cx-tablewrap"><table class="guide-table cx-table"><thead><tr><th>结构与取胞方式</th><th>有效原子数</th><th>原子配位数</th><th>八面体间隙</th><th>四面体间隙</th><th>晶胞常数与半径</th></tr></thead><tbody id="cx-comparison"></tbody></table><p>原子和间隙均按共享比例折算。HCP 完整六棱柱含三个平行六面体原胞，两种取胞方式给出相同的原子配位数。</p></div></section>
+  <details class="understanding cx-sources"><summary><i data-i="book"></i> 模型约定与课程参考资料<i data-i="down"></i></summary><div><p>硬球视图采用等径球相切模型。缩球视图缩小显示球径以显露内部结构。原子配位数按第一近邻计，跨胞原子由晶格周期平移补全。间隙多面体的顶点位于围成原子的球心。模型按晶胞常数归一化显示。</p><p>HCP 采用理想密排轴比，实际金属的轴比可偏离此值。分数坐标采用夹角为 120° 的两条基面轴及垂直的 c 轴。完整六棱柱以底面中心为原点。</p><p><a href="https://materials.duke.edu/XCOURSES/ME550.SS1_2021/B_lattice.pdf" target="_blank" rel="noopener noreferrer">Duke University · Crystal Structures，第 3.6 节</a></p><p><a href="https://homepages.iitb.ac.in/~alsangle/MM219_Lectures_23-25.html" target="_blank" rel="noopener noreferrer">IIT Bombay · Crystal Structures, Voids and Pauling’s Rules</a></p></div></details>
+</section>
+
+<section id="dislocations-page" hidden>
+  <div class="intro dl-intro">
+    <div><div class="eyebrow"><span class="eyeline"></span>材料科学基础 <b>/</b> 晶体缺陷</div><h1>位错运动实验台</h1><p>沿时间轴跟踪位错线，比较它的运动方向与晶体的滑移方向。</p></div>
+    <a class="offline-button" data-download href="./materials-lab.html" download="materials-lab.html"><i data-i="download"></i>下载离线版</a>
+  </div>
+
+  <nav id="dl-modes" class="dl-modes" aria-label="选择位错运动机制"></nav>
+  <div id="dl-teacher" class="teacher-strip" hidden>
+    <span class="small-icon"><i data-i="monitor"></i></span>
+    <div><small>课堂提问</small><p id="dl-question"></p><p id="dl-answer" class="answer" hidden></p></div>
+    <button class="plain-button" id="dl-reveal" type="button">揭示答案</button>
+  </div>
+
+  <div class="dl-bench">
+    <article id="dl-theatre" class="dl-theatre" aria-labelledby="dl-title">
+      <header class="dl-film-head"><div><p id="dl-projection" class="dl-projection"></p><h2 id="dl-title">刃位错滑移</h2></div>
+        <div class="dl-figure-tools"><button id="dl-labels" aria-pressed="true" title="切换图中标注"><i data-i="eye"></i><span>标注</span></button><button id="dl-max" aria-label="放大位错演示" title="放大位错演示"><i data-i="expand"></i></button></div>
+      </header>
+      <div class="dl-window" id="dl-window"><div id="dl-figure" class="dl-figure"><canvas id="dl-canvas" role="img" tabindex="0" aria-label="位错运动机制示意" aria-describedby="dl-alt"></canvas></div></div>
+      <div class="dl-fig-foot"><div class="dl-legend" id="dl-legend"></div><button id="dl-scale" title="放大示意图细节" aria-label="切换位错示意图缩放">100%</button></div>
+      <p id="dl-alt" class="sr"></p>
+      <div class="dl-transport">
+        <button id="dl-play" class="dl-play"><i data-i="play"></i><span>播放动画</span></button>
+        <div class="dl-time"><label for="dl-time">演示进度</label><input id="dl-time" aria-label="位错运动演示进度" type="range" min="0" max="1200" step="1" value="0"><output for="dl-time" id="dl-percent">0%</output></div>
+        <button id="dl-rate" class="dl-rate" aria-label="切换位错动画播放速度" title="切换播放速度">1×</button>
+        <button id="dl-reset" class="dl-reset" aria-label="回到位错初态" title="回到初态"><i data-i="reset"></i></button>
+      </div>
+      <div class="dl-frames-block"><div class="dl-frames-title"><span>关键帧</span><small>点选可暂停观察</small></div><div id="dl-frames" class="dl-frames" aria-label="关键帧"></div></div>
+    </article>
+
+    <aside class="dl-notes">
+      <section class="dl-conditions">
+        <div class="dl-cap"><span class="small-icon"><i data-i="sliders"></i></span><h2>实验条件</h2></div>
+        <div id="dl-variant-group" class="dl-control-group"><h3 id="dl-variant-title">剪切方向</h3><div id="dl-variants" class="dl-seg"></div></div>
+        <div id="dl-ratio-group" class="dl-control-group" hidden>
+          <div class="dl-control-head"><label for="dl-ratio">相对临界切应力 <i>τ/τ<sub>c0</sub></i></label><output id="dl-ratio-out" for="dl-ratio"></output></div>
+          <input id="dl-ratio" aria-label="相对初始临界切应力" type="range" min="0" max="2" step="0.05" value="1.6">
+          <div id="dl-forces" class="dl-presets"><button data-force="0">零应力</button><button data-force="1">临界</button><button data-force="1.6">超临界</button></div>
+          <p class="dl-hint">初始半径为 R₀，对应的临界切应力为 τ<sub>c0</sub> = Γ/(bR₀)。</p>
+        </div>
+        <div id="dl-camera-group" class="dl-control-group" hidden><h3>观察方向</h3><div id="dl-camera" class="dl-seg"><button data-view="oblique">立体视图</button><button data-view="end">沿柏氏矢量观察</button></div></div>
+        <div id="dl-condition-note" class="dl-condition-note"></div>
+      </section>
+      <section class="dl-readout"><div class="dl-cap"><span class="small-icon warm"><i data-i="route"></i></span><h2>运动判读</h2></div>
+        <p class="dl-law" id="dl-law"></p><dl class="dl-data" id="dl-readings"></dl>
+        <h3 id="dl-stage-title"></h3><p id="dl-stage-body" class="dl-stage-body"></p>
+        <p id="dl-covered" class="dl-hint" hidden>请先根据动画作出判断，点击上方的揭示答案可查看解读。</p>
+      </section>
+    </aside>
+  </div>
+
+  <details class="understanding dl-notebook" id="dl-reference"><summary><i data-i="book"></i> 六种运动的几何关系<i data-i="down"></i></summary><div class="dl-table-wrap"><table class="guide-table dl-table"><thead><tr><th>运动机制</th><th>观察对象</th><th>识别依据</th></tr></thead><tbody>
+  <tr><td>刃位错滑移</td><td>额外半原子面的端部</td><td>端部在原滑移面内逐列推进，运动方向与 b 共线。</td></tr>
+  <tr><td>螺位错滑移</td><td>螺型位错线</td><td>直线段在面内侧向移动，运动方向垂直于 b，滑移位移沿 b。</td></tr>
+  <tr><td>位错环扩缩</td><td>同一滑移面内的闭合线</td><td>环内是已滑移区。环上各处共用同一个 b，局部线向决定刃型或螺型成分。</td></tr>
+  <tr><td>刃位错攀移</td><td>半原子面端部的原子数</td><td>位错与点缺陷交换，端部沿原滑移面的法向移动。</td></tr>
+  <tr><td>螺位错交滑移</td><td>两个相交滑移面的交线</td><td>螺型线段沿交线转入第二个面，两个面都包含 b。</td></tr>
+  <tr><td>螺位错双交滑移</td><td>两条平行的换面交线</td><td>螺型线段经中间面再换面，最终到达与原面平行的另一滑移面。</td></tr>
+  </tbody></table></div></details>
+  <details class="understanding dl-notebook"><summary><i data-i="book"></i> 模型约定与课程参考资料<i data-i="down"></i></summary><div class="dl-method">
+    <p><b>图中的符号</b>　b 为柏氏矢量，ξ 为位错线的局部切向，v 为位错线的运动速度。直位错按局部线段演示。动画进度用来比较运动阶段，原子位置及时间尺度用于教学示意。</p>
+    <p><b>圆形滑移环</b>　b 位于环面内。取各向同性常线张力 Γ、恒定迁移率和均匀外加切应力。单位长度的向外合力为 τb − Γ/R，其中 b 表示柏氏矢量的模。净驱动力决定半径的增减。半径降至零时结束这一环的演示。</p>
+    <p><b>FCC 交滑移实例</b>　P 为 (1 1 1)，Q 为 (1 1 −1)。两个面的交线平行于 [1 −1 0]，示例取 b = a/2 [1 −1 0]。示意图跟踪完整螺型线段。已经分解成肖克莱不全位错的线段，经典交滑移路径先发生局部束集，再进入交滑移面。</p>
+    <p class="dl-links"><a href="https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_II/7:_Mechanisms_of_Plasticity/7.5:_Climb_and_Cross_Slip" target="_blank" rel="noopener noreferrer">剑桥大学 DoITPoMS · 攀移与交滑移</a><a href="https://materials.iisc.ac.in/~karthik/tools/Dslocationloopfreeenergy.html" target="_blank" rel="noopener noreferrer">印度科学研究所 · 位错环的临界条件</a><a href="https://ora.ox.ac.uk/objects/uuid%3Ae4f00d59-71b0-43c0-b141-0bb7e6108fff/files/mb0ed0fa5d773cd44b12ba68afe214682" target="_blank" rel="noopener noreferrer">牛津大学 · 双交滑移示意，图 1.8</a></p>
+  </div></details>
+</section>
+
+<section id="guide-page" hidden><div class="intro"><div><div class="eyebrow"><span class="eyeline"></span>材料科学基础 <b>/</b> 二元相图</div><h1>读图手册</h1><p>从等温线读相成分，从杠杆定律求质量分数。</p></div></div><div id="handbook"></div></section>
+<section id="records-page" hidden><div class="intro"><div><div class="eyebrow"><span class="eyeline"></span>材料科学基础 <b>/</b> 实验观察</div><h1>观察记录</h1><p>保存成分点和反应进度，对照同一合金在不同温度下的组织。</p></div></div><div id="record-content"></div></section></main>
+<footer class="footer"><span><i data-i="cube"></i> 材科实验室</span><span>材料科学基础 <b>/</b> 交互实验</span><a data-download href="./materials-lab.html" download="materials-lab.html"><i data-i="download"></i> 离线使用</a></footer><div class="toast" id="toast" role="status" aria-live="polite"></div><noscript>请在浏览器中启用 JavaScript，打开交互实验。</noscript><script>'use strict';
+// Common boundary convention. Each pair is [carbon mass percent, degrees Celsius].
+const Iron = (() => {
+  const K = 6.70, CE = 4.30, GE = 2.11, GS = .77, AS = .022, TMIN = 20, TMAX = 1600;
+  const EPS = 1e-9;
+  const curves = {
+    dl:[[0,1538],[.53,1493]], ds:[[0,1538],[.09,1493]],
+    dgD:[[0,1394],[.09,1493]], dgG:[[0,1394],[.17,1493]],
+    gl:[[.53,1493],[1.5,1413],[2.5,1326],[3.4,1236],[CE,1147]],
+    gsolid:[[.17,1493],[GE,1147]], kl:[[CE,1147],[K,1252]],
+    a3:[[0,912],[.20,849],[.40,795],[.60,755],[GS,727]],
+    a3a:[[0,912],[AS,727]], acm:[[GS,727],[1.20,871],[1.60,997],[GE,1147]],
+    alow:[[.008,20],[.010,500],[.014,620],[AS,727]]
+  };
+  const phaseMeta = {
+    L:['L','液相','#3c8092'], D:['δ','高温铁素体','#8096bd'], G:['γ','奥氏体','#4dbca0'], A:['α','铁素体','#8c99c5'], K:['Fe₃C','渗碳体','#dca965']
+  };
+  const microMeta = {
+    L:['液相','#3c8092'],D:['高温铁素体','#8096bd'],G:['奥氏体','#4dbca0'],A:['铁素体','#8c99c5'],K:['渗碳体','#dca965'],
+    primaryG:['初生奥氏体','#4dbca0'],primaryK:['一次渗碳体','#d29b59'],proA:['先共析铁素体','#8c99c5'],proK:['先共析渗碳体','#c59556'],
+    secondaryK:['二次渗碳体（共晶区外）','#dfa55d'],tertiaryK:['三次渗碳体（独立析出）','#ae8257'],pearlite:['珠光体','#6b8f80'],
+    ledeburite:['莱氏体','#a3ae77'],transLed:['变态莱氏体','#8e9570'],transitionalLed:['转变中的莱氏体','#a1a779']
+  };
+  function interp(points,value,axis=0) {
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1], b=points[i];
+      if(value>=Math.min(a[axis],b[axis])-EPS && value<=Math.max(a[axis],b[axis])+EPS){
+        const f=(value-a[axis])/(b[axis]-a[axis]); return a[1-axis]+f*(b[1-axis]-a[1-axis]);
+      }
+    }
+    const a=points[0],b=points[points.length-1];return Math.abs(value-a[axis])<Math.abs(value-b[axis])?a[1-axis]:b[1-axis];
+  }
+  const atT=(key,t)=>interp(curves[key],t,1);
+  const atC=(key,c)=>interp(curves[key],c,0);
+  const single=(key,c)=>[{key,w:1,c}];
+  const prune=arr=>arr.filter(v=>v.w>EPS);
+  function tie(c,left,x,right,y){
+    if(y-x<EPS) return single(left,c);
+    const f=Math.min(1,Math.max(0,(c-x)/(y-x)));
+    return prune([{key:left,w:1-f,c:x},{key:right,w:f,c:y}]);
+  }
+  function phaseOrd(c,t) {
+    if(t>1538) return single('L',c);
+    if(t>=1493){
+      const d=atT('ds',t),l=atT('dl',t);
+      if(c<=d) return single('D',c);
+      return c<l?tie(c,'D',d,'L',l):single('L',c);
+    }
+    if(t>1147){
+      if(t>=1394){
+        const d=atT('dgD',t),g=atT('dgG',t);
+        if(c<=d) return single('D',c);
+        if(c<g) return tie(c,'D',d,'G',g);
+      }
+      const g=atT('gsolid',t),l=atT('gl',t);
+      if(c<=g) return single('G',c);
+      if(c<l) return tie(c,'G',g,'L',l);
+      if(t<=1252 && c>atT('kl',t)) return tie(c,'L',atT('kl',t),'K',K);
+      return single('L',c);
+    }
+    if(t>=727){
+      if(t<=912){
+        const a=atT('a3a',t),g=atT('a3',t);
+        if(c<=a) return single('A',c);
+        if(c<g) return tie(c,'A',a,'G',g);
+      }
+      const g=atT('acm',t);return c<=g ? single('G',c) : tie(c,'G',g,'K',K);
+    }
+    const a=atT('alow',t);return c<=a?single('A',c):tie(c,'A',a,'K',K);
+  }
+  const reactionInfo={
+    peri:['包晶反应','L + δ → γ','液相与高温铁素体在界面反应，生成奥氏体。'],
+    eut:['共晶反应','L → γ + Fe₃C','剩余液相同时生成奥氏体与渗碳体，形成莱氏体。'],
+    euoid:['共析反应','γ → α + Fe₃C','剩余奥氏体分解为铁素体与渗碳体，形成珠光体。'],
+    freezes:['纯铁凝固','L → δ','液态纯铁凝固为高温铁素体。'],ironD:['同素异构转变','δ → γ','纯铁由体心立方结构转为面心立方结构。'],ironA:['同素异构转变','γ → α','纯铁由面心立方结构转为体心立方结构。'],carbide:['渗碳体凝固（外推）','L → Fe₃C','富碳端按亚稳液相线的外推值演示。']
+  };
+  function reactions(c){
+    if(c===0) return [[1538,'freezes'],[1394,'ironD'],[912,'ironA']];
+    if(Math.abs(c-K)<EPS) return [[1252,'carbide']];
+    const list=[];
+    if(c>.09+EPS&&c<.53-EPS)list.push([1493,'peri']);
+    if(c>GE+EPS&&c<K-EPS)list.push([1147,'eut']);
+    if(c>AS+EPS&&c<K-EPS)list.push([727,'euoid']);
+    return list;
+  }
+  function limits(c,id){
+    if(id==='peri') return [tie(c,'D',.09,'L',.53),c<=.17?tie(c,'D',.09,'G',.17):tie(c,'G',.17,'L',.53)];
+    if(id==='eut') return [c<=CE?tie(c,'G',GE,'L',CE):tie(c,'L',CE,'K',K),tie(c,'G',GE,'K',K)];
+    if(id==='euoid') return [c<=GS?tie(c,'A',AS,'G',GS):tie(c,'G',GS,'K',K),tie(c,'A',AS,'K',K)];
+    const pair={freezes:['L','D'],ironD:['D','G'],ironA:['G','A'],carbide:['L','K']}[id];
+    return [single(pair[0],c),single(pair[1],c)];
+  }
+  function blend(a,b,r){
+    const map=new Map();
+    for(const [arr,scale] of [[a,1-r],[b,r]])for(const item of arr){
+      const existing=map.get(item.key);if(existing)existing.w+=item.w*scale;else map.set(item.key,{...item,w:item.w*scale});
+    }return prune([...map.values()]);
+  }
+  function fromPhases(c,phases){
+    const has=key=>phases.some(x=>x.key===key);
+    return phases.map(x=>{
+      let key=x.key;
+      if(key==='G'&&c>GE)key='primaryG';
+      if(key==='K'&&c>GE&&has('L'))key='primaryK';
+      if(key==='A'&&has('G'))key='proA';
+      if(key==='K'&&c<=GE&&has('G'))key='proK';
+      return {key,w:x.w};
+    });
+  }
+  const microPart=(key,w)=>({key,w});
+  function castMicro(c,g,below){
+    if(c>=K-EPS)return [microPart('K',1)];
+    const hypo=c<=CE;
+    const led=hypo?(c-GE)/(CE-GE):(K-c)/(K-CE), outside=1-led;
+    const external=hypo?outside*(K-GE)/(K-g):0;
+    return prune([microPart(below?'transLed':'ledeburite',led),microPart(below?'pearlite':'primaryG',external),microPart(hypo?'secondaryK':'primaryK',hypo?outside-external:outside)]);
+  }
+  function steelBelow(c,a){
+    if(c>=GS) {const k=(c-GS)/(K-GS);return prune([microPart('pearlite',1-k),microPart('proK',k)]);}
+    const p=Math.max(0,(c-AS)/(GS-AS)), region=1-p;
+    const k=region*Math.max(0,(Math.min(c,AS)-a)/(K-a));
+    return prune([microPart('pearlite',p),microPart(p>EPS?'proA':'A',region-k),microPart('tertiaryK',k)]);
+  }
+  function model(c,t,p=0){
+    const reaction=reactions(c).find(el=>Math.abs(el[0]-t)<1e-6)?.[1]||null;
+    let phases,micro;
+    if(reaction){
+      const [a,b]=limits(c,reaction);phases=blend(a,b,p);
+      let ma=fromPhases(c,a),mb=fromPhases(c,b);
+      if(reaction==='eut')mb=castMicro(c,GE,false);
+      if(reaction==='euoid'){
+        if(c>GE){ma=castMicro(c,GS,false);mb=castMicro(c,GS,true);}
+        else mb=steelBelow(c,AS);
+      }
+      micro=blend(ma,mb,p);
+      if(reaction==='euoid'&&c>GE&&p>0&&p<1){
+        const amount=micro.filter(x=>['ledeburite','transLed'].includes(x.key)).reduce((s,x)=>s+x.w,0);
+        micro=micro.filter(x=>!['ledeburite','transLed'].includes(x.key));if(amount>EPS)micro.unshift(microPart('transitionalLed',amount));
+      }
+    }else{
+      phases=phaseOrd(c,t);
+      if(c>GE&&t<=1147)micro=castMicro(c,t>=727?atT('acm',t):GS,t<727);
+      else if(t<727)micro=steelBelow(c,atT('alow',t));
+      else micro=fromPhases(c,phases);
+    }
+    // Give each inherited region its carbon balance. Constituents made of several
+    // phases retain the composition of the parent mass assigned at its formation.
+    const phaseC=new Map(phases.map(q=>[q.key,q.c]));
+    const origin={primaryG:'G',primaryK:'K',proA:'A',proK:'K',secondaryK:'K',tertiaryK:'K'};
+    micro=micro.map(q=>{
+      const inherited=q.key==='pearlite'?GS:['ledeburite','transLed','transitionalLed'].includes(q.key)?CE:undefined;
+      return {...q,c:inherited??phaseC.get(origin[q.key]||q.key)};
+    });
+    return {c,t,p,phases,micro,reaction};
+  }
+  function events(c){
+    const candidates=reactions(c).map(([t,id])=>({t,id,name:reactionInfo[id][0],formula:reactionInfo[id][1],hold:true}));
+    const add=(key,name,formula)=>{
+      const a=curves[key];if(c<Math.min(a[0][0],a.at(-1)[0])-EPS||c>Math.max(a[0][0],a.at(-1)[0])+EPS)return;
+      const t=atC(key,c);if(!candidates.some(e=>Math.abs(e.t-t)<.0001))candidates.push({t,name,formula,hold:false});
+    };
+    if(c>0&&c<K){
+      if(c<.53-EPS)add('dl','开始凝固','液相中出现初生 δ');add('gl','开始凝固','液相中出现初生 γ');add('kl','开始凝固','液相中出现一次 Fe₃C');
+      add('ds','凝固结束','液相耗尽');add('gsolid','凝固结束','液相耗尽');
+      add('dgD','奥氏体开始形成','δ → δ + γ');add('dgG','高温铁素体转变完成','δ + γ → γ');
+      add('a3','先共析铁素体开始析出','γ → α + γ');add('a3a','奥氏体耗尽','α + γ → α');add('acm','二次渗碳体开始析出','γ → γ + Fe₃C');
+      add('alow','三次渗碳体开始析出','α → α + Fe₃C');
+    }
+    return candidates.sort((a,b)=>b.t-a.t);
+  }
+  const HOLD=115;
+  function pathLength(c){return TMAX-TMIN+HOLD*reactions(c).length;}
+  function position(c,t,p){let x=TMAX-t;for(const [v] of reactions(c)){if(t<v-1e-6)x+=HOLD;else if(Math.abs(t-v)<1e-6)x+=p*HOLD;}return x;}
+  function stateAt(c,pos){let left=Math.max(0,Math.min(pathLength(c),pos)),prev=TMAX;
+    for(const [t] of reactions(c)){const distance=prev-t;if(left<distance)return {t:prev-left,p:0};left-=distance;if(left<=HOLD)return {t,p:left/HOLD};left-=HOLD;prev=t;}
+    return {t:Math.max(TMIN,prev-left),p:0};
+  }
+  const presets=[[.40,'亚共析钢'],[GS,'共析钢'],[1.20,'过共析钢'],[3,'亚共晶铸铁'],[CE,'共晶铸铁'],[5,'过共晶铸铁']];
+  return {K,CE,GE,GS,AS,TMIN,TMAX,curves,phaseMeta,microMeta,reactionInfo,model,phaseOrd,events,reactions,presets,atC,atT,position,stateAt,pathLength};
+})();
+
+const Diagram = (()=>{
+  const sans='Inter,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif';
+  const mono='"IBM Plex Mono",Consolas,monospace';
+  const reverse=points=>[...points].reverse();
+  const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const tickLabel=n=>Number.isInteger(n)?String(n):n.toFixed(n<.1?3:2).replace(/0+$/,'').replace(/\.$/,'');
+  function windowFor(c,t,zoom){
+    if(!zoom)return {xmin:0,xmax:Iron.K,ymin:t>=600?600:20,ymax:1600};
+    const span=c<=.30?.35:c<=1?1.02:1.85;
+    const xmin=clip(c-span*.5,0,Iron.K-span),ymin=clip(t-145,20,1300);
+    return {xmin,xmax:xmin+span,ymin,ymax:ymin+300};
+  }
+  function draw(canvas,st,zoom,heldView){
+    const w=canvas.clientWidth,h=canvas.clientHeight;if(w<40||h<40)return null;
+    const dpr=Math.min(window.devicePixelRatio||1,2.5);
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+    const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const frame=heldView||windowFor(st.c,st.t,zoom),{xmin,xmax,ymin,ymax}=frame;
+    const compact=w<455,lp=compact?40:50,rp=compact?14:22,tp=22,bp=compact?34:36,pw=w-lp-rp,ph=h-tp-bp;
+    const X=n=>lp+pw*(n-xmin)/(xmax-xmin),Y=n=>tp+ph*(ymax-n)/(ymax-ymin);
+    function path(points,color,width=1,dash=[]){ctx.beginPath();points.forEach(([c,t],i)=>i?ctx.lineTo(X(c),Y(t)):ctx.moveTo(X(c),Y(t)));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
+    function fill(points,color){ctx.beginPath();points.forEach(([c,t],i)=>i?ctx.lineTo(X(c),Y(t)):ctx.moveTo(X(c),Y(t)));ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+    function label(str,x,y,col,size=11,align='left',font=mono){ctx.fillStyle=col;ctx.font=`${size}px ${font}`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(str,x,y);}
+    const visible=(c,t)=>c>=xmin&&c<=xmax&&t>=ymin&&t<=ymax;
+    const {curves:F,K}=Iron;
+    ctx.save();ctx.beginPath();ctx.rect(lp,tp,pw,ph);ctx.clip();
+    fill([[0,20],[K,20],[K,727],[Iron.AS,727],...reverse(F.alow)],'#32504175');
+    fill([...F.gsolid,...reverse(F.acm),...reverse(F.a3),...F.dgG],'#35756463');
+    fill([...F.gsolid,[4.30,1147],...reverse(F.gl)],'#427b7854');
+    fill([...F.acm,[K,1147],[K,727]],'#587d551f');
+    fill([...F.a3,[Iron.AS,727],...reverse(F.a3a)],'#788d634a');
+    fill([...F.kl,[K,1147]],'#ad89514a');
+    fill([...F.ds,[.53,1493],...reverse(F.dl)],'#677b6d75');
+    const xt=zoom?Array.from({length:5},(_,i)=>Math.round((xmin+(xmax-xmin)*i/4)*1000)/1000):(compact?[0,Iron.GS,Iron.GE,4.3,K]:[0,Iron.GS,Iron.GE,3,4.3,5.5,K]);
+    const yt=zoom?Array.from({length:5},(_,i)=>Math.round(ymin+(ymax-ymin)*i/4)):(ymin>=600?[600,727,900,1147,1300,1493,1600]:[20,400,727,900,1147,1400,1600]);
+    for(const y of yt)path([[xmin,y],[xmax,y]],'#a2bbae2e',.8,[2,5]);
+    for(const x of xt)path([[x,ymin],[x,ymax]],'#a2bbae29',.75,[2,5]);
+    Object.entries(F).forEach(([id,points])=>path(points,id==='kl'?'#c2d5a9':'#9fceb2',compact?1.4:1.65,id==='kl'?[4,3]:[]));
+    for(const [x,t,end] of [[.09,1493,.53],[Iron.GE,1147,K],[.022,727,K]])path([[x,t],[end,t]],'#a0c6a3',1.45);
+    if(!zoom){
+      const labels=[[3.42,1515,'L'],[1.9,1340,'L + γ'],[.77,1072,'γ'],[3.2,935,'γ + Fe₃C'],[5.85,1180,'L + Fe₃C'],[2.9,ymin<600?440:655,'α + Fe₃C']];
+      for(const [c,t,s] of labels)if(visible(c,t)&&!(compact&&s==='L + Fe₃C'))label(s,X(c),Y(t),'#acc3b4',compact?11.5:14,'center');
+    }else{
+      // Locate labels inside their phase fields when the narrow iron-rich region is enlarged.
+      const names=new Map(),cols=38,rows=18;
+      for(let r=1;r<rows;r++){
+        const temp=ymin+(ymax-ymin)*r/rows, ids=[];
+        for(let j=0;j<cols;j++){
+          const comp=xmin+(xmax-xmin)*(j+.5)/cols;
+          ids.push(Iron.phaseOrd(comp,temp).map(q=>Iron.phaseMeta[q.key][0]).join(' + '));
+        }
+        let lo=0;
+        while(lo<cols){let hi=lo+1;while(hi<cols&&ids[hi]===ids[lo])hi++;
+          const labelText=ids[lo],len=(hi-lo)*pw/cols,xx=lp+(hi+lo)*pw/(2*cols),yy=Y(temp);
+          const delta=(ymax-ymin)*8/ph,mid=xmin+(xmax-xmin)*(hi+lo)/(2*cols);
+          const inside=[temp-delta,temp+delta].every(v=>Iron.phaseOrd(mid,v).map(q=>Iron.phaseMeta[q.key][0]).join(' + ')===labelText);
+          const score=Math.min(len,160)-Math.abs(r-rows/2)*2;
+          if(inside&&len>labelText.length*6+14&&Math.hypot(xx-X(st.c),yy-Y(st.t))>22&&(!names.has(labelText)||names.get(labelText).score<score))names.set(labelText,{xx,yy,score});
+          lo=hi;
+        }
+      }
+      const placed=[];for(const [s,at] of [...names].sort((a,b)=>b[1].score-a[1].score)){
+        if(placed.some(v=>Math.abs(v.xx-at.xx)<42&&Math.abs(v.yy-at.yy)<15))continue;
+        label(s,at.xx,at.yy,'#bed5c5',compact?11:14,'center');placed.push(at);
+      }
+    }
+    path([[st.c,ymax],[st.c,ymin]],'#f2bd70',1.3,[6,5]);
+    const phases=st.phases;
+    const tiePhases=phases.map(q=>q.c);if(st.reaction){
+      if(st.reaction==='peri')tiePhases.push(.09,.53);if(st.reaction==='eut')tiePhases.push(Iron.GE,Iron.K);if(st.reaction==='euoid')tiePhases.push(Iron.AS,Iron.K);
+    }
+    if(tiePhases.length>1){
+      const x1=Math.min(...tiePhases),x2=Math.max(...tiePhases);
+      path([[x1,st.t],[x2,st.t]],'#c0e4ef',1.8,[2.5,3]);
+      for(const c of new Set(tiePhases)){ctx.fillStyle='#cbe8ee';ctx.fillRect(X(c)-1.8,Y(st.t)-3.5,3.6,7);}
+    }
+    for(const [c,t,letter] of [[.17,1493,'J'],[4.30,1147,'C'],[Iron.GS,727,'S']]){
+      if(!visible(c,t))continue;
+      ctx.beginPath();ctx.arc(X(c),Y(t),2.9,0,Math.PI*2);ctx.fillStyle='#173d30';ctx.fill();ctx.strokeStyle='#cbdbab';ctx.lineWidth=1.3;ctx.stroke();
+      if(Math.hypot(X(c)-X(st.c),Y(t)-Y(st.t))>22)label(letter,X(c)+6,Y(t)+(letter==='J'?9:-8),'#e1e6b9',compact?9:11);
+    }
+    ctx.restore();
+    path([[xmin,ymax],[xmin,ymin],[xmax,ymin]],'#83aa954f',1);
+    yt.forEach(t=>{label(String(t),lp-7,Y(t),'#b9cfc0',compact?9:10,'right');});
+    xt.forEach(c=>{const align=c===xmax?'right':c===xmin?'left':'center';label(!zoom&&c===K?'6.70':!zoom&&c===4.3?'4.30':tickLabel(c),X(c),h-bp+9,'#bed4c4',compact?9:10,align);});
+    label('温度 / °C',compact?7:12,8,'#adc8b8',compact?9:10,'left',sans);
+    label('含碳量 / wt.% C',w-rp,h-7,'#adc8b8',compact?9:10,'right',sans);
+    const cx=X(st.c),cy=Y(st.t);
+    ctx.beginPath();ctx.arc(cx,cy,8.2,0,2*Math.PI);ctx.fillStyle='#f2b76538';ctx.fill();ctx.beginPath();ctx.arc(cx,cy,4,0,2*Math.PI);ctx.fillStyle='#ffc477';ctx.fill();ctx.strokeStyle='#3f3726';ctx.lineWidth=1;ctx.stroke();
+    const tLabel=`${Math.round(st.t*10)/10} °C`;
+    ctx.font=`600 ${compact?10:11}px ${mono}`;const tw=ctx.measureText(tLabel).width+12,th=compact?17:19;
+    const bx=clip(cx+9,lp+1,w-rp-tw),by=clip(cy-th-5,tp+1,h-bp-th-2);
+    ctx.fillStyle='#ebbb78';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx,by,tw,th,3);else ctx.rect(bx,by,tw,th);ctx.fill();label(tLabel,bx+tw/2,by+th/2+.2,'#213a2c',compact?10:11,'center');
+    return {...frame,lp,tp,pw,ph};
+  }
+  return {draw,windowFor};
+})();
+
+/* A deterministic, illustrative section. Geometry and etch contrast communicate
+   morphology. The adjacent numerical readouts carry the calculated mass fractions. */
+const drawMicro = (() => {
+  const views = new WeakMap();
+  const clamp01 = value => Math.max(0, Math.min(1, value));
+  const full = 65535;
+  const {K:terminalC,CE:castE,GE:gammaE,GS:gammaS,AS:alphaS}=Iron;
+
+  function randomSource(seed) {
+    return () => {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+
+  // Equal-rank thresholds let a profile grow in place over the whole progress range.
+  function ranks(field) {
+    let min = Infinity, max = -Infinity;
+    for (const v of field) { min = Math.min(min, v); max = Math.max(max, v); }
+    const bins = new Uint32Array(1536);
+    const step = (bins.length - 1.001) / Math.max(max - min, 1e-9);
+    for (const v of field) bins[Math.floor((v - min) * step)]++;
+    const starts = new Uint32Array(bins.length);
+    for (let i = 1; i < bins.length; i++) starts[i] = starts[i - 1] + bins[i - 1];
+    const result = new Uint16Array(field.length);
+    for (let i = 0; i < field.length; i++) {
+      const pos = (field[i] - min) * step, bin = Math.floor(pos);
+      result[i] = Math.min(full, Math.round(full * (starts[bin] + (pos - bin) * bins[bin]) / field.length));
+    }
+    return result;
+  }
+
+  function spreadArrival(a, w, h) {
+    const diag = Math.SQRT2;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y*w+x;
+      let value = a[i];
+      if (x) value = Math.min(value, a[i-1]+1);
+      if (y) {
+        value = Math.min(value, a[i-w]+1);
+        if (x) value = Math.min(value, a[i-w-1]+diag);
+        if (x+1<w) value = Math.min(value, a[i-w+1]+diag);
+      }
+      a[i] = value;
+    }
+    for (let y = h-1; y >= 0; y--) for (let x = w-1; x >= 0; x--) {
+      const i = y*w+x;
+      let value = a[i];
+      if (x+1<w) value = Math.min(value, a[i+1]+1);
+      if (y+1<h) {
+        value = Math.min(value, a[i+w]+1);
+        if (x) value = Math.min(value, a[i+w-1]+diag);
+        if (x+1<w) value = Math.min(value, a[i+w+1]+diag);
+      }
+      a[i] = value;
+    }
+  }
+
+  function dendriteProfile(w, h) {
+    const a = new Float32Array(w*h).fill(1e5);
+    const rand = randomSource(44021);
+    function segment(x,y,dx,dy,len,t0,t1,bend) {
+      const count = Math.max(2,Math.ceil(len*1.4));
+      for (let j=0; j<=count; j++) {
+        const s=j/count, curve=bend*Math.sin(s*Math.PI);
+        const px=Math.round(x+dx*len*s-dy*curve), py=Math.round(y+dy*len*s+dx*curve);
+        if (px<0 || px>=w || py<0 || py>=h) continue;
+        const i=py*w+px;
+        a[i]=Math.min(a[i], t0+(t1-t0)*s);
+      }
+    }
+    // Orthogonal arms of sectioned cubic dendrites, with asymmetrical growth into open melt.
+    const origins=[ [.39,.55,-.64,1.18,0], [.07,-.07,-.83,.84,.009],
+      [.92,.20,-.82,.93,.004], [.07,.99,-.29,.77,.011], [.86,1.06,-.46,.92,.010] ];
+    for (const [ox,oy,angle,power,start] of origins) {
+      for (let k=0;k<4;k++) {
+        const theta=angle+k*Math.PI/2, dx=Math.cos(theta), dy=Math.sin(theta);
+        const major=k%2===0;
+        const len=h*power*(major?.63+rand()*.26:.25+rand()*.10);
+        const tStart=start*h, tEnd=tStart+len*(major?.038:.057);
+        const bend=(rand()-.5)*h*.023;
+        segment(ox*w,oy*h,dx,dy,len,tStart,tEnd,bend);
+        const count=Math.max(2,Math.floor(len/(h*(major?.064:.074))));
+        for (let j=1;j<=count;j++) for (const side of [-1,1]) {
+          const s=(j-.32+(rand()-.5)*.27)/(count+.35);
+          const curve=bend*Math.sin(s*Math.PI);
+          const x=ox*w+dx*len*s-dy*curve, y=oy*h+dy*len*s+dx*curve;
+          const angleSide=theta+side*(Math.PI/2-.10+(rand()-.5)*.16);
+          const bx=Math.cos(angleSide), by=Math.sin(angleSide);
+          const branchEnvelope=(major?.085+.245*(1-s):.036+.105*(1-s))*h*power*(.67+rand()*.61);
+          const sideLen=Math.min((major?.82:.59)*s*len+h*.018,branchEnvelope);
+          const tBranch=tStart+s*(tEnd-tStart)+h*.0025;
+          const tTip=tBranch+sideLen*.113;
+          segment(x,y,bx,by,sideLen,tBranch,tTip,(rand()-.5)*h*.017);
+          if (sideLen>h*.11 && j%2===1) {
+            const branch=.47+rand()*.19;
+            segment(x+bx*sideLen*branch,y+by*sideLen*branch,dx,dy,
+              sideLen*(.22+rand()*.22),tBranch+branch*(tTip-tBranch)+h*.008,tTip+h*.014,0);
+          }
+        }
+      }
+    }
+    spreadArrival(a,w,h);
+    return ranks(a);
+  }
+
+  function plateProfile(x,y,plates) {
+    let distance=1e4;
+    for (const p of plates) {
+      const rx=x-p.x, ry=y-p.y;
+      const along=Math.abs(rx*p.co+ry*p.si)/p.length;
+      const across=Math.abs(ry*p.co-rx*p.si)/p.width;
+      // Bevelled tips retain the faceted habit of primary cementite plates.
+      distance=Math.min(distance,Math.max(across+.27*along,along+.34*across)+p.lag);
+    }
+    return distance;
+  }
+
+  function pixel(r,g,b) {
+    const channel=v=> Math.max(0,Math.min(255,Math.round(v)));
+    return ((255<<24)|(channel(b)<<16)|(channel(g)<<8)|channel(r))>>>0;
+  }
+
+  function buildView(canvas,w,h) {
+    canvas.width=w; canvas.height=h;
+    const ctx=canvas.getContext('2d',{alpha:false});
+    if (!ctx) return null;
+    const image=ctx.createImageData(w,h), count=w*h;
+    const pack=new Uint32Array(image.data.buffer);
+    const solidGrowth=dendriteProfile(w,h), rand=randomSource(834920);
+    const nRows=5, pitch=h/nRows, nCols=Math.ceil(w/pitch)+2;
+    const seeds=[];
+    for (let j=0;j<nRows+2;j++) for (let i=0;i<nCols;i++) {
+      const angle=rand()*Math.PI;
+      seeds.push({x:(i-1+.18+rand()*.64)*pitch,y:(j-1+.18+rand()*.64)*pitch,
+        co:Math.cos(angle),si:Math.sin(angle),tone:rand()-.5,phase:rand()*6.28});
+    }
+    const plates=[];
+    for (const [sx,sy,angle,l,thick] of [[.29,.31,-.52,.58,.034],[.64,.66,.70,.47,.030],
+      [.97,.09,-.85,.41,.031],[.09,.89,1.16,.39,.033],[.76,.03,.75,.37,.023],
+      [.40,1.05,-.63,.38,.023],[.97,.85,-.44,.46,.029],[.32,.67,.72,.25,.016],
+      [.02,.22,-.48,.24,.019],[.65,.43,-.86,.26,.019]]) {
+      plates.push({x:sx*w,y:sy*h,co:Math.cos(angle),si:Math.sin(angle),length:l*h,width:thick*h,lag:rand()*.14});
+    }
+    const grainDistance=new Float32Array(count), ferriteDistance=new Float32Array(count), colonyDistance=new Float32Array(count);
+    const plateDistance=new Float32Array(count), eutShape=new Float32Array(count);
+    const palettes={};
+    for (const key of ['liquid','delta','gamma','alpha','carbide','pearlite','eutGamma','eutCarbide','eutPearlite']) {
+      palettes[key]=new Uint32Array(count);
+    }
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+      const i=y*w+x, X=x/h, Y=y/h;
+      // A smooth displacement gives sectioned grain boundaries a natural contour.
+      const wx=x+h*(.009*Math.sin(13*Y+3*X)+.005*Math.sin(23*X+6*Y));
+      const wy=y+h*(.009*Math.sin(11*X-5*Y)+.004*Math.sin(26*Y-5*X));
+      const cellX=Math.max(0,Math.min(nCols-1,Math.floor(wx/pitch)+1));
+      const cellY=Math.max(0,Math.min(nRows+1,Math.floor(wy/pitch)+1));
+      let one=Infinity,two=Infinity,nearest=0;
+      for(let gy=Math.max(0,cellY-1);gy<=Math.min(nRows+1,cellY+1);gy++) {
+        for(let gx=Math.max(0,cellX-1);gx<=Math.min(nCols-1,cellX+1);gx++) {
+          const g=gy*nCols+gx, s=seeds[g], dx=wx-s.x,dy=wy-s.y, d=dx*dx+dy*dy;
+          if(d<one) {two=one;one=d;nearest=g;} else if(d<two) two=d;
+        }
+      }
+      const s=seeds[nearest], dx=wx-s.x, dy=wy-s.y;
+      const edge=(Math.sqrt(two)-Math.sqrt(one))/2, distance=Math.sqrt(one);
+      grainDistance[i]=edge; colonyDistance[i]=distance/pitch+.15*s.tone;
+      plateDistance[i]=plateProfile(wx,wy,plates);
+      const u=(dx*s.co+dy*s.si)/h, v=(dy*s.co-dx*s.si)/h;
+      const noise=(rand()-.5)*15+(rand()-.5)*7;
+      const broad=Math.sin(X*9.5-Y*3.2)*.48+Math.cos(Y*12+X*3.2)*.32+Math.sin(21*X+16*Y)*.16;
+      const vignette=-7*Math.max(0,(Math.hypot((x/w-.49)*1.35,(y/h-.47)*.95)-.32));
+      const relief=edge < h*.0032 ? -18*(1-edge/(h*.0032)):0;
+      const cellTone=15*s.tone+8*broad+vignette+relief;
+      const grain=cellTone+noise*.57;
+      const melt=5*broad+vignette+noise*.45+1.8*Math.sin(x*.43+y*.18);
+      const satin=2*Math.sin(u*250+s.phase+2*Math.sin(v*46));
+      const carbonate=grain*.74+2.1*Math.sin(u*290);
+      ferriteDistance[i]=.72*edge/pitch+.38*s.tone+.10*broad+.028*Math.sin(21*X+8*Y);
+      const period=Math.max(.012*(1+.36*s.tone),2.8/h);
+      const bands=.5+.5*Math.cos(2*Math.PI*(u+.005*Math.sin(29*v+s.phase)+.0025*Math.sin(69*v))/period+s.phase);
+      const bandInk=Math.pow(bands,3.7), pearly=grain*.75-39*bandInk+7*(1-bands);
+      // Directionally correlated rods and interconnected carbide at a eutectic colony scale.
+      const e1=2*Math.PI*(u+.0065*Math.sin(40*v+s.phase))/.064;
+      const e2=2*Math.PI*(v+.0035*Math.sin(46*u-s.phase))/.029;
+      eutShape[i]=.52*Math.cos(e1)+.75*Math.cos(e2)+.26*Math.cos(e1+e2+.44)+.13*Math.sin(e2*1.8-e1);
+      palettes.liquid[i]=pixel(24+melt,61+melt*1.15,56+melt);
+      palettes.delta[i]=pixel(125+grain,164+grain,181+grain);
+      palettes.gamma[i]=pixel(131+grain+satin,185+grain+satin,153+grain+satin);
+      palettes.alpha[i]=pixel(182+grain,204+grain,183+grain);
+      palettes.carbide[i]=pixel(225+carbonate,199+carbonate,151+carbonate);
+      palettes.pearlite[i]=pixel(108+pearly,146+pearly,127+pearly);
+      palettes.eutGamma[i]=pixel(109+grain,163+grain,134+grain);
+      palettes.eutCarbide[i]=pixel(209+carbonate,188+carbonate,151+carbonate);
+      palettes.eutPearlite[i]=pixel(95+pearly,129+pearly,111+pearly);
+    }
+    return {w,h,ctx,image,pack,solidGrowth,plateGrowth:ranks(plateDistance),edge:ranks(grainDistance),ferrite:ranks(ferriteDistance),
+      colony:ranks(colonyDistance),eut:ranks(eutShape),palettes,stamp:''};
+  }
+
+  function asWeights(rows) {
+    const weights=Object.create(null);
+    for(const row of rows||[]) if(row && Number.isFinite(row.w)) {
+      weights[row.key]=(weights[row.key]||0)+clamp01(row.w);
+    }
+    return weights;
+  }
+
+  function addHighlight(col,amount) {
+    const r=Math.min(255,(col&255)+amount),g=Math.min(255,((col>>>8)&255)+amount),b=Math.min(255,((col>>>16)&255)+amount);
+    return ((255<<24)|(b<<16)|(g<<8)|r)>>>0;
+  }
+
+  function redraw(view,state) {
+    const ph=asWeights(state.phases), mc=asWeights(state.micro);
+    const {w,h,pack,solidGrowth,plateGrowth,edge,ferrite,colony,eut,palettes:pal}=view;
+    const liquid=ph.L||0, delta=ph.D||0, gamma=ph.G||0, alpha=ph.A||0, carbide=ph.K||0;
+    const c=Number(state.c)||0, t=Number(state.t), progress=clamp01(Number(state.p)||0);
+    const isCast=c>gammaE+1e-8, primaryIsPlate=c>castE;
+    const castRegime=isCast&&t<=1147.00001;
+    const liquidRegime=liquid>1e-7;
+    const transform=t<727-1e-6?1:Math.abs(t-727)<1e-6?progress:0;
+    let threshold=0, inner=0, primaryLimit=0, matrixLimit=0, eutGammaLimit=0, segregatedLimit=0;
+    let ferriteLimit=0,carbideLimit=0,pearlLimit=0;
+    const primaryProfile=primaryIsPlate?plateGrowth:solidGrowth;
+    if(castRegime) {
+      const estimated=primaryIsPlate?(c-castE)/(terminalC-castE):(castE-c)/(castE-gammaE);
+      const primary=Math.min(1-liquid,clamp01(estimated));
+      const eutTotal=mc.ledeburite||mc.transLed||mc.transitionalLed?
+        (mc.ledeburite||0)+(mc.transLed||0)+(mc.transitionalLed||0):Math.max(0,1-liquid-primary);
+      const gRow=(state.phases||[]).find(r=>r.key==='G');
+      const carbonG=t<=727?gammaS:gRow&&Number.isFinite(gRow.c)?gRow.c:gammaE;
+      primaryLimit=primary*full;
+      matrixLimit=clamp01(eutTotal/Math.max(1-primary,1e-8))*full;
+      eutGammaLimit=clamp01((terminalC-castE)/(terminalC-carbonG))*full;
+      segregatedLimit=clamp01((gammaE-carbonG)/(terminalC-carbonG))*full;
+    } else if(liquidRegime || delta>1e-7) {
+      threshold=(1-liquid)*full;
+      inner=delta*full;
+    } else {
+      // Above A1, phases coincide with the solid constituents. Below A1 the residual
+      // austenite becomes pearlite within the part left by the proeutectoid product.
+      const namedPearl=mc.pearlite||0;
+      let ferr=mc.proA||0, cement=(mc.proK||0)+(mc.secondaryK||0)+(mc.tertiaryK||0);
+      if(t>727+1e-6) {ferr=alpha;cement=carbide;}
+      else {
+        if(!ferr&&c<=alphaS+1e-7) ferr=alpha;
+        if(!cement&&c<=alphaS+1e-7) cement=carbide;
+        if(!ferr&&c>alphaS&&c<gammaS) ferr=(gammaS-c)/(gammaS-alphaS);
+        if(!cement&&c>gammaS) cement=(c-gammaS)/(terminalC-gammaS);
+      }
+      let pearl=namedPearl;
+      if(!pearl && transform>0 && c>alphaS) pearl=clamp01(1-ferr-cement)*transform;
+      ferriteLimit=clamp01(ferr)*full;
+      carbideLimit=clamp01(cement)*full;
+      pearlLimit=clamp01(pearl/Math.max(1e-8,1-ferr-cement))*full;
+    }
+    const eps=.001, stamp=[castRegime,liquidRegime,delta>eps,primaryIsPlate,
+      ...[threshold,inner,primaryLimit,matrixLimit,eutGammaLimit,segregatedLimit,ferriteLimit,carbideLimit,pearlLimit,transform*full].map(v=>Math.round(v/13)),
+      delta>0.9999,gamma>.9999,alpha>.9999,carbide>.9999].join('/');
+    if(view.stamp===stamp) return;
+    view.stamp=stamp;
+    const count=w*h, transformLimit=transform*full;
+    const rimWidth=180+320*(t>1147?.95:.65);
+    for(let i=0;i<count;i++) {
+      let color=pal.liquid[i];
+      if(castRegime) {
+        if(primaryProfile[i]<primaryLimit || primaryLimit>=full-.01) {
+          if(primaryIsPlate || edge[i]<segregatedLimit) color=pal.carbide[i];
+          else color=transformLimit>0 && colony[i]<=transformLimit?pal.pearlite[i]:pal.gamma[i];
+        } else if(matrixLimit>0 && colony[i]<=matrixLimit) {
+          if(eut[i]<eutGammaLimit) color=transformLimit>0&&colony[i]<=transformLimit?pal.eutPearlite[i]:pal.eutGamma[i];
+          else color=pal.eutCarbide[i];
+        }
+      } else if(liquidRegime || delta>1e-7) {
+        const depth=primaryProfile[i];
+        if(threshold>0 && (depth<=threshold || threshold>=full-.01)) {
+          color=primaryIsPlate?pal.carbide[i]:depth<=inner&&delta>0?pal.delta[i]:pal.gamma[i];
+          if(threshold<full-rimWidth) {
+            const dist=threshold-depth;
+            const relief=dist<rimWidth ? 21*(1-dist/rimWidth) : 12*Math.pow(1-depth/threshold,2.6);
+            if(relief>1) color=addHighlight(color,Math.round(relief));
+          }
+        }
+      } else {
+        if(carbideLimit>0 && edge[i]<=carbideLimit) color=pal.carbide[i];
+        else if(ferriteLimit>=full-.01 || (ferriteLimit>0 && ferrite[i]<=ferriteLimit+carbideLimit)) color=pal.alpha[i];
+        else if(pearlLimit>0 && colony[i]<=pearlLimit) color=pal.pearlite[i];
+        else color=pal.gamma[i];
+      }
+      pack[i]=color;
+    }
+    view.ctx.putImageData(view.image,0,0);
+  }
+
+  return function drawMicro(canvas,state) {
+    if(!canvas || !state) return;
+    const box=canvas.getBoundingClientRect(), cssW=box.width||canvas.clientWidth, cssH=box.height||canvas.clientHeight;
+    if(cssW<1 || cssH<1) return;
+    const ratio=Math.min(1.25,typeof devicePixelRatio==='number'?devicePixelRatio:1,Math.sqrt(165000/(cssW*cssH)));
+    const w=Math.max(1,Math.round(cssW*ratio)),h=Math.max(1,Math.round(cssH*ratio));
+    let view=views.get(canvas);
+    if(!view||view.w!==w||view.h!==h) {view=buildView(canvas,w,h); if(!view) return; views.set(canvas,view);}
+    redraw(view,state);
+  };
+})();
+if(typeof window!=='undefined') window.drawMicro=drawMicro;
+
+const icons={disloc:'<path d="M3 7h7v5h11M3 17h18M6 4v16m10-16v5m0 6v5"/>',
+ lab:'<path d="M9 3h6m-5 0v6l-5.5 9.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9V3M8 15h8"/>',book:'<path d="M3 5.5c3.2-1.1 5.8-.5 9 1.1 3.2-1.6 5.8-2.2 9-1.1V19c-3.2-1.1-5.8-.5-9 1.1C8.8 18.5 6.2 17.9 3 19Zm9 1.1v13.1"/>',notebook:'<rect x="5" y="3.5" width="15" height="17" rx="2"/><path d="M9 4v16m3-11h5m-5 4h4M3 8h3m-3 5h3"/>',monitor:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',download:'<path d="M12 3v12m-4-4 4 4 4-4M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/>',sliders:'<path d="M4 7h6m4 0h6M4 17h9m4 0h3"/><circle cx="12" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7.5 10h5M10 7.5v5"/>',expand:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',collapse:'<path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/>',play:'<path d="m6 4 13 8-13 8z"/>',pause:'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>',reset:'<path d="M3 10a8.5 8.5 0 1 1 1.7 7M3 4v6h6"/>',microscope:'<path d="m10 4 3 2-4.5 7-3-2zm1-2 3 2m-.5 4c4 1 5.5 4 4 7-1 2-2.5 3-5.5 3M5 16h7m0 2v3M4 21h15"/>',thermo:'<path d="M9 14V6a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0Zm3-7v9"/><circle cx="12" cy="18" r="1"/>',layers:'<path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',grains:'<path d="m3 6 6-3 5 4-2 5-7 1-2-3zm11 1 6-2 1 8-5 3-4-4m-7 1-2 6 6 2 7-5m0 0 4 4"/>',route:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/>',down:'<path d="m6 9 6 6 6-6"/>',bookmark:'<path d="M6 4h12v17l-6-4-6 4zm3 5h6m-3-3v6"/>',cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',check:'<path d="m4 12 5 5 11-11"/>',chevron:'<path d="m9 5 7 7-7 7"/>'};
+const icon=name=>`<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">${icons[name]||''}</svg>`;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fmtC=v=>Math.abs(Math.round(v*100)/100-v)<.00001?v.toFixed(2):v.toFixed(3);
+const fmtT=t=>String(Math.round(t*10)/10);
+const pct=n=>(100*n).toFixed(2)+'%';
+const namePhase=k=>Iron.phaseMeta[k][1];
+const phaseSymbol=k=>Iron.phaseMeta[k][0];
+const pctLabel=w=>w>0&&w<.00005?'&lt;0.01%':pct(w);
+const fillSlider=(el,percent)=>el.style.setProperty('--fill',clamp(percent,0,100)+'%');
+function decorate(root=document){root.querySelectorAll('i[data-i]').forEach(el=>{const key=el.dataset.i;if(el.dataset.loaded!==key){el.innerHTML=icon(key);el.setAttribute('aria-hidden','true');el.dataset.loaded=key;}});}
+let c=3,t=1250,p=0,st,zoom=false,graph,heldView=null,dragging=false,expanded=false,teacher=false,revealed=false,playing=false,speed=1,page='lab',raf=0,lastPaint=0,pathPos=0,userEvents=[],timer=0,captured=[];
+const storageKey='matsci-iron-lab-notes-v1';
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))captured=saved.filter(v=>v&&Number.isFinite(v.c)&&Number.isFinite(v.t)&&v.c>=0&&v.c<=Iron.K&&v.t>=20&&v.t<=1600&&typeof v.id==='string'&&Number.isFinite(v.p)&&v.p>=0&&v.p<=1).slice(0,500);}catch{}
+function hint(s){
+ const boundary=userEvents.find(e=>!e.hold&&Math.abs(e.t-s.t)<.00001);
+ if(boundary){const incipient=boundary.name==='开始凝固'?'此时位于液相线，初生相的质量分数从零开始增大。':boundary.name==='凝固结束'?'在固相线上，最后的液相恰好耗尽。':'相界线标出转变的起点或终点。向低温方向微移即可比较读数。';return [boundary.name+' · '+boundary.formula,incipient];}
+ if(s.reaction){const r=Iron.reactionInfo[s.reaction];return [r[0]+' · '+r[1],r[2]+(s.p===1?'本次等温转变已完成。':'')];}
+ const keys=s.phases.map(x=>x.key),has=k=>keys.includes(k);
+ if(keys.length===1){const k=keys[0];return {L:['均匀液相','合金碳含量就是液相碳含量。继续冷却，观察第一个固相在哪里出现。'],G:['单相奥氏体','碳溶于奥氏体。继续冷却至相界线，才能出现另一相。'],D:['高温铁素体','δ 为体心立方结构。继续沿当前成分线观察 δ 向 γ 的转变。'],A:['单相铁素体','碳全部溶于铁素体，当前相成分等于合金成分。'],K:['渗碳体','在本亚稳体系中，渗碳体按固定碳含量计算。']}[k];}
+ if(has('L')){if(has('G'))return ['初生奥氏体长大','浅青色枝晶为奥氏体。温度降低时，更多奥氏体析出，残余液相逐渐富碳。'];if(has('D'))return ['初生高温铁素体长大','δ 从液相中析出。等温线两端分别给出当前固、液相的碳含量。'];return ['一次渗碳体长大','浅色板条为一次渗碳体。随着凝固推进，剩余液相成分向共晶点移动。'];}
+ if(has('D'))return ['高温铁素体转变','奥氏体逐步长大，δ 铁素体的质量分数随之降低。'];
+ if(has('G')&&has('A'))return ['先共析铁素体析出','铁素体析出时排出碳，使剩余奥氏体逐渐向共析成分靠近。'];
+ if(has('G')&&has('K'))return s.c>Iron.GE?['奥氏体与渗碳体共存','共晶组织已形成。继续冷却时，奥氏体的碳溶解度下降，二次渗碳体逐步析出。']:['先共析渗碳体析出','奥氏体沿溶解度曲线排出碳，剩余奥氏体逐渐接近共析成分。'];
+ if(s.c<=Iron.AS)return ['铁素体析出三次渗碳体','铁素体的碳溶解度随温度降低，超出固溶限的碳以渗碳体形式析出。'];
+ return s.c>Iron.GE?['共析后的白口铸铁','原莱氏体中的奥氏体转变为珠光体，形成变态莱氏体。']:['共析后的钢','珠光体内部含有铁素体和渗碳体。组织来源与当前相组成分别列于下方。'];
+}
+function tableFor(rows,isPhase){
+ const meta=isPhase?Iron.phaseMeta:Iron.microMeta;
+ const bar=rows.map(x=>`<span style="width:${x.w*100}%;background:${meta[x.key][isPhase?2:1]}"></span>`).join('');
+ const body=rows.map(x=>{const m=meta[x.key];const name=isPhase?m[1]:m[0];return `<tr><td><b class="dot" style="background:${m[isPhase?2:1]}"></b>${name}${isPhase?`<span class="sym">${m[0]}</span>`:''}</td><td class="readout">${pctLabel(x.w)}</td><td class="readout">${fmtC(x.c)}<small>%</small></td></tr>`;}).join('');
+ return `<div class="massbar" aria-hidden="true">${bar}</div><table class="mass-table"><thead><tr><th>${isPhase?'相':'组织组成物'}</th><th>质量分数</th><th>${isPhase?'相内含碳量':'平均含碳量'}</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+function calculation(s){
+ const carbon=s.phases.map(x=>`(${x.w.toFixed(4)} × ${fmtC(x.c)})`).join(' + ');
+ let msg='';if(s.reaction)msg=`在 ${fmtT(s.t)} °C 先计算反应开始与结束时的相分数。设反应进度为 ξ，当前值为两端分数按 (1 − ξ) 和 ξ 加权之和。此时 ξ = ${s.p.toFixed(3)}。`;
+ else if(s.phases.length===2){const [a,b]=s.phases;msg=`等温线两端为 ${fmtC(a.c)} 与 ${fmtC(b.c)} wt.% C。${namePhase(a.key)}的质量分数 w = (${fmtC(b.c)} − ${fmtC(s.c)}) / (${fmtC(b.c)} − ${fmtC(a.c)}) = ${pct(a.w)}。`;}
+ else msg='在单相区，现有相占 100%，相内含碳量等于合金的总含碳量。';
+ return `<p>${msg}</p><p>碳质量守恒校核 <span class="formula">${carbon} ≈ ${fmtC(s.c)} wt.% C</span>。式中代入显示精度下的数值。</p>`;
+}
+function teacherText(s){
+ if(s.reaction){if(s.reaction==='eut')return ['在 1147 °C 推进反应，变化的是哪些相？新形成的组织叫什么？','剩余液相转变为奥氏体和渗碳体，两相共同构成莱氏体。'];if(s.reaction==='euoid')return ['保持在 727 °C，比较反应开始和结束时的读数。珠光体与铁素体分别属于哪一栏？','珠光体是组织组成物。共析转变生成的铁素体与渗碳体分别计入相组成。'];if(s.reaction==='peri')return ['哪两相参与包晶反应？当前成分下，哪一相会首先耗尽？',s.c<.17?'液相与 δ 生成 γ。对这一成分，液相首先耗尽。':s.c>.17?'液相与 δ 生成 γ。对这一成分，δ 首先耗尽。':'液相与 δ 生成 γ。在包晶成分处，两种反应物同时耗尽。'];}
+ if(s.phases.length===2){const [a,b]=s.phases;return [`从等温线两端读出相成分，估算${namePhase(a.key)}占多少。`,`合金成分为 ${fmtC(s.c)} wt.% C，${namePhase(a.key)}占 ${pct(a.w)}，${namePhase(b.key)}占 ${pct(b.w)}。`];}
+ if(s.phases.length===1)return ['目前处于什么相区？该相的碳含量与合金总含碳量有何关系？',`现有相为${namePhase(s.phases[0].key)}，占 100%，碳含量为 ${fmtC(s.c)} wt.% 。`];
+ return ['读出各相与组织百分比，找出两者的统计口径。','相组成追踪当前的相，组织组成物按冷却过程中的形成来源统计。'];
+}
+function renderTeacher(){const el=$('teacher-strip');el.hidden=!teacher;document.body.classList.toggle('presenting',teacher);document.body.classList.toggle('mask-readings',teacher&&!revealed);$('teacher').setAttribute('aria-pressed',String(teacher));$('teacher').lastElementChild.textContent=teacher?'退出演示':'教师演示';if(!teacher)return;const [q,a]=teacherText(st);el.className='teacher-strip';el.innerHTML=`<span class="small-icon"><i data-i="monitor"></i></span><div><small>课堂提问</small><p>${q}</p>${revealed?`<p class="answer">${a}</p>`:''}</div><button class="plain-button" id="reveal">${revealed?'隐藏答案':'揭示答案与读数'}</button>`;$('reveal').onclick=()=>{revealed=!revealed;renderTeacher();};decorate(el);}
+function refreshEvents(){userEvents=Iron.events(c);$('events').innerHTML=userEvents.map((e,i)=>`<button class="event" data-e="${i}"><span class="et">${fmtT(e.t)} °C${e.hold?'<small>恒温</small>':''}</span><strong>${e.name}</strong><span class="ef">${e.formula}</span></button>`).join('');}
+function setReading(el,v){if(document.activeElement!==el)el.value=v;}
+function drawBoth(){if(page!=='lab'||!st)return;graph=Diagram.draw($('scene'),st,zoom,heldView);drawMicro($('micro-canvas'),st);}
+function refresh(){st=Iron.model(c,t,p);const [title,caption]=hint(st);$('phase-title').textContent=title;$('phase-caption').textContent=caption;
+ const symbol=st.phases.map(v=>phaseSymbol(v.key)).join(' + ');$('micro-symbol').textContent=symbol;$('micro-alt').textContent=st.micro.map(x=>Iron.microMeta[x.key][0]+' '+pct(x.w)).join('，')+'。组织形貌示意。';$('graph-desc').textContent=`${fmtC(c)} wt.% C，${fmtT(t)} °C，当前有 ${symbol}。`;
+ setReading($('carbon-input'),fmtC(c));$('carbon-range').value=c;fillSlider($('carbon-range'),c/Iron.K*100);setReading($('temp-input'),fmtT(t));
+ const progress=Iron.position(c,t,p)/Iron.pathLength(c);$('time-range').value=progress*10000;fillSlider($('time-range'),progress*100);$('time-range').setAttribute('aria-valuetext',`${fmtT(t)} 摄氏度${st.reaction?'，反应完成 '+pct(p):''}`);
+ $('plateau').hidden=!st.reaction;if(st.reaction){$('plateau-name').textContent=`${fmtT(t)} °C · ${Iron.reactionInfo[st.reaction][0]}`;$('reaction-range').value=p*1000;fillSlider($('reaction-range'),p*100);$('reaction-percent').textContent=(p*100).toFixed(1)+'%';}
+ $('phase-readings').innerHTML=tableFor(st.phases,true);$('micro-readings').innerHTML=tableFor(st.micro,false);$('equation').innerHTML=calculation(st);
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',String(Math.abs(c-Number(b.dataset.c))<.000001));for(const b of $('events').children)b.classList.toggle('active',Math.abs(t-userEvents[Number(b.dataset.e)].t)<.08);if(teacher)renderTeacher();drawBoth();
+}
+function newAlloy(n){c=Math.round(clamp(n,0,Iron.K)*1000)/1000;p=0;revealed=false;refreshEvents();}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').innerHTML='<i data-i="play"></i><span>开始冷却</span>';decorate($('play'));}
+function setTemp(v,progress=0){stop();t=clamp(v,20,1600);p=clamp(progress,0,1);revealed=false;refresh();}
+function play(){if(playing){stop();return;}if(t<=20.0001){t=1600;p=0;}playing=true;pathPos=Iron.position(c,t,p);let last=performance.now();lastPaint=-1;const end=Iron.pathLength(c);$('play').innerHTML='<i data-i="pause"></i><span>暂停冷却</span>';decorate($('play'));
+ function tick(ts){if(!playing)return;pathPos+=Math.max(0,Math.min(200,ts-last))*.062*speed;last=ts;if(ts-lastPaint>85||pathPos>=end){const s=Iron.stateAt(c,Math.min(end,pathPos));t=s.t;p=s.p;refresh();lastPaint=ts;}if(pathPos>=end){stop();return;}raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);
+}
+function toast(text){clearTimeout(timer);$('toast').textContent=text;$('toast').classList.add('visible');timer=setTimeout(()=>$('toast').classList.remove('visible'),2400);}
+function storeNotes(){try{localStorage.setItem(storageKey,JSON.stringify(captured));return true;}catch{return false;}}
+function capture(){stop();const duplicate=captured.find(v=>Math.abs(v.c-c)<.000001&&Math.abs(v.t-t)<.01&&Math.abs(v.p-p)<.001);if(duplicate){toast('这项状态已在观察记录中');return;}if(captured.length>=500){toast('记录已达 500 条，请先导出并移除已保存的条目');return;}captured.unshift({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),c,t,p,note:'',stamp:new Date().toISOString()});const durable=storeNotes();toast(durable?'已保存，可在观察记录中添加笔记':'已记入本次观察，请在关闭前导出');}
+function saveBlob(contents,type,file){const url=URL.createObjectURL(new Blob([contents],{type}));const a=document.createElement('a');a.href=url;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+function exportNotes(){if(!captured.length)return;const rows=[['记录时间','合金含碳量(wt.% C)','温度(°C)','恒温反应','反应进度(%)','相及质量分数','各相含碳量(wt.% C)','组织组成物及质量分数','组织平均含碳量(wt.% C)','观察笔记']];for(const v of [...captured].reverse()){const s=Iron.model(v.c,v.t,v.p);rows.push([v.stamp,fmtC(v.c),fmtT(v.t),s.reaction?Iron.reactionInfo[s.reaction][0]:'',s.reaction?(v.p*100).toFixed(2):'',s.phases.map(q=>namePhase(q.key)+' '+pct(q.w)).join(' / '),s.phases.map(q=>phaseSymbol(q.key)+' '+fmtC(q.c)).join(' / '),s.micro.map(q=>Iron.microMeta[q.key][0]+' '+pct(q.w)).join(' / '),s.micro.map(q=>Iron.microMeta[q.key][0]+' '+fmtC(q.c)).join(' / '),v.note||'']);}const quote=x=>'"'+String(x).replace(/^[=+@\-\t\r]/,match=>"'"+match).replace(/"/g,'""')+'"';saveBlob('\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8','铁碳相图观察记录.csv');}
+function renderRecords(){const r=$('record-content');if(!captured.length){r.innerHTML='<div class="sheet empty"><span class="small-icon"><i data-i="notebook"></i></span><h2>记下第一个成分点</h2><p>在实验台点按记录此状态，即可保存当前温度与组织读数。</p><a class="plain-button" href="#lab">返回实验台</a></div>';decorate(r);return;}
+ r.innerHTML=`<div class="record-actions"><span>本机已记录 ${captured.length} 个状态</span><button class="plain-button" id="export-data"><i data-i="download"></i>导出 CSV</button></div>`+captured.map(v=>{const s=Iron.model(v.c,v.t,v.p);return `<article class="sheet record-row" data-id="${esc(v.id)}"><div><strong>${fmtC(v.c)} wt.% C　·　${fmtT(v.t)} °C ${s.reaction?' · '+Iron.reactionInfo[s.reaction][0]+' '+pct(v.p):''}</strong><p>${s.phases.map(q=>namePhase(q.key)+' '+pct(q.w)).join('，')}</p><p>${s.micro.map(q=>Iron.microMeta[q.key][0]+' '+pct(q.w)).join('，')}</p><textarea maxlength="1500" aria-label="这一状态的观察笔记" placeholder="记录你的预测或观察…">${esc(v.note||'')}</textarea></div><div class="buttons"><button class="plain-button" data-action="load">复现</button><button class="plain-button" data-action="remove">移除</button></div></article>`;}).join('');$('export-data').onclick=exportNotes;decorate(r);
+}
+function guide(){
+ $('handbook').innerHTML=`<div class="guide-grid"><article class="sheet"><h2>怎样跟踪一个成分点</h2><p>输入合金的总含碳量，或选择典型成分。按下开始冷却后，金色游标沿等成分线向下移动。冷却进程可往返拖动，也可在显微组织旁直接输入温度。切换成分会保留当前温度，复位键将试样带回 1600 °C。</p><p>到达恒温反应时，温度固定。此时可单独拖动反应进度，比较反应前后各相及组织组成物的比例。反应路径上的节点可以直接定位。</p></article><article class="sheet"><h2>怎样读三个百分数</h2><p><strong>合金含碳量 C₀</strong> 是整个试样中碳的质量百分数。<strong>相内含碳量 Cᵢ</strong> 指碳占该相质量的比例，在两相区从等温线的端点读取。</p><p><strong>相的质量分数 wᵢ</strong> 是该相质量占试样总质量的比例，满足 Σwᵢ = 1 和 ΣwᵢCᵢ = C₀。组织组成物的平均含碳量以整个组织为分母。例如一个莱氏体区域含有两相，其整体平均含碳量为 4.30 wt.% 。</p></article></div>
+ <article class="sheet"><h2>三条恒温反应线</h2><table class="guide-table"><thead><tr><th>温度</th><th>冷却反应</th><th>参与相的碳含量（wt.% C）</th></tr></thead><tbody><tr><td>1493 °C</td><td>包晶　L + δ → γ</td><td>L 0.53，δ 0.09，生成 γ 0.17</td></tr><tr><td>1147 °C</td><td>共晶　L → γ + Fe₃C</td><td>L 4.30，生成 γ ${fmtC(Iron.GE)} 与 Fe₃C ${fmtC(Iron.K)}</td></tr><tr><td>727 °C</td><td>共析　γ → α + Fe₃C</td><td>γ ${fmtC(Iron.GS)}，生成 α ${fmtC(Iron.AS)} 与 Fe₃C ${fmtC(Iron.K)}</td></tr></tbody></table><p>反应进度表示可参与这一恒温反应的母相已完成的转变量。例如，3.00 wt.% C 白口铸铁在 1147 °C 时，反应进度 100% 表示剩余液相已全部转为莱氏体。</p></article>
+ <div class="guide-grid"><article class="sheet"><h2>相与组织为何给出不同的比例</h2><p>共析钢在 727 °C 刚完成共析转变时，珠光体占 100%。在相组成栏，形成珠光体的铁素体和渗碳体分别占 ${pct((Iron.K-Iron.GS)/(Iron.K-Iron.AS))} 和 ${pct((Iron.GS-Iron.AS)/(Iron.K-Iron.AS))}。</p><p>对白口铸铁，莱氏体按共晶时的母液质量追踪。莱氏体内析出的渗碳体计入该组织，来自共晶区外初生奥氏体的二次渗碳体单列。随共析转变完成，莱氏体记为变态莱氏体。</p><p>室温下铁素体的碳溶解度取 0.008 wt.%。先共析铁素体区域单独析出的微量三次渗碳体单列，珠光体内部的析出物保留在珠光体中。</p></article><article class="sheet"><h2>模型与适用范围</h2><p>本实验采用 Fe–Fe₃C 亚稳准平衡冷却模型。铸铁按白口铸铁路径演示，渗碳体端点取 ${fmtC(Iron.K)} wt.% C。图线在参考节点间插值，普通温度下的读数为教学近似。</p><p>显微图用颜色区分形貌，图中面积只作示意。相分数由杠杆定律计算。恒温时用反应进度在反应前后两组平衡分数之间插值，演示时间与真实冷却时间各有尺度。</p><p>富碳端虚线为亚稳液相线外推，端点取约 1252 °C。局部放大可查看富铁角；当温度低于 600 °C 时，主图自动扩展至室温。</p></article></div>
+ <article class="sheet" style="margin-top:15px"><h2>课程参考资料</h2><p><a target="_blank" rel="noopener noreferrer" href="https://mse.hpu.edu.cn/__local/8/2C/7A/FF52347CA07E61EFD4D29BD618E_97C02340_413E06.pdf">河南理工大学材料科学与工程学院 · 铁碳合金平衡组织观察</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://gcclsy.haust.edu.cn/zd/25.pdf">河南科技大学 · 材料科学基础 A 实验指导书</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-II_2.pdf">Sathyabama Institute of Science and Technology · The Iron–Iron Carbide Phase Diagram</a></p><p><a target="_blank" rel="noopener noreferrer" href="https://www.gotrawama.eu/Siderurgia/The%20C-Fe%20%28Carbon-Iron%29%20System.pdf">H. Okamoto · The C–Fe (Carbon–Iron) System</a></p></article>`;
+}
+function expand(on){expanded=on;document.body.classList.toggle('expanded',on);$('expand').setAttribute('aria-label',on?'退出放大视图':'放大实验视图');$('expand').title=on?'退出放大视图':'放大实验视图';$('expand').innerHTML=`<i data-i="${on?'collapse':'expand'}"></i>`;decorate($('expand'));requestAnimationFrame(drawBoth);}
+function navigate(){
+ const [route,structure]=location.hash.slice(1).split('/');
+ const pages=['lab','crystals','dislocations','guide','records'];
+ page=pages.includes(route)?route:route==='main'?page:document.body.dataset.start;
+ if(page!=='lab'){stop();if(expanded)expand(false);}
+ if(page!=='crystals')CrystalApp.leaveExpanded();
+ if(page!=='dislocations')Dislocations.leave();
+ for(const key of pages){
+   $(key+'-page').hidden=key!==page;
+   const nav=document.querySelector('[data-nav="'+key+'"]');
+   if(key===page)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
+ }
+ document.body.classList.toggle('crystal-mode',page==='crystals');
+ document.body.classList.toggle('dislocation-mode',page==='dislocations');
+ if(page==='crystals'){CrystalApp.open(structure);CrystalApp.setTeacher(teacher);}
+ if(page==='dislocations')Dislocations.open(structure,teacher);
+ if(page==='lab'){refresh();renderTeacher();}
+ if(page==='records')renderRecords();
+ const titles={lab:'铁碳相图实验台',crystals:'金属晶体结构实验台',dislocations:'位错运动实验台',guide:'相图读图手册',records:'相图观察记录'};
+ document.title=titles[page]+' · 材科实验室';window.scrollTo(0,0);
+}
+function point(ev,snap){if(!graph)return;const box=$('scene').getBoundingClientRect();const x=ev.clientX-box.left,y=ev.clientY-box.top;const g=graph;
+ if(snap&&(x<g.lp-5||x>g.lp+g.pw+5||y<g.tp-5||y>g.tp+g.ph+5))return false;
+ let cv=g.xmin+clamp((x-g.lp)/g.pw,0,1)*(g.xmax-g.xmin),tv=g.ymax-clamp((y-g.tp)/g.ph,0,1)*(g.ymax-g.ymin);
+ for(const [cc,tt] of [[.17,1493],[Iron.CE,1147],[Iron.GS,727]]){const dx=Math.abs(cv-cc)/(g.xmax-g.xmin)*g.pw,dy=Math.abs(tv-tt)/(g.ymax-g.ymin)*g.ph;if(Math.hypot(dx,dy)<7){cv=cc;tv=tt;break;}}
+ newAlloy(Math.round(cv*1000)/1000);t=Math.round(tv);for(const [tt] of Iron.reactions(c))if(Math.abs(tv-tt)/(g.ymax-g.ymin)*g.ph<3)t=tt;p=0;refresh();return true;}
+function attachNumber(id,apply,fallback){const el=$(id);const commit=()=>{const val=el.value.trim()===''?NaN:Number(el.value);if(Number.isFinite(val))apply(val);el.value=fallback();};el.addEventListener('change',commit);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}});el.addEventListener('focus',()=>{stop();el.select();});}
+document.addEventListener('DOMContentLoaded',()=>{
+ decorate();guide();$('presets').innerHTML=Iron.presets.map(([v,label])=>`<button data-c="${v}" aria-pressed="false" aria-label="${label} ${fmtC(v)} 质量百分比碳">${label}<small>${fmtC(v)}%</small></button>`).join('');
+ $('presets').onclick=e=>{const b=e.target.closest('button[data-c]');if(b){stop();newAlloy(Number(b.dataset.c));refresh();}};
+ attachNumber('carbon-input',v=>{stop();newAlloy(v);refresh();},()=>fmtC(c));attachNumber('temp-input',v=>setTemp(Math.round(v*10)/10),()=>fmtT(t));
+ $('carbon-range').oninput=e=>{stop();newAlloy(Number(e.target.value));refresh();};$('time-range').oninput=e=>{stop();const state=Iron.stateAt(c,Iron.pathLength(c)*Number(e.target.value)/10000);t=state.t;p=state.p;revealed=false;refresh();};
+ $('reaction-range').oninput=e=>{stop();p=Number(e.target.value)/1000;refresh();};$('play').onclick=play;$('restart').onclick=()=>setTemp(1600);$('speed').onclick=()=>{speed=speed===1?2:speed===2?.5:1;$('speed').textContent=speed+'×';$('speed').setAttribute('aria-label','当前 '+speed+' 倍速，点按切换');};
+ $('events').onclick=e=>{const b=e.target.closest('button[data-e]');if(b)setTemp(userEvents[Number(b.dataset.e)].t);};$('zoom').onclick=()=>{zoom=!zoom;$('zoom').setAttribute('aria-pressed',String(zoom));$('zoom').lastElementChild.textContent=zoom?'返回全图':'局部放大';drawBoth();};$('expand').onclick=()=>expand(!expanded);$('teacher').onclick=()=>{teacher=!teacher;revealed=false;stop();if(page==='crystals'){CrystalApp.setTeacher(teacher);return;}if(page==='dislocations'){Dislocations.setTeacher(teacher);return;}if(page!=='lab')location.hash='lab';renderTeacher();};
+ $('capture').onclick=capture;$('scene').addEventListener('pointerdown',e=>{if(e.button!==0)return;stop();heldView=Diagram.windowFor(c,t,zoom);if(point(e,true)){dragging=true;e.currentTarget.setPointerCapture(e.pointerId);}else heldView=null;});$('scene').addEventListener('pointermove',e=>{if(dragging)point(e,false);});const endDrag=()=>{if(!dragging)return;dragging=false;heldView=null;drawBoth();};$('scene').addEventListener('pointerup',endDrag);$('scene').addEventListener('pointercancel',endDrag);
+ $('record-content').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const id=e.target.closest('[data-id]').dataset.id;const rec=captured.find(x=>x.id===id);if(rec){rec.note=e.target.value.slice(0,1500);storeNotes();}});
+ $('record-content').onclick=e=>{const b=e.target.closest('[data-action]');if(!b)return;const id=b.closest('[data-id]').dataset.id,rec=captured.find(x=>x.id===id);if(!rec)return;if(b.dataset.action==='load'){stop();newAlloy(rec.c);t=rec.t;p=rec.p;location.hash='lab';}else if(b.dataset.action==='remove'){if(b.dataset.confirm!=='yes'){b.dataset.confirm='yes';b.textContent='确认移除';return;}captured=captured.filter(x=>x.id!==id);storeNotes();renderRecords();}};
+ if(location.protocol==='file:')for(const a of document.querySelectorAll('[data-download]'))a.href=location.href.split('#')[0];
+ window.addEventListener('hashchange',navigate);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded)expand(false);});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ refreshEvents();navigate();if('ResizeObserver'in window){let pending=0;const resize=new ResizeObserver(()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(drawBoth);});resize.observe($('scene-wrap'));resize.observe($('micro-canvas').parentElement);}else window.addEventListener('resize',drawBoth);
+});
+
+/* Ideal monatomic cells. Cartesian lengths are in units of a. For HCP, fractional
+   coordinates refer to a1=(1,0,0), a2=(-1/2,√3/2,0), a3=(0,0,√(8/3)).
+   The A atom is at the origin and the B atom at (2/3,1/3,1/2). The complete
+   teaching hexagon comprises three primitive cells and is centered on the A axis. */
+const CrystalGeo = (() => {
+  const tol = 1e-8;
+  const ca = Math.sqrt(8 / 3);
+  const sqrt3 = Math.sqrt(3);
+  const cubicBasis = [[1,0,0],[0,1,0],[0,0,1]];
+  const hexBasis = [[1,0,0],[-.5,sqrt3/2,0],[0,0,ca]];
+  const cubicFoot = [[0,0],[1,0],[1,1],[0,1]];
+  const hexFoot = [[1,0],[1,1],[0,1],[-1,0],[-1,-1],[0,-1]];
+  const hcpHost = [[0,0,0],[2/3,1/3,.5]];
+  const faceCenters = [[0,.5,.5],[.5,0,.5],[.5,.5,0]];
+  const edgeCenters = [[.5,0,0],[0,.5,0],[0,0,.5]];
+  const host = {bcc:[[0,0,0],[.5,.5,.5]], fcc:[[0,0,0],...faceCenters], hcp:hcpHost};
+  const allCubicTetra = [];
+  for (const u of [.25,.75]) for (const v of [.25,.75]) for (const w of [.25,.75]) allCubicTetra.push([u,v,w]);
+  const bccTetra = [];
+  for (const q of [.25,.75]) {
+    bccTetra.push([0,q,.5],[0,.5,q],[q,0,.5],[.5,0,q],[q,.5,0],[.5,q,0]);
+  }
+  const holes = {
+    bcc:{oct:[...faceCenters,...edgeCenters],tet:bccTetra},
+    fcc:{oct:[[.5,.5,.5],...edgeCenters],tet:allCubicTetra},
+    hcp:{oct:[[1/3,2/3,.25],[1/3,2/3,.75]],tet:[[2/3,1/3,.125],[0,0,.375],[0,0,.625],[2/3,1/3,.875]]}
+  };
+  const sqDistance = (p,q) => (p[0]-q[0])**2 + (p[1]-q[1])**2 + (p[2]-q[2])**2;
+  const between = (p,q,f) => p.map((val,i)=>val+(q[i]-val)*f);
+  function cart(f, hex) {
+    return hex ? [f[0]-f[1]/2, f[1]*sqrt3/2, f[2]*ca] : f.slice();
+  }
+  function frac(p, hex) {
+    if (!hex) return p.slice();
+    const v=p[1]*2/sqrt3;
+    return [p[0]+v/2,v,p[2]/ca];
+  }
+  // The regular hexagons tile the basal plane three-to-a-vertex. A rhombic
+  // primitive cell instead shares a basal vertex with four translated cells.
+  function ownership(f, bigHex) {
+    const [u,v,w] = f;
+    if (w < -tol || w > 1+tol) return 0;
+    let planar;
+    if (bigHex) {
+      const axes=[Math.abs(u),Math.abs(v),Math.abs(u-v)];
+      if (axes.some(x=>x>1+tol)) return 0;
+      const sides=axes.filter(x=>Math.abs(x-1)<tol).length;
+      planar=sides===2 ? 1/3 : sides===1 ? .5 : 1;
+    } else {
+      if (u < -tol || u > 1+tol || v < -tol || v > 1+tol) return 0;
+      planar=1;
+      for (const x of [u,v]) if (Math.abs(x)<tol || Math.abs(x-1)<tol) planar*=.5;
+    }
+    return (Math.abs(w)<tol || Math.abs(w-1)<tol) ? planar*.5 : planar;
+  }
+  function sitesInCell(motif, hex, bigHex) {
+    const out=[];
+    const lowest=bigHex ? -2 : -1;
+    for (const b of motif) for(let i=lowest;i<=1;i++) for(let j=lowest;j<=1;j++) for(let k=0;k<=1;k++) {
+      const f=[i+b[0],j+b[1],k+b[2]];
+      const share=ownership(f,bigHex);
+      if(share) out.push({frac:f,pos:cart(f,hex),share});
+    }
+    return out;
+  }
+  function shellAt(point,type,hex) {
+    const anchor=frac(point,hex).map(Math.floor), points=[];
+    // A local periodic halo gives the same environment at an interior atom,
+    // a cell corner or any translated image selected in the viewer.
+    for (let i=-2;i<=2;i++) for(let j=-2;j<=2;j++) for(let k=-1;k<=1;k++) for (const b of host[type]) {
+      const p=cart([anchor[0]+i+b[0],anchor[1]+j+b[1],anchor[2]+k+b[2]],hex);
+      points.push({p,d:sqDistance(p,point)});
+    }
+    points.sort((a,b)=>a.d-b.d);
+    return points;
+  }
+  function atomRole(type,bigHex,atom) {
+    if(type==='hcp') {
+      if(bigHex && Math.abs(atom.share-1/6)<tol) return 'corner';
+      if(bigHex && atom.share===.5) return 'base';
+      if(bigHex) return 'middle';
+      return atom.share===1 ? 'inner' : 'corner';
+    }
+    if(atom.share===1) return 'body';
+    return atom.share===.5 ? 'face' : 'corner';
+  }
+  function build(type,form='hex') {
+    if (!(type in holes)) throw new RangeError('晶体结构应为 bcc、fcc 或 hcp');
+    const hex=type==='hcp',bigHex=hex&&form!=='prim';
+    const kind=hex ? (bigHex?'hex':'prim') : 'cube';
+    const R=type==='bcc'?sqrt3/4:type==='fcc'?Math.SQRT2/4:.5;
+    const basis=hex?hexBasis:cubicBasis;
+    const foot=bigHex?hexFoot:cubicFoot;
+    const lower=foot.map(([u,v])=>cart([u,v,0],hex));
+    const upper=foot.map(([u,v])=>cart([u,v,1],hex));
+    const edges=[];
+    for(let i=0;i<foot.length;i++){
+      const next=(i+1)%foot.length;
+      edges.push([lower[i],lower[next]],[upper[i],upper[next]],[lower[i],upper[i]]);
+    }
+    const center=cart(bigHex?[0,0,.5]:[.5,.5,.5],hex);
+    const vertices=[...lower,...upper];
+    const extent=Math.max(...[0,1,2].map(k=>Math.max(...vertices.map(p=>p[k]))-Math.min(...vertices.map(p=>p[k]))));
+    const atoms=sitesInCell(host[type],hex,bigHex);
+    for(const a of atoms)a.role=atomRole(type,bigHex,a);
+    function nearest(pos) {
+      return shellAt(pos,type,hex).filter(v=>Math.abs(v.d-4*R*R)<tol).map(v=>v.p);
+    }
+    const sites={};
+    for(const id of ['oct','tet']) {
+      const list=sitesInCell(holes[type][id],hex,bigHex);
+      for(const entry of list)entry.near=shellAt(entry.pos,type,hex).slice(0,id==='oct'?6:4).map(v=>v.p);
+      list.sort((a,b)=>{
+        if(a.share!==b.share)return b.share-a.share;
+        const da=sqDistance(a.pos,center),db=sqDistance(b.pos,center);
+        if(Math.abs(da-db)>tol)return da-db;
+        // Where motifs are equivalent, start with the standard coordinates in
+        // the primitive cell before showing translational copies in the hexagon.
+        const canonical=f=>f.every(v=>v>=-tol&&v<1-tol);
+        if(canonical(a.frac)!==canonical(b.frac))return canonical(a.frac)?-1:1;
+        for(const k of [2,1,0])if(Math.abs(a.frac[k]-b.frac[k])>tol)return a.frac[k]-b.frac[k];
+        return 0;
+      });
+      sites[id]=list;
+    }
+    let start=[0,0,0], end=type==='bcc'?[1,1,1]:[1,0,1];
+    let side=[start,[1,0,0]],height=null;
+    if(hex){
+      // Pick an actual edge of the basal polygon in both HCP representations.
+      const i=bigHex?4:0; start=lower[i];end=lower[(i+1)%foot.length];
+      side=[start,end];height=[start,upper[i]];
+    }
+    const line=[start,end];
+    const radius=hex?[start,between(start,end,.5)]:[between(start,end,.5),between(start,end,.75)];
+    return {type,form:kind,atoms,sites,edges,center,extent,R,nearest,basis:basis.map(v=>v.slice()),measure:{line,a:side,c:height,radius}};
+  }
+  return {build};
+})();
+
+/* Orthographic crystal viewer. World coordinates and radii are supplied by CrystalGeo. */
+const CrystalCanvas = (() => {
+  const TAU = Math.PI * 2, ISO = [0.61,0.34];
+  const V = {
+    sub:(a,b)=>a.map((n,i)=>n-b[i]), add:(a,b)=>a.map((n,i)=>n+b[i]),
+    mul:(a,f)=>a.map(n=>n*f), dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+    cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+    key:a=>a.map(n=>Math.round(n*1e6)).join('/'), len:a=>Math.hypot(...a),
+    mix:(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t)
+  };
+  const clamp=(n,low,high)=>Math.min(high,Math.max(low,n));
+  const palette={
+    mint:['#effff6','#d3eee0','#a4d9c7','#73a69a','#416e65','#224f47','#143a35'],
+    silver:['#f9fff6','#e1eee3','#b4c9be','#869e94','#506b62','#314b43','#213b34'],
+    outside:['#e8fbf5','#cce9e1','#a4ccc4','#749e97','#52756e','#324e49','#223a36'],
+    gold:['#fff5d9','#ffe4a4','#f0c478','#c28b47','#8d5e2c','#624622','#443519'],
+    amber:['#fff4d8','#ffe8b3','#ffd182','#edaa55','#ac7234','#805325','#5e4121'],
+    violet:['#f9f0ff','#ebd5ff','#d7aff6','#a77dc7','#775196','#543b6a','#392b4b'],
+    ghost:['#c7e3d6','#b0d1c3','#87b3a2','#638d7e','#43695e','#2d5247','#1d3e36']
+  };
+  const faceStyle={oct:{line:'#efb86b',fill:'239,181,99',bead:'amber'},tet:{line:'#d6b4f3',fill:'192,149,231',bead:'violet'}};
+  const getIndex=(n,length)=>clamp(Number.isInteger(n)?n:0,0,Math.max(0,length-1));
+  function camera(yaw,pitch){
+    const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+    return {right:[cy,sy,0],up:[-sy*sp,cy*sp,cp],toward:[sy*cp,-cy*cp,sp]};
+  }
+  function unitNormal(a,b,c){
+    const n=V.cross(V.sub(b,a),V.sub(c,a)),length=V.len(n);
+    return length>1e-8?V.mul(n,1/length):null;
+  }
+  function outwardNormalsOnEdges(edges){
+    const points=[...new Map(edges.flat().map(p=>[V.key(p),p])).values()];
+    return edges.map(([a,b])=>{
+      const normals=[];
+      for(const p of points){
+        let n=unitNormal(a,b,p);if(!n)continue;
+        const distances=points.map(q=>V.dot(n,V.sub(q,a)));
+        if(Math.max(...distances)>1e-7&&Math.min(...distances)<-1e-7)continue;
+        if(Math.max(...distances)>1e-7)n=V.mul(n,-1);
+        if(!normals.some(old=>V.dot(old,n)>.99999))normals.push(n);
+      }
+      return normals;
+    });
+  }
+  function polyhedron(points){
+    const faces=[],uniqueEdges=new Map();
+    for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)for(let k=j+1;k<points.length;k++){
+      let n=unitNormal(points[i],points[j],points[k]);if(!n)continue;
+      const sign=points.map(p=>V.dot(n,V.sub(p,points[i])));
+      if(Math.min(...sign)<-1e-7&&Math.max(...sign)>1e-7)continue;
+      if(Math.max(...sign)>1e-7)n=V.mul(n,-1);
+      faces.push({points:[points[i],points[j],points[k]],n});
+      for(const [u,v] of [[i,j],[i,k],[j,k]])uniqueEdges.set(u+'/'+v,[points[u],points[v]]);
+    }
+    return {faces,edges:[...uniqueEdges.values()]};
+  }
+  function onSegment(p,segment){
+    const [a,b]=segment,d=V.sub(b,a),rel=V.sub(p,a),t=V.dot(rel,d)/V.dot(d,d);
+    return t>=-1e-6&&t<=1+1e-6&&V.len(V.sub(rel,V.mul(d,t)))<1e-6;
+  }
+  function normalizedFit(points,center,basis){
+    const result={x:0,y:0};
+    for(const {p,r} of points){const d=V.sub(p,center);result.x=Math.max(result.x,Math.abs(V.dot(d,basis.right))+r);result.y=Math.max(result.y,Math.abs(V.dot(d,basis.up))+r);}
+    return result;
+  }
+  function strokeLine(ctx,a,b,color,width=1,dash=[],offset=0){
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.lineDashOffset=offset;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;
+  }
+  function bead(ctx,point,r,kind,alpha=1){
+    if(r<.35||alpha<=0)return;
+    const {x,y}=point,col=palette[kind];ctx.save();ctx.globalAlpha=alpha;
+    const gradient=ctx.createRadialGradient(x-r*.40,y-r*.49,.015*r,x-r*.04,y-r*.08,r*1.12);
+    const stops=[0,.17,.35,.55,.76,.91,1];for(let i=0;i<stops.length;i++)gradient.addColorStop(stops[i],col[i]);
+    ctx.fillStyle=gradient;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+    ctx.strokeStyle=kind==='gold'||kind==='amber'?'rgba(255,226,171,.62)':'rgba(179,224,207,.48)';ctx.lineWidth=Math.max(.6,Math.min(1.2,r*.032));ctx.stroke();
+    if(r>6){
+      ctx.strokeStyle='rgba(245,255,248,.43)';ctx.lineWidth=Math.max(.7,r*.035);ctx.beginPath();ctx.arc(x,y,r*.91,3.52,4.95);ctx.stroke();
+      const gleam=ctx.createRadialGradient(x-r*.36,y-r*.47,0,x-r*.36,y-r*.47,r*.22);
+      gleam.addColorStop(0,'rgba(255,255,250,.48)');gleam.addColorStop(.37,'rgba(255,255,250,.26)');gleam.addColorStop(1,'rgba(255,255,250,0)');ctx.fillStyle=gleam;ctx.beginPath();ctx.arc(x-r*.36,y-r*.47,r*.22,0,TAU);ctx.fill();
+    }
+    ctx.restore();
+  }
+  function labelledSpan(ctx,a,b,text,origin,options={}){
+    const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);if(length<10)return;
+    const ux=dx/length,uy=dy/length;let nx=-uy,ny=ux;
+    const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    if((mid.x-origin.x)*nx+(mid.y-origin.y)*ny<0){nx=-nx;ny=-ny;}
+    const off=options.offset??15,col=options.color||'#c5e6d3';
+    const pa={x:a.x+nx*off,y:a.y+ny*off},pb={x:b.x+nx*off,y:b.y+ny*off};
+    ctx.save();ctx.lineCap='round';
+    if(Math.abs(off)>2){strokeLine(ctx,a,{x:pa.x+nx*3,y:pa.y+ny*3},'rgba(176,209,190,.47)',.8);strokeLine(ctx,b,{x:pb.x+nx*3,y:pb.y+ny*3},'rgba(176,209,190,.47)',.8);}
+    strokeLine(ctx,pa,pb,col,1.05);
+    for(const [pt,sgn] of [[pa,1],[pb,-1]]){
+      strokeLine(ctx,pt,{x:pt.x+sgn*ux*4+nx*2.1,y:pt.y+sgn*uy*4+ny*2.1},col,1.1);
+      strokeLine(ctx,pt,{x:pt.x+sgn*ux*4-nx*2.1,y:pt.y+sgn*uy*4-ny*2.1},col,1.1);
+    }
+    const tx=(pa.x+pb.x)/2+nx*(options.gap??9),ty=(pa.y+pb.y)/2+ny*(options.gap??9),font=options.font||12;
+    ctx.font=`600 ${font}px "IBM Plex Mono", Consolas, monospace`;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(text).width;
+    ctx.fillStyle='rgba(12,44,39,.92)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tx-w/2-4,ty-7,w+8,14,3);else ctx.rect(tx-w/2-4,ty-7,w+8,14);ctx.fill();ctx.fillStyle=col;ctx.fillText(text,tx,ty+.3);ctx.restore();
+  }
+  return class CrystalCanvas {
+    constructor(canvas,{onPick,onView}={}){
+      this.canvas=canvas;this.ctx=canvas.getContext('2d');this.onPick=onPick;this.onView=onView;
+      this.yaw=ISO[0];this.pitch=ISO[1];this.zoom=1;this.model=null;this.pointers=new Map();this.hits=[];this.dragged=false;this.request=0;
+      canvas.style.touchAction='none';canvas.style.cursor='grab';if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=0;
+      this.listeners=[];this.bindInput();
+      if(typeof ResizeObserver!=='undefined'){this.resizeObserver=new ResizeObserver(()=>this.schedule());this.resizeObserver.observe(canvas);}
+    }
+    setScene(model,options={}){
+      if(!model)return;
+      if(this.model!==model){this.hullNormals=outwardNormalsOnEdges(model.edges);this.model=model;}
+      const previous=this.options||{};
+      this.options={mode:options.mode||'cell',representation:options.representation||'open',showAll:options.showAll===true,index:options.index??0};
+      const m=model,o=this.options,isHole=o.mode==='oct'||o.mode==='tet';
+      const hostIdx=getIndex(o.index,m.atoms.length),host=m.atoms[hostIdx];
+      const site=isHole?m.sites[o.mode][getIndex(o.index,m.sites[o.mode].length)]:null;
+      const near=site?site.near:o.mode==='coord'&&host?m.nearest(host.pos):[];
+      const nkeys=new Set(near.map(V.key)),hostKeys=new Map(m.atoms.map((a,i)=>[V.key(a.pos),i]));
+      const focus=o.mode!=='cell',packed=o.representation==='packed';
+      const objs=m.atoms.map((atom,index)=>{
+        let color='mint',a=1,r=packed?m.R:m.R*.45;
+        const picked=index===hostIdx&&!isHole;
+        if(o.mode==='cell'){if(picked)color='gold';}
+        if(o.mode==='coord'||isHole){
+          if(picked&&o.mode==='coord'){color='gold';}
+          else if(nkeys.has(V.key(atom.pos))){color='mint';a=packed?.69:1;}
+          else{color='ghost';a=packed?.16:.27;if(!packed)r*=.72;}
+        }
+        if(o.mode==='contact'){
+          if(onSegment(atom.pos,m.measure.line)){color='gold';a=packed?.91:1;}
+          else{color='ghost';a=packed?.23:.50;if(!packed)r*=.85;}
+        }
+        return {p:atom.pos,r,color,alpha:a,index};
+      });
+      for(const pos of near){if(!hostKeys.has(V.key(pos)))objs.push({p:pos,r:packed?m.R:m.R*.45,color:'outside',alpha:packed?.67:1,index:-1});}
+      const used=objs.map(atom=>({p:atom.p,r:atom.r}));const bounds=[0,1,2].map(k=>[Math.min(...used.map(q=>q.p[k])),Math.max(...used.map(q=>q.p[k]))]);
+      this.pivot=focus?bounds.map(([lo,hi])=>(lo+hi)/2):m.center.slice();
+      this.fit=normalizedFit(used,this.pivot,camera(...ISO));
+      this.world={hostIdx,host,site,near,objs,poly:site?polyhedron(near):null,isHole,packed,focus};
+      if(previous.mode!==o.mode)this.hits=[];
+      this.render();
+    }
+    schedule(){if(this.request)return;this.request=requestAnimationFrame(()=>{this.request=0;this.render();});}
+    emit(){
+      if(!this.onView)return;
+      const matches=(y,p)=>Math.abs(this.yaw-y)<1e-6&&Math.abs(this.pitch-p)<1e-6;
+      const view=matches(...ISO)?'iso':matches(0,0)?'front':matches(0,Math.PI/2)?'top':'custom';
+      this.onView({zoom:this.zoom,yaw:this.yaw,pitch:this.pitch,view});
+    }
+    reset(){this.zoom=1;this.yaw=ISO[0];this.pitch=ISO[1];this.render();this.emit();}
+    zoomBy(factor){if(!Number.isFinite(factor)||factor<=0)return;this.zoom=clamp(this.zoom*factor,.48,3.6);this.render();this.emit();}
+    rotateBy(yawRadians,pitchRadians){if(!Number.isFinite(yawRadians)||!Number.isFinite(pitchRadians))return;this.yaw=(this.yaw+yawRadians)%TAU;this.pitch=clamp(this.pitch+pitchRadians,-Math.PI/2,Math.PI/2);this.render();this.emit();}
+    setView(view){const preset={iso:ISO,front:[0,0],top:[0,Math.PI/2]}[view];if(!preset)return;[this.yaw,this.pitch]=preset;this.render();this.emit();}
+    render(){
+      const canvas=this.canvas,ctx=this.ctx,m=this.model,o=this.options,s=this.world;if(!ctx||!m||!s)return;
+      const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(w<2||h<2)return;
+      const dpr=Math.min(2.5,(typeof window!=='undefined'&&window.devicePixelRatio)||1);
+      const width=Math.round(w*dpr),height=Math.round(h*dpr);if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+      ctx.setTransform(width/w,0,0,height/h,0,0);ctx.clearRect(0,0,w,h);ctx.lineCap='round';ctx.lineJoin='round';
+      const narrow=w<420, minPad=narrow?16:22, vp={x:w*.50,y:h*.484},cam=camera(this.yaw,this.pitch);
+      const scale=Math.max(1,Math.min((w/2-minPad)/Math.max(.01,this.fit.x),(h/2-minPad)/Math.max(.01,this.fit.y)))*this.zoom;
+      const project=p=>{const d=V.sub(p,this.pivot);return {x:vp.x+V.dot(d,cam.right)*scale,y:vp.y-V.dot(d,cam.up)*scale,z:V.dot(d,cam.toward)};};
+      this.drawGround(ctx,w,h,project,m,cam,scale);
+      const paints=[],hits=[];let sequence=0;
+      const add=(z,draw)=>paints.push({z,draw,seq:sequence++});
+      // Short segments interleave the cage and coordinating links correctly at different depths.
+      const depthLine=(p,q,color,thickness,n=9,dash=[])=>{
+        const a=project(p),b=project(q),l=Math.hypot(a.x-b.x,a.y-b.y);
+        for(let j=0;j<n;j++){
+          const left=j/n,right=(j+1)/n;
+          const x={x:a.x+(b.x-a.x)*left,y:a.y+(b.y-a.y)*left},y={x:a.x+(b.x-a.x)*right,y:a.y+(b.y-a.y)*right};
+          add(a.z+(b.z-a.z)*(left+right)/2,()=>strokeLine(ctx,x,y,color,thickness,dash,-l*left));
+        }
+      };
+      for(let i=0;i<m.edges.length;i++){
+        const [a,b]=m.edges[i],front=this.hullNormals[i].some(n=>V.dot(n,cam.toward)>.0001);
+        if(front)depthLine(a,b,s.focus?'rgba(138,192,174,.51)':'rgba(165,219,194,.86)',s.focus?1.07:1.55);
+        else strokeLine(ctx,project(a),project(b),'rgba(143,192,172,.44)',1,[4,4]);
+      }
+      if(o.mode==='coord')for(const n of s.near)depthLine(s.host.pos,n,'rgba(170,225,197,.80)',1.45,9);
+      if(s.isHole&&s.poly){
+        const tint=faceStyle[o.mode];
+        for(const face of s.poly.faces){const ps=face.points.map(project),dot=V.dot(face.n,cam.toward);
+          add(ps.reduce((sum,q)=>sum+q.z,0)/3-.00008,()=>{ctx.fillStyle=`rgba(${tint.fill},${dot>0?.16+.11*dot:.075})`;ctx.beginPath();ctx.moveTo(ps[0].x,ps[0].y);ctx.lineTo(ps[1].x,ps[1].y);ctx.lineTo(ps[2].x,ps[2].y);ctx.closePath();ctx.fill();});}
+        for(const [a,b] of s.poly.edges)depthLine(a,b,tint.line,1.55,7);
+      }
+      const atomHit=(obj,screen,r)=>{if(obj.index>=0&&!s.isHole)hits.push({kind:'atom',index:obj.index,x:screen.x,y:screen.y,r:Math.max(9,r),z:screen.z});};
+      for(const obj of s.objs){const pp=project(obj.p),r=obj.r*scale;add(pp.z,()=>bead(ctx,pp,r,obj.color,obj.alpha));atomHit(obj,pp,r);}
+      if(s.isHole){
+        const arr=m.sites[o.mode],i0=getIndex(o.index,arr.length),tint=faceStyle[o.mode];
+        const minDistance=Math.min(...s.near.map(n=>V.len(V.sub(n,s.site.pos))));
+        // Markers in the open view are schematic. The packing view uses the true limiting void sphere.
+        const markerRadius=Math.max(0,minDistance-m.R)*scale;
+        if(o.showAll)for(let i=0;i<arr.length;i++)if(i!==i0){
+          const pp=project(arr[i].pos),rr=s.packed?markerRadius:clamp(m.R*scale*.15,3,7);
+          add(pp.z+.00005,()=>bead(ctx,pp,rr,tint.bead,.82));hits.push({kind:'site',index:i,x:pp.x,y:pp.y,r:Math.max(11,rr),z:pp.z});
+        }
+        const pp=project(s.site.pos),rr=s.packed?markerRadius:clamp(m.R*scale*.21,4.2,10);
+        add(pp.z+.0001,()=>bead(ctx,pp,rr,tint.bead));hits.push({kind:'site',index:i0,x:pp.x,y:pp.y,r:Math.max(11,rr),z:pp.z});
+      }
+      paints.sort((a,b)=>a.z-b.z||a.seq-b.seq);for(const item of paints)item.draw();
+      if(s.isHole){const ps=project(s.site.pos),tint=faceStyle[o.mode];const rr=clamp(m.R*scale*.27,6.5,13);ctx.save();ctx.strokeStyle=tint.line;ctx.lineWidth=1.15;ctx.setLineDash([2,3.2]);ctx.beginPath();ctx.arc(ps.x,ps.y,rr+2.4,0,TAU);ctx.stroke();ctx.restore();}
+      if(o.mode==='contact')this.drawMeasures(ctx,project,vp,m,narrow);
+      this.triad(ctx,cam,w,h);this.hits=hits.sort((a,b)=>b.z-a.z);
+    }
+    drawGround(ctx,w,h,project,m,cam,scale){
+      // A low contrast, real basal grid acts as an orientation cue throughout rotation.
+      if(cam.toward[2]<-.06)return;
+      const base=Math.min(...m.edges.flat().map(p=>p[2]))-m.R*.42,half=m.extent*1.2,ctr=m.center;
+      ctx.save();
+      const cp=project([ctr[0],ctr[1],base]);const rx=Math.min(w*.37,scale*m.extent*.98),ry=Math.max(5,rx*.24);
+      if(rx>0){ctx.save();ctx.translate(cp.x,cp.y+2);ctx.scale(1,ry/rx);const shadow=ctx.createRadialGradient(0,0,rx*.12,0,0,rx);shadow.addColorStop(0,'rgba(2,18,17,.42)');shadow.addColorStop(1,'rgba(2,18,17,0)');ctx.fillStyle=shadow;ctx.fillRect(-rx,-rx,2*rx,2*rx);ctx.restore();}
+      const fade=ctx.createRadialGradient(w*.5,h*.56,1,w*.5,h*.56,Math.max(w*.48,h*.63));fade.addColorStop(0,'rgba(139,196,174,.14)');fade.addColorStop(.65,'rgba(139,196,174,.078)');fade.addColorStop(1,'rgba(139,196,174,0)');
+      for(let i=-5;i<=5;i++){const v=i*half/5;strokeLine(ctx,project([ctr[0]-half,ctr[1]+v,base]),project([ctr[0]+half,ctr[1]+v,base]),fade,.65);strokeLine(ctx,project([ctr[0]+v,ctr[1]-half,base]),project([ctr[0]+v,ctr[1]+half,base]),fade,.65);}
+      ctx.restore();
+    }
+    drawMeasures(ctx,project,origin,m,narrow){
+      const line=m.measure.line.map(project),side=m.measure.a.map(project),rad=m.measure.radius.map(project);
+      const color='#ffce84';
+      ctx.save();ctx.shadowColor='rgba(245,177,75,.4)';ctx.shadowBlur=4;strokeLine(ctx,line[0],line[1],color,2.05,[6,2]);ctx.restore();
+      if(m.type==='hcp')labelledSpan(ctx,side[0],side[1],'a = 2r',origin,{offset:18,color});
+      else{
+        labelledSpan(ctx,line[0],line[1],'4r',origin,{offset:0,color,gap:-13});
+        labelledSpan(ctx,side[0],side[1],'a',origin,{offset:narrow?12:18,color:'#d9ede1'});
+      }
+      if(m.measure.c){const c=m.measure.c.map(project);labelledSpan(ctx,c[0],c[1],'c',origin,{offset:narrow?12:18,color:'#d9ede1'});}
+      labelledSpan(ctx,rad[0],rad[1],'r',origin,{offset:9,gap:8,color:'#fce7c4',font:11});
+    }
+    triad(ctx,cam,w,h){
+      if(w<165||h<155)return;
+      const center={x:w<420?26:33,y:h-(w<420?26:29)},length=w<420?15:19;
+      const axes=[[1,0,0],[0,1,0],[0,0,1]],colors=['#cba58b','#a3c798','#91bbc9'];
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='10px Consolas, monospace';
+      for(let i=0;i<3;i++){const xx=V.dot(axes[i],cam.right),yy=-V.dot(axes[i],cam.up);if(Math.hypot(xx,yy)<.22)continue;
+        const end={x:center.x+xx*length,y:center.y+yy*length};strokeLine(ctx,center,end,colors[i],1.2);ctx.fillStyle=colors[i];ctx.fillText('xyz'[i],center.x+xx*(length+7),center.y+yy*(length+7));}
+      ctx.beginPath();ctx.arc(center.x,center.y,1.7,0,TAU);ctx.fillStyle='#b7cdbe';ctx.fill();ctx.restore();
+    }
+    pick(x,y){
+      const candidates=this.hits.filter(q=>(q.x-x)**2+(q.y-y)**2<=q.r*q.r);if(candidates.length&&this.onPick){
+        // For tiny site markers first take the nearest projected center, using depth to break ties.
+        if(candidates[0].kind==='site')candidates.sort((a,b)=>(Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))||b.z-a.z);
+        this.onPick({kind:candidates[0].kind,index:candidates[0].index});
+      }
+    }
+    bindInput(){
+      const c=this.canvas,listen=(type,fn,opts)=>{c.addEventListener(type,fn,opts);this.listeners.push([type,fn,opts]);};
+      listen('contextmenu',e=>e.preventDefault());
+      listen('pointerdown',e=>{if(e.button!==0&&e.button!==2&&e.button!==1)return;e.preventDefault();
+        try{c.focus({preventScroll:true});c.setPointerCapture(e.pointerId);}catch{}
+        if(!this.pointers.size)this.dragged=false;
+        this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,button:e.button,shift:e.shiftKey});
+        if(this.pointers.size>1)this.dragged=true;c.style.cursor='grabbing';
+      });
+      listen('pointermove',e=>{
+        const old=this.pointers.get(e.pointerId);if(!old)return;
+        const dx=e.clientX-old.x,dy=e.clientY-old.y;
+        if(Math.hypot(e.clientX-old.sx,e.clientY-old.sy)>3)this.dragged=true;
+        if(this.pointers.size===2){
+          const other=[...this.pointers.entries()].find(([id])=>id!==e.pointerId)[1];const was=Math.hypot(old.x-other.x,old.y-other.y),next=Math.hypot(e.clientX-other.x,e.clientY-other.y);
+          if(was>2&&next>2)this.zoomBy(next/was);
+        }else if(this.pointers.size===1&&this.dragged){if(old.button===2||old.button===1||old.shift)this.zoomBy(Math.exp(-dy*.012));else this.rotateBy(-dx*.010,dy*.010);}
+        old.x=e.clientX;old.y=e.clientY;
+      });
+      const end=(e,cancelled)=>{const old=this.pointers.get(e.pointerId);if(!old)return;
+        this.pointers.delete(e.pointerId);
+        if(!this.dragged&&!cancelled&&old.button===0){const box=c.getBoundingClientRect();this.pick(e.clientX-box.left,e.clientY-box.top);}
+        if(!this.pointers.size){c.style.cursor='grab';this.dragged=false;}
+      };
+      listen('pointerup',e=>end(e,false));listen('pointercancel',e=>end(e,true));listen('lostpointercapture',e=>end(e,true));
+      listen('wheel',e=>{e.preventDefault();const units=e.deltaMode===1?16:e.deltaMode===2?180:1;this.zoomBy(Math.exp(-clamp(e.deltaY*units,-250,250)*.0017));},{passive:false});
+      listen('keydown',e=>{const step=e.shiftKey?.22:.095;switch(e.key){
+        case 'ArrowLeft':this.rotateBy(-step,0);break;case 'ArrowRight':this.rotateBy(step,0);break;case 'ArrowUp':this.rotateBy(0,step);break;case 'ArrowDown':this.rotateBy(0,-step);break;
+        case '+':case '=':this.zoomBy(1.13);break;case '-':case '_':this.zoomBy(1/1.13);break;case 'Home':this.reset();break;default:return;
+      }e.preventDefault();});
+    }
+    destroy(){this.resizeObserver?.disconnect();if(this.request)cancelAnimationFrame(this.request);for(const [type,fn,opts] of this.listeners)this.canvas.removeEventListener(type,fn,opts);this.pointers.clear();}
+  };
+})();
+if(typeof window!=='undefined')window.CrystalCanvas=CrystalCanvas;
+
+/* Lengths in the calculator are in pm. The geometry is in units of a. */
+const CrystalApp=(function crystalApp() {
+  const data={
+    bcc:{name:'体心立方', cn:8, equation:'√3 a = 4r', ratio:'a = 4r/√3', along:'体对角线', contact:'一条体对角线依次经过角原子、体心原子及对面的角原子。相邻球心距为 2r，两段合计 4r。', count:'8 个顶点各计 1/8，体心原子完整计入。',coord:'以体心原子为例，立方体的八个顶点构成它的第一近邻壳层。'},
+    fcc:{name:'面心立方', cn:12, equation:'√2 a = 4r', ratio:'a = 2√2 r', along:'面对角线', contact:'相切的三个原子排在同一条面对角线上。连接两个角原子的球心，经过面心原子，全长为 4r。',count:'8 个顶点各计 1/8，6 个面心各计 1/2。',coord:'以一个面心原子为例，同一立方晶面内有四个最近邻，面两侧的相邻平面各有四个。'},
+    hcp:{name:'密排六方', cn:12, equation:'a = 2r', ratio:'a = 2r，c = √(8/3) a', along:'基面棱', contact:'基面内相邻球心相距 2r，即晶胞常数 a。由相邻两层的四个球心构成正四面体，可得层间距为 √(2/3) a。两个层间距合为晶胞高度 c。',coord:'同一密排层内有六个最近邻，相邻的上层和下层各有三个。'}
+  };
+  const modes={cell:'晶胞计数',coord:'原子配位',oct:'八面体间隙',tet:'四面体间隙',contact:'原子相切'};
+  const role={corner:'顶点原子',body:'体心原子',face:'面心原子',base:'底面中心原子',middle:'中层原子',inner:'胞内原子'};
+  const cameraNames={iso:'斜视图',front:'正视图',top:'俯视图',custom:'自由视角'};
+  const countLabels={cell:'有效原子数',coord:'原子配位数',oct:'八面体间隙数',tet:'四面体间隙数'};
+  const models=new Map();
+  const keys=Object.keys(data);
+  const el=id=>document.getElementById('cx-'+id);
+  let type='bcc',form='hex',mode='cell',index=0,r=125,all=false,rep='open',contactRep='packed',camera='iso';
+  let model,viewer,teacher=false,revealed=false,expanded=false;
+  const cellName=()=>type==='hcp'?(form==='hex'?'完整六棱柱':'平行六面体原胞'):'立方晶胞';
+  const siteMode=()=>mode==='tet'||mode==='oct';
+  const list=()=>siteMode()?model.sites[mode]:model.atoms;
+  const round=v=>v>0&&v<.01?Number(v.toPrecision(3)).toString():Number(v.toFixed(2)).toString();
+  const actualRep=()=>mode==='contact'?contactRep:rep;
+  const sum=rows=>Math.round(rows.reduce((total,v)=>total+v.share,0));
+  const share=s=>s===1?'1':'1/'+Math.round(1/s);
+  function frac(n){
+    if(Math.abs(n)<1e-7)return '0';
+    for(const d of [1,2,3,4,6,8,12]){const num=Math.round(Math.abs(n)*d);if(Math.abs(Math.abs(n)-num/d)<1e-7)return (n<0?'−':'')+num+(d===1?'':'/'+d);}
+    return round(n);
+  }
+  const coord=p=>'('+p.map(frac).join(', ')+')';
+  function formula(rows){
+    const hist=new Map();
+    for(const row of rows)hist.set(row.share,1+(hist.get(row.share)||0));
+    return [...hist].sort((x,y)=>x[0]-y[0]).map(([s,n])=>s===1?String(n):`${n} × ${share(s)}`).join(' + ')+' = '+sum(rows);
+  }
+  function geometry(t=type,f=form){
+    const name=t+(t==='hcp'?f:'');
+    if(!models.has(name))models.set(name,CrystalGeo.build(t,f));
+    return models.get(name);
+  }
+  function defaultPoint(){
+    if(siteMode())return 0;
+    const key=type==='bcc'?'body':type==='fcc'?'face':form==='hex'?'middle':'inner';
+    return Math.max(0,model.atoms.findIndex(a=>a.role===key));
+  }
+  function counts(m,t){return {cell:sum(m.atoms),coord:data[t].cn,oct:sum(m.sites.oct),tet:sum(m.sites.tet)};}
+  function pressed(group,attr,active){for(const btn of el(group).querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset[attr]===active));}
+  function thumbnail(canvas,m){
+    canvas.width=112;canvas.height=96;const ctx=canvas.getContext('2d');ctx.scale(2,2);
+    const scale=30/m.extent,yaw=.58,tilt=.40;
+    function project(pos){
+      const [x,y,z]=pos.map((v,i)=>v-m.center[i]), depth=x*Math.sin(yaw)+y*Math.cos(yaw);
+      return [28+(x*Math.cos(yaw)-y*Math.sin(yaw))*scale,24+(depth*Math.sin(tilt)-z*Math.cos(tilt))*scale,depth];
+    }
+    const marks=m.edges.map(([p,q])=>{const a=project(p),b=project(q);return {a,b,z:(a[2]+b[2])/2};});
+    for(const atom of m.atoms){const p=project(atom.pos);marks.push({p,role:atom.role,z:p[2]+.003});}
+    for(const item of marks.sort((a,b)=>b.z-a.z)){
+      ctx.beginPath();
+      if(item.a){ctx.strokeStyle='#4d806b';ctx.lineWidth=.8;ctx.moveTo(...item.a.slice(0,2));ctx.lineTo(...item.b.slice(0,2));ctx.stroke();}
+      else{const corner=item.role==='corner';ctx.fillStyle=corner?'#538371':'#b2884b';ctx.arc(item.p[0],item.p[1],corner?1.6:2.2,0,2*Math.PI);ctx.fill();}
+    }
+  }
+  function parameters(){
+    const lattice=r/model.R;
+    el('eq').textContent=data[type].equation+(type==='hcp'?'　·　c/a = √(8/3)':'');
+    if(document.activeElement!==el('r'))el('r').value=round(r);
+    if(document.activeElement!==el('a'))el('a').value=round(lattice);
+    el('height').hidden=type!=='hcp';
+    if(type==='hcp')el('height').innerHTML=`<span>理想晶胞高度 <em>c</em></span><b>${round(lattice*Math.sqrt(8/3))} pm</b>`;
+    el('calc-note').textContent=type==='hcp'?'输入 r 或 a 可相互换算。高度 c 按理想密排轴比计算。':'输入 r 或 a 可相互换算。数值对应当前等径球模型。';
+  }
+  function observation(){
+    const source=list(),sel=source[index],info=data[type];let title,body,detail,legend;
+    if(mode==='contact'){
+      title=`沿${info.along}建立几何关系`;body=info.contact;
+      detail=`取 r = ${round(r)} pm，得到 a = ${round(r/model.R)} pm`+(type==='hcp'?`，c = ${round(r/model.R*Math.sqrt(8/3))} pm。`:'。');
+      legend=[['#9ac6b7','晶格原子'],['#efb86e','相切路径']];
+    }else if(siteMode()){
+      const oct=mode==='oct';title=`${modes[mode]}由${oct?'六':'四'}个原子围成`;
+      if(type==='bcc')body=oct?'六个原子围成畸变八面体。其中两个距间隙中心 a/2，另外四个距中心 a/√2。较短的距离决定可容纳的最大球半径。':'四个原子围成畸变四面体。四个球心到间隙中心等距，四面体的棱有两种长度。';
+      else body=oct?'六个球心位于正八面体的六个顶点。旋转可观察到两组三角形，上下各由三个原子组成。':'三个原子构成三角形底面，第四个原子在相邻层。四个球心位于正四面体的顶点。';
+      const radiusRatio=Math.min(...sel.near.map(n=>Math.hypot(...n.map((v,i)=>v-sel.pos[i]))))/model.R-1;
+      detail=`所选中心 ${coord(sel.frac)}，本胞占 ${share(sel.share)}。间隙数折算 ${formula(source)}。最大间隙球半径约为 ${radiusRatio.toFixed(3)} r。`;
+      legend=[['#9ac6b7','围成原子'],[oct?'#efb86e':'#c8a4e3','间隙中心']];
+    }else if(mode==='coord'){
+      title=`${role[sel.role]}的 ${model.nearest(sel.pos).length} 个最近邻`;body=info.coord;
+      detail=`所选原子 ${coord(sel.frac)}。最近邻球心距为 2r，当前对应 ${round(2*r)} pm。`;
+      legend=[['#efb86e','中心原子'],['#83c5b1','最近邻原子']];
+    }else{
+      title=cellName()+'中的原子如何计数';
+      body=type!=='hcp'?info.count:form==='hex'?'12 个顶点各计 1/6，上下底面中心各计 1/2，三个中层原子完整计入。':'8 个顶点各计 1/8，胞内还有一个完整原子。';
+      detail=`有效原子数 ${formula(source)}。当前选中${role[sel.role]} ${coord(sel.frac)}，本胞占 ${share(sel.share)}。`;
+      legend=[['#9ac6b7','晶格原子'],['#efb86e','所选原子']];
+    }
+    el('topic').textContent=title;el('explanation').textContent=body;el('detail-line').textContent=detail;
+    el('canvas-desc').textContent=info.name+'。'+title+'。'+body+' '+detail;
+    el('legend').innerHTML=legend.map(([c,n])=>`<span><b style="background:${c}"></b>${n}</span>`).join('');
+    el('pager').hidden=mode==='contact';el('all-wrap').hidden=!siteMode();el('all').checked=all;
+    el('pos-number').textContent=(siteMode()?'位置 ':'原子 ')+(index+1)+' / '+source.length;
+  }
+  function taskPanel(){
+    el('teach').hidden=!teacher;document.getElementById('crystals-page').classList.toggle('cx-masked',teacher&&!revealed);
+    const teacherButton=document.getElementById('teacher');teacherButton.setAttribute('aria-pressed',String(teacher));teacherButton.lastElementChild.textContent=teacher?'退出演示':'教师演示';
+    if(!teacher)return;
+    const info=data[type];let q,a;
+    if(mode==='contact'){q=`若 r = ${round(r)} pm，应沿哪条线推导 a？`;a=`沿${info.along}有 ${info.equation}，得到 a = ${round(r/model.R)} pm。`;}
+    else if(siteMode()){q='先找出间隙中心，再按边界位置的共享比例计数。当前晶胞有几个这样的间隙？';a=`间隙数折算为 ${formula(list())}。`;}
+    else if(mode==='coord'){q='转动模型，找出当前原子的所有最近邻。有几个来自相邻晶胞？';const center=list()[index],inside=new Set(model.atoms.map(atom=>atom.pos.map(v=>v.toFixed(6)).join(',')));const outside=model.nearest(center.pos).filter(p=>!inside.has(p.map(v=>v.toFixed(6)).join(','))).length;a=`该原子共有 ${info.cn} 个最近邻，${outside} 个球心位于所画晶胞边界之外。`;}
+    else{q='边界原子各由几个晶胞共享？请先算出本晶胞的有效原子数。';a=`${cellName()}的计数为 ${formula(model.atoms)}。`;}
+    el('question').textContent=q;el('answer').textContent=a;el('answer').hidden=!revealed;el('reveal').textContent=revealed?'收起答案':'揭示答案';
+  }
+  function scene(){viewer.setScene(model,{mode,representation:actualRep(),index,showAll:all});}
+  function display(){
+    const info=data[type];
+    el('view-title').textContent=info.name+(mode==='cell'?'晶胞':' · '+(mode==='contact'?info.along:modes[mode]));
+    el('view-kind').textContent=type.toUpperCase()+' / '+(type==='hcp'?cellName():'三维晶胞');
+    el('unit-note').textContent=cellName();el('form-wrap').hidden=type!=='hcp';
+    pressed('types','type',type);pressed('form','form',form);pressed('modes','mode',mode);pressed('rep','rep',actualRep());
+    const values=counts(model,type);
+    for(const btn of el('stats').children){const k=btn.dataset.mode;btn.querySelector('strong').textContent=values[k];btn.setAttribute('aria-pressed',String(k===mode));}
+    for(const row of el('comparison').children)row.classList.toggle('cx-current',row.dataset.type===type&&(type!=='hcp'||row.dataset.form===form));
+    parameters();observation();taskPanel();scene();
+  }
+  function setType(t,f=form,link=false){
+    if(!keys.includes(t))return;
+    type=t;form=f==='prim'?'prim':'hex';model=geometry();index=defaultPoint();revealed=false;display();
+    if(link){try{history.replaceState(null,'','#crystals/'+type);}catch{}}
+  }
+  function setMode(next){
+    if(!(next in modes))return;
+    const oldList=list();mode=next;if(oldList!==list())index=defaultPoint();revealed=false;display();
+  }
+  function pick(selected){
+    if(selected.kind==='site'&&siteMode())index=selected.index;
+    else if(selected.kind==='atom'){if(siteMode()||mode==='contact')mode='coord';index=selected.index;}else return;
+    revealed=false;display();
+  }
+  function wire(group,key,fn){el(group).addEventListener('click',event=>{const b=event.target.closest('button');if(b&&b.dataset[key])fn(b.dataset[key]);});}
+  function wireLength(kind){
+    const input=el(kind);
+    function update(){
+      const value=input.valueAsNumber;const next=kind==='r'?value:value*model.R;
+      if(!(next>0)||!Number.isFinite(next/model.R*2))return;
+      r=next;parameters();observation();taskPanel();
+    }
+    input.addEventListener('input',update);input.addEventListener('change',update);
+    input.addEventListener('blur',()=>input.value=round(kind==='r'?r:r/model.R));
+    input.addEventListener('focus',()=>input.select());
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.blur();}});
+  }
+  function expand(on){
+    expanded=on;document.body.classList.toggle('cx-expanded',on);const b=el('expand');
+    b.title=on?'退出晶胞大图':'放大晶胞视图';b.setAttribute('aria-label',b.title);b.innerHTML=`<i data-i="${on?'collapse':'expand'}"></i>`;decorate(b);requestAnimationFrame(()=>viewer.render());
+  }
+  function setup(){
+    model=geometry();index=defaultPoint();
+    el('types').innerHTML=keys.map(k=>`<button class="cx-type" data-type="${k}" aria-label="${k.toUpperCase()} ${data[k].name}"><canvas aria-hidden="true"></canvas><span><strong>${k.toUpperCase()}</strong><small>${data[k].name}</small></span><b class="cx-indicator" aria-hidden="true"></b></button>`).join('');
+    for(const b of el('types').children)thumbnail(b.querySelector('canvas'),geometry(b.dataset.type,'hex'));
+    el('modes').innerHTML=Object.entries(modes).map(([k,n])=>`<button data-mode="${k}">${n}</button>`).join('');
+    el('stats').innerHTML=Object.entries(countLabels).map(([k,n])=>`<button class="cx-stat" data-mode="${k}" title="观察${n}"><span>${n}</span><strong></strong></button>`).join('');
+    el('comparison').innerHTML=[['bcc','hex'],['fcc','hex'],['hcp','hex'],['hcp','prim']].map(([k,f])=>{const c=counts(geometry(k,f),k);return `<tr data-type="${k}" data-form="${f}"><td><strong>${k.toUpperCase()}</strong><small>${k==='hcp'?(f==='hex'?'完整六棱柱':'原胞'):'立方晶胞'}</small></td><td>${c.cell}</td><td>${c.coord}</td><td>${c.oct}</td><td>${c.tet}</td><td>${data[k].ratio}</td></tr>`;}).join('');
+    viewer=new CrystalCanvas(el('canvas'),{onPick:pick,onView:state=>{camera=state.view;el('view-label').textContent=cameraNames[camera];el('zoom-value').textContent=Math.round(state.zoom*100)+'%';}});
+    wire('types','type',t=>setType(t,form,true));wire('form','form',f=>setType('hcp',f));wire('modes','mode',setMode);wire('stats','mode',setMode);
+    wire('rep','rep',s=>{if(mode==='contact')contactRep=s;else rep=s;display();});
+    el('contact').onclick=()=>setMode('contact');wireLength('r');wireLength('a');
+    el('reveal').onclick=()=>{revealed=!revealed;taskPanel();};
+    el('all').onchange=e=>{all=e.target.checked;scene();};
+    for(const [key,dir] of [['prev',-1],['next',1]])el(key).onclick=()=>{index=(index+dir+list().length)%list().length;revealed=false;display();};
+    el('plus').onclick=()=>viewer.zoomBy(1.18);el('minus').onclick=()=>viewer.zoomBy(1/1.18);
+    el('camera').onclick=()=>viewer.setView(camera==='iso'?'front':camera==='front'?'top':'iso');
+    el('reset').onclick=()=>viewer.reset();el('expand').onclick=()=>expand(!expanded);
+    document.addEventListener('keydown',e=>{if(expanded&&e.key==='Escape')expand(false);});
+  }
+  return {open(name){if(!viewer)setup();if(keys.includes(name)&&name!==type)setType(name);else display();requestAnimationFrame(()=>viewer.render());},setTeacher(on){teacher=on;revealed=false;taskPanel();},leaveExpanded(){if(expanded)expand(false);}};
+})();
+
+const DisloModel=(function createMotionModel(){
+  const split=1/3, second=2/3;
+  const shear=[['forward','正向剪切'],['reverse','反向剪切']];
+  const line=['位错线','#b65a38'], burgers=['柏氏矢量 b','#326896'], plane=['滑移面','#649175'];
+  const modes={
+    edge:{name:'刃位错滑移',icon:'M3 7h9m0-3v11m-4 0h8M3 18h18m-5-8h6m-3-3 3 3-3 3',projection:'垂直位错线的截面',variants:shear,legend:[['额外半原子面','#b65a38'],plane,burgers],frames:[[0,'初始位形'],[.4,'逐列换键'],[.72,'位错推进'],[1,'表面台阶']],note:'追踪橙色半原子面的端部。反转剪切方向可以比较同一种位错在相反载荷下的运动。',question:'反转剪切后，半原子面的端部往哪边走？同一条位错的柏氏矢量会随之反转吗？',answer:'位错线向相反方向滑移。取定同一位错线向后，柏氏矢量保持原方向。'},
+    screw:{name:'螺位错滑移',icon:'M3 17l10-5 8 4-10 5zM3 12l10-5 8 4m-9 2V3m-2 2 2-2 2 2',projection:'螺型线段与滑移面',variants:shear,legend:[line,burgers,['已扫过的区域','#d6b99f']],frames:[[0,'初始位形'],[.33,'面内起滑'],[.67,'位错推进'],[1,'终态位形']],note:'沿柏氏矢量观察时，整条直螺位错投影为一个点。切换视图可比较位错线与晶体滑移的方向。',question:'螺位错向侧方扫过晶体，两侧晶体的相对滑移沿哪个方向？',answer:'相对滑移沿柏氏矢量 b。纯螺型线段与 b 平行，线段在滑移面内的运动方向垂直于 b。'},
+    loop:{name:'位错环扩缩',icon:'M12 4a8 7 0 1 1-.01 0m4 10 6 5m-1-5 1 5-5-1',projection:'沿滑移面法向俯视',legend:[line,['初始环轮廓','#899a8f'],['已滑移区','#b8d6be']],frames:[[0,'初始半径'],[.33,'早期变化'],[.67,'中期变化'],[1,'终态对照']],note:'在同一进度切换应力，可直接比较相同初始半径的独立实验。虚线保留初始轮廓。',question:'如果从相同的初始半径出发，把外加切应力设为零，圆环会怎样变化？',answer:'线张力产生指向圆心的单位长度合力 Γ/R，圆环持续收缩。在此模型中，环最终消失。'},
+    climb:{name:'刃位错攀移',icon:'M3 8h10m-5-5v10m-4 0h8m4 1v7m-3-4 3 4 3-4m0-13h3v3h-3z',projection:'垂直位错线的截面',variants:[['absorb','吸收空位'],['emit','发射空位']],legend:[['半原子面端部','#b65a38'],['空位','#ad822c'],plane],frames:[[0,'初始位形'],[.22,'第一次交换'],[.48,'点缺陷迁移'],[1,'攀移终态']],note:'额外半原子面位于滑移面上方。虚线圆圈表示空位，移动的小球表示跳入空位的原子。',question:'额外半原子面位于上方时，吸收一个空位后，端部会上移还是下移？发射空位时呢？',answer:'吸收空位使半原子面端部失去一个原子，端部上移。发射空位时端部得到一个原子，向下延伸。'},
+    cross:{name:'螺位错交滑移',icon:'M2 16l13-3 7 3-13 4zm5-1L13 4l5-1-6 12m-1-1 3-5',projection:'FCC 晶体中的相交滑移面',legend:[line,['原滑移面 P','#4d806f'],['交滑移面 Q','#637a9e']],frames:[[0,'原面起滑'],[split,'第一次换面'],[second,'交滑移面内'],[1,'滑移终态']],note:'示例取两组相交的 {111} 面。沿共同柏氏矢量观察，可看到螺型线段在交线处改变滑移面。',question:'滑移面 P 和 Q 应具有怎样的几何关系，纯螺型线段才能从一个面转入另一个面？',answer:'P 和 Q 都含有同一柏氏矢量。直螺型线段与 b 平行，位于两面的交线上时可转入 Q。'},
+    double:{name:'螺位错双交滑移',icon:'M2 18l13-2 7 2-13 3zm0-9 13-2 7 2-13 3zm6 8 4-7 4-7',projection:'FCC 晶体中的两次换面',legend:[line,['原滑移面 P','#4d806f'],['中间面 Q','#637a9e'],['平行面 P′','#578979']],frames:[[0,'原面起滑'],[split,'第一次换面'],[second,'第二次换面'],[1,'平行面终态']],note:'沿柏氏矢量观察，再依次点选两次换面。P 与 P′ 的截线相互平行，Q 分别与它们相交。',question:'经过两次换面，螺位错最后回到原滑移面 P，还是进入另一层？',answer:'线段先从 P 转入 Q，再转入 P′。P′ 与 P 平行，两者处在不同层位，整个过程中 b 保持不变。'}
+  };
+  function loopRadius(k,p){
+    if(k===1||p<=0)return 1;
+    if(k===0)return Math.sqrt(Math.max(0,1-1.2*p));
+    // Integrate u = (R/R0)^2. This variable has a finite slope at extinction.
+    const dt=.6*p/80;
+    let u=1;
+    const slope=v=>2*(k*Math.sqrt(Math.max(0,v))-1);
+    for(let i=0;i<80&&u>0;i++)u+=dt*slope(u+.5*dt*slope(u));
+    return Math.sqrt(Math.max(0,u));
+  }
+  function frame(s){
+    const {mode,p,variant}=s,forward=variant!=='reverse';
+    if(mode==='edge'){
+      const gone=p>11.08/12.9;
+      return {law:'ξ ⟂ b　·　v ∥ b',readings:[['线型','纯刃型'],['端部位置',gone?'已滑出自由表面':'原滑移面内'],['位错运动趋势',forward?'向右，沿 +b':'向左，沿 −b']],title:gone?'表面留下一个滑移台阶':p===0?'定位额外半原子面':'端部在原面内逐列推进',body:gone?'位错扫过截面并从表面滑出。上、下两部分在出口处形成一个沿滑移方向的台阶，图中用 |b| 标出其大小。':p===0?'橙色原子列在滑移面上方终止。截面中的端点对应一条垂直于画面的位错线。':'端部附近的原子依次改变邻接关系，半原子面的位置随之移动。跟踪一个绿色原子，可以比较单个原子的位移与位错的行程。'};
+    }
+    if(mode==='screw'){
+      const sweep=forward?'位错线向侧方移动，已扫过区域两侧晶体的相对滑移沿 b。':'反向剪切使同一螺型线段沿原路返回，原先着色的滑移区逐步缩小，b 保持原方向。';
+      return {law:'ξ ∥ b　·　v ⟂ b',readings:[['线型','纯螺型'],['当前滑移面','P'],['位错运动趋势',forward?'沿面内正向':'沿面内反向']],title:p===0?'找到螺型位错线':p===1?'比较滑移与位错运动':'观察线段横向扫过滑移面',body:p===0?'图中位错线与蓝色柏氏矢量平行。绕线一周，沿线方向的位移累积一个柏氏矢量。':sweep+'切换为沿 b 观察，可直接看到线的横向位移。'};
+    }
+    if(mode==='climb'){
+      const absorb=variant==='absorb',completed=absorb?p>=.86:p>=.4,started=absorb?p>.6:p>.14;
+      const site=completed?(absorb?'端部缩短一层':'端部伸长一层'):started?'端部原子正在交换':'端部处于初始层位';
+      return {law:'ξ ⟂ b　·　v ⟂ 原滑移面',readings:[['点缺陷交换',absorb?'位错吸收空位':'位错发射空位'],['额外半原子面',site],['攀移方向',absorb?'向上，正攀移':'向下，负攀移']],title:p===0?(absorb?'定位端部与空位':'定位即将获得原子的端部'):p===1?(absorb?'吸收空位后，端部上移':'发射空位后，端部下移'):completed&&!absorb?'新生空位向外迁移':started?'观察端部得失原子':'邻近原子逐步填入空位',body:absorb?'空位通过相邻原子的反向跳迁接近端部。末端原子填入邻近空位后，额外半原子面缩短一个原子，位错向上攀移。':'邻近晶格原子进入半原子面端部，原位置留下空位。端部伸长一个原子，随后空位可通过相邻原子的跳迁远离位错。'};
+    }
+    if(mode==='loop'){
+      const r=s.loopRadius,k=s.ratio,ended=r<=0,equal=k===1,expand=k>1;
+      const tendency=ended?'圆环已消失':equal?'初始半径处力平衡':expand?'合力向外':'合力向内';
+      const driving=ended?'原环已消失':equal?'τb = Γ/R':expand?'τb > Γ/R':'τb < Γ/R';
+      return {law:'fᵣ = τb − Γ/R',readings:[['当前半径 R/R₀',r.toFixed(2)],['力的比较',driving],['径向趋势',tendency]],title:ended?'收缩结束':equal?'恰处临界半径':p===0?'从初始圆环出发':expand?'滑移区随环扩大':'滑移区随环缩小',body:ended?'外加驱动力小于线张力产生的向内合力，圆环收缩至零。虚线保留初始半径，便于比较。':equal?'在 R₀ 处两力恰好相等。该平衡具有不稳定性，半径一旦偏大便倾向扩大，偏小便倾向收缩。':expand?'剪应力的驱动力超过向内的 Γ/R。随着半径增大，单位长度的向内合力减小，已滑移的面积扩大。':'线张力产生的向内合力占优。半径越小，单位长度的向内合力越大。环上各处的柏氏矢量保持相同。'};
+    }
+    const twice=mode==='double',at1=Math.abs(p-split)<1e-7,at2=twice&&Math.abs(p-second)<1e-7;
+    const location=at1?'P ∩ Q':at2?'Q ∩ P′':p<split?'P':twice&&p>second?'P′':'Q';
+    const title=at1?'第一次换面':at2?'第二次换面':p<split?'原面 P 内滑移':twice&&p>second?'平行面 P′ 内滑移':'交滑移面 Q 内滑移';
+    const body=at1?'此刻整条示意螺型线段位于 P 和 Q 的公共交线上。交线平行于 b，下一段滑移沿 Q 展开。':at2?'线段到达 Q 与 P′ 的交线，再次改变滑移面。沿 b 观察，可分辨 P 与 P′ 之间的层间偏移。':p<split?'橙色线段沿原滑移面 P 向交线运动。图中的 b 同时位于 P 和 Q 内，并且始终平行于螺型线段。':twice&&p>second?'线段已离开中间面 Q，在与原面平行的另一滑移面 P′ 内继续运动。两次换面前后，柏氏矢量相同。':'线段沿 Q 移动，运动速度仍垂直于线向。已扫过的区域跨越 P 与 Q，柏氏矢量保持原方向。';
+    return {law:twice?'P → Q → P′　·　P′ ∥ P':'P → Q　·　ξ ∥ b',readings:[['当前所在面或交线',location],['螺型线向 ξ','平行于 b'],['柏氏矢量','a/2 [1 −1 0]']],title,body};
+  }
+  return {modes,frame,loopRadius};
+})();
+
+/* Section normal to the edge line. The sign of b stays fixed when shear reverses. */
+const DisloEdge=(()=>{
+  const ink='#203e36', muted='#60796b',coreColor='#ae5031',blue='#326896',green='#39745d',gold='#976418';
+  const spacing=39,height=35,x0=76,y0=72,columns=13,rows=8,middle=6;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const ease=t=>{t=clamp(t);return t*t*(3-2*t);};
+  const phase=(t,a,b)=>ease((t-a)/(b-a));
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const xy=(x,y)=>({x,y});
+  const between=(a,b,t)=>xy(mix(a.x,b.x,t),mix(a.y,b.y,t));
+  const series=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  const font='"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif';
+  function line(g,pts,color,width=1,dash=[]){
+    if(pts.length<2)return;
+    g.save();g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.beginPath();g.moveTo(pts[0].x,pts[0].y);
+    for(const p of pts.slice(1))g.lineTo(p.x,p.y);g.stroke();g.restore();
+  }
+  function arrow(g,a,b,color,w=2.3,head=7){
+    const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)return;
+    const ux=dx/len,uy=dy/len,x=b.x-ux*head,y=b.y-uy*head;
+    line(g,[a,xy(x,y)],color,w);g.beginPath();g.moveTo(b.x,b.y);g.lineTo(x-uy*head*.48,y+ux*head*.48);g.lineTo(x+uy*head*.48,y-ux*head*.48);g.closePath();g.fillStyle=color;g.fill();
+  }
+  function text(g,str,x,y,color=ink,size=17,align='left',bold=false){
+    g.save();g.font=(bold?'600 ':'450 ')+size+'px '+font;g.textAlign=align;g.textBaseline='middle';g.fillStyle=color;g.fillText(str,x,y);g.restore();
+  }
+  function atom(g,p,accent=0,travelling=false){
+    const k=clamp(accent),v=(a,b)=>Math.round(mix(a,b,k));
+    g.beginPath();g.arc(p.x,p.y,7.8,0,2*Math.PI);
+    g.fillStyle=travelling?'#dbaa57':'rgb('+v(166,214)+','+v(196,133)+','+v(176,94)+')';g.fill();
+    g.lineWidth=1.3;g.strokeStyle=travelling?'#94641d':'rgb('+v(97,142)+','+v(135,66)+','+v(116,42)+')';g.stroke();
+    g.beginPath();g.arc(p.x-2.15,p.y-2.35,2.6,0,2*Math.PI);g.fillStyle='rgba(255,255,249,.43)';g.fill();
+  }
+  function vacancy(g,p,opacity){
+    if(opacity<.025)return;
+    g.save();g.globalAlpha=opacity;g.setLineDash([3,3]);g.strokeStyle=gold;g.lineWidth=2.15;
+    g.beginPath();g.arc(p.x,p.y,9,0,Math.PI*2);g.stroke();g.restore();
+  }
+  function polygon(g,pts,fill,edge){
+    g.beginPath();g.moveTo(pts[0].x,pts[0].y);for(const p of pts.slice(1))g.lineTo(p.x,p.y);g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=edge;g.lineWidth=1.2;g.stroke();
+  }
+  function inset(g,labels,climb,dir){
+    line(g,[xy(618,47),xy(618,356)],'#d5dfd4');
+    const iso=(u,v,z)=>xy(638+104*u+32*v,178-24*v-58*z);
+    polygon(g,[iso(0,0,0),iso(1,0,0),iso(1,1,0),iso(0,1,0)],'#dceae0','#88a794');
+    for(const u of [.25,.5,.75])line(g,[iso(u,0,0),iso(u,1,0)],'#b0c8b6');
+    line(g,[iso(0,.5,0),iso(1,.5,0)],'#b0c8b6');
+    polygon(g,[iso(.48,0,0),iso(.48,1,0),iso(.48,1,1),iso(.48,0,1)],'rgba(199,120,78,.33)','#b67755');
+    line(g,[iso(.48,0,0),iso(.48,1,0)],coreColor,3.1);
+    if(labels){
+      text(g,'空间方位',638,68,ink,19,'left',true);text(g,'ξ',735,145,coreColor,19,'left',true);
+      text(g,'位错线垂直截面',638,203,muted,16);
+      text(g,'柏氏矢量 b',638,244,blue,17);text(g,climb?'攀移方向':'滑移方向',638,302,coreColor,17);
+    }
+    line(g,[xy(638,222),xy(778,222)],'#d5dfd4');
+    arrow(g,xy(646,269),xy(699,269),blue,2.8);
+    if(climb){const y=dir>0?343:318;arrow(g,xy(668,y),xy(668,y+(dir>0?-26:26)),coreColor,2.8);}
+    else arrow(g,xy(dir>0?646:700,329),xy(dir>0?700:646,329),coreColor,2.8);
+  }
+  function plane(g,y,initial=false){
+    g.fillStyle=initial?'rgba(109,135,120,.035)':'rgba(103,174,138,.07)';g.fillRect(44,y-4.5,546,9);
+    line(g,[xy(44,y),xy(590,y)],initial?'#91a898':'#60977b',initial?1.35:1.65,initial?[3,5]:[7,5]);
+  }
+  function core(g,x,y){
+    g.beginPath();g.arc(x,y,10,0,2*Math.PI);g.fillStyle='rgba(214,139,91,.16)';g.fill();
+    line(g,[xy(x,y-10),xy(x,y)],coreColor,2.8);line(g,[xy(x-8,y),xy(x+8,y)],coreColor,2.8);
+  }
+  function topX(k,front,offset,row,end){
+    const spread=.51+.17*Math.max(end-row,0);
+    return x0+spacing*(k+offset+.5*(1-Math.tanh((k-front)/spread)));
+  }
+  function lowX(k,cx,row,end){
+    const x=x0+k*spacing,z=(x-cx)/spacing;
+    return x+5.3*Math.tanh(z*2.1)*Math.exp(-z*z/4.5-.65*Math.max(0,row-end-1));
+  }
+  function sag(x,cx,r,end){const q=(x-cx)/52;return 3.8*Math.exp(-q*q-.62*Math.abs(r-end));}
+  function halfLabel(g,cx){
+    const x=Math.max(110,Math.min(525,cx));text(g,'额外半原子面',x,35,coreColor,18,'center');
+    line(g,[xy(x,49),xy(x,53),xy(cx,y0-10)],'#bc866e',1.2);
+  }
+  function glide(g,s){
+    const t=clamp(s.p),dir=s.variant==='reverse'?-1:1,offset=dir>0?0:-1;
+    const front=dir>0?mix(1,13.9,t):mix(11,-1.9,t);
+    const cx=x0+(front+.5+offset)*spacing,end=3,py=y0+(end+.5)*height;
+    const pos=(k,row)=>{
+      const x=row<=end?topX(k,front,offset,row,end):lowX(k,cx,row,end);
+      return xy(x,y0+height*row+sag(x,cx,row,end));
+    };
+    plane(g,py);
+    for(let row=0;row<rows;row++){
+      line(g,series(columns,i=>pos(i,row)),'#bacbc0',1.25);
+      if(row===rows-1)continue;
+      for(let k=0;k<columns;k++){
+        if(row!==end){line(g,[pos(k,row),pos(k,row+1)],'#bacbc0',1.2);continue;}
+        for(const [target,w] of [[k+1+offset,clamp(front-k)],[k+offset,clamp(k-front)]])
+          if(target>=0&&target<columns&&w>.02)line(g,[pos(k,row),pos(target,row+1)],'rgba(139,162,147,'+(.65*w)+')',1.2);
+      }
+    }
+    for(let k=0;k<columns;k++){
+      const intensity=1-ease(Math.abs(k-front));
+      if(intensity>.01)line(g,series(end+1,i=>pos(k,i)),'rgba(174,80,49,'+(intensity*.93)+')',2.7);
+      for(let row=0;row<rows;row++)atom(g,pos(k,row),row<=end?intensity:0);
+    }
+    const inside=front>=-.08&&front<=columns-1+.08;
+    if(inside){
+      core(g,cx,py);arrow(g,xy(cx+dir*13,py),xy(cx+dir*43,py),coreColor,2.6,8);if(s.labels)halfLabel(g,cx);
+    }else if(s.labels){
+      const k=dir>0?columns-1:0,anchor=pos(k,3),tx=dir>0?535:125;
+      text(g,'位错已滑出截面',tx,36,coreColor,17,'center');
+      line(g,[xy(tx,51),xy(anchor.x,61),xy(anchor.x,anchor.y-10)],'#bc866e',1.1,[3,4]);
+      const upper=pos(k,2),lower=pos(k,5),y=348;
+      line(g,[xy(upper.x,upper.y+9),xy(upper.x,y+6)],'#8ca69b',1,[3,5]);line(g,[xy(lower.x,lower.y+9),xy(lower.x,y+6)],'#8ca69b',1,[3,5]);
+      arrow(g,xy(lower.x,y),xy(upper.x,y),blue,2,6);text(g,'|b|',(upper.x+lower.x)/2,y+19,blue,16,'center',true);
+    }
+    if(s.labels)text(g,'滑移面',9,py-8,green,15);
+    inset(g,!!s.labels,false,dir);
+  }
+  function climb(g,s){
+    const absorb=s.variant!=='emit',p=clamp(s.p),f=absorb?p:1-p,terminal=absorb?3:4;
+    const hops=[phase(f,.10,.31),phase(f,.35,.55),phase(f,.60,.86)],shrink=hops[2];
+    const end=terminal-shrink,cx=x0+spacing*(middle+.5),py=y0+(end+.5)*height,initial=y0+3.5*height;
+    const host=(k,row)=>{
+      const u=clamp(end-row+1),logical=k<=middle?k-1:k;
+      const x=mix(lowX(k,cx,row,end),topX(logical,middle,0,row,end),u);
+      return xy(x,y0+height*row+sag(x,cx,row,end));
+    };
+    const extra=row=>xy(cx,y0+height*row+sag(cx,cx,row,end));
+    if(Math.abs(py-initial)>4)plane(g,initial,true);plane(g,py);
+    for(let row=0;row<rows;row++){
+      const strip=series(columns,k=>host(k,row));
+      if(row<=terminal)strip.splice(middle+1,0,extra(row));
+      line(g,strip,'#bacbc0',1.2);
+      if(row<rows-1)for(let k=0;k<columns;k++)line(g,[host(k,row),host(k,row+1)],'#b6c9bd',1.2);
+    }
+    for(let k=0;k<columns;k++)for(let row=0;row<rows;row++){
+      if(row===terminal&&k>=middle+1&&k<=middle+3)continue;atom(g,host(k,row));
+    }
+    const stable=series(terminal,extra);
+    line(g,stable,coreColor,2.7);
+    if(shrink<1)line(g,[extra(terminal-1),extra(terminal)],'rgba(174,80,49,'+(1-shrink)+')',2.7);
+    for(const p of stable)atom(g,p,1);
+    /* Three occupied sites exchange with a single vacancy. In reverse the terminal site is
+       created at the same time as its nearest occupied lattice site releases an atom. */
+    const sites=[host(middle+3,terminal),host(middle+2,terminal),host(middle+1,terminal),extra(terminal)];
+    for(let k=0;k<3;k++){
+      const u=hops[k],at=between(sites[k+1],sites[k],u);at.y-=Math.sin(Math.PI*u)*4.1;
+      atom(g,at,k===2?1-u:0,u>.015&&u<.985);
+      vacancy(g,sites[k],(k===0?1:hops[k-1])*(1-u));
+    }
+    core(g,cx,py);
+    const sign=absorb?-1:1;
+    arrow(g,xy(cx-26,initial-sign*3),xy(cx-26,initial+sign*height),coreColor,2.5,7);
+    if(s.labels){
+      halfLabel(g,cx);
+      const weights=[1-hops[0],hops[0]*(1-hops[1]),hops[1]*(1-shrink)];
+      const i=weights.indexOf(Math.max(...weights));
+      if(weights[i]>.18){
+        const v=sites[i],y=y0+(terminal+.5)*height+8;
+        line(g,[xy(v.x+6,v.y+7),xy(v.x+15,y),xy(v.x+32,y)],'#9a792e',1.1);text(g,'空位',v.x+35,y,gold,16);
+      }
+      if(Math.abs(py-initial)>12){text(g,'原滑移面',4,initial-7,muted,14);text(g,'现滑移面',4,py-7,green,14);}
+      else text(g,'滑移面',12,py-8,green,15);
+    }
+    inset(g,!!s.labels,true,absorb?1:-1);
+  }
+  return {draw(ctx,s){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';if(s.mode==='climb')climb(ctx,s);else glide(ctx,s);ctx.restore();}};
+})();
+
+/* Screws and cross slip. World y is the common slip direction. */
+const DisloScrew=(function illustration(){
+  const col={paper:'#fafbf6',ink:'#203e36',muted:'#62786a',line:'#b75734',b:'#326896',motion:'#9c731d',P:'#407c65',Q:'#637a9e',prime:'#578979'};
+  const cPhi=Math.cos(.59),sPhi=Math.sin(.59),cBeta=Math.cos(.41),sBeta=Math.sin(.41);
+  const yEdge=2.24,root8=Math.sqrt(8),height=1.56;
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const lerp=(a,b,p)=>a+(b-a)*p;
+  const plus=(p,dx,dy)=>[p[0]+dx,p[1]+dy];
+  const font='"Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  // y || xi || b, x lies in (111), z is its outward normal. For Q=(1 1 -1),
+  // its trace in the xz section has z = sqrt(8) x (acute angle 70.53 degrees).
+  function project(mode,end){
+    if(end){
+      const cx=mode==='screw'?300:388,cy=mode==='screw'?198:264,scale=mode==='screw'?69:77;
+      return (x,y,z)=>[cx+scale*x,cy-scale*z];
+    }
+    const cx=mode==='screw'?306:385,cy=mode==='screw'?204:237,scale=mode==='screw'?70:67;
+    return (x,y,z)=>[cx+scale*(cPhi*x+sPhi*y),cy+scale*(sPhi*sBeta*x-cPhi*sBeta*y-cBeta*z)];
+  }
+  function path(c,pts,closed=false){
+    c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))c.lineTo(p[0],p[1]);if(closed)c.closePath();
+  }
+  function stroke(c,pts,color,width=1,dash=[]){
+    c.save();path(c,pts);c.lineCap='round';c.lineJoin='round';c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.restore();
+  }
+  function polygon(c,pts,fill,border,width=1,dash=[]){
+    c.save();path(c,pts,true);
+    if(fill){c.fillStyle=fill;c.fill();}
+    if(border){c.strokeStyle=border;c.lineJoin='round';c.lineWidth=width;c.setLineDash(dash);c.stroke();}c.restore();
+  }
+  function dot(c,p,r,fill,border=null,lw=1.2){
+    c.save();c.beginPath();c.arc(p[0],p[1],r,0,2*Math.PI);
+    if(fill){c.fillStyle=fill;c.fill();}
+    if(border){c.strokeStyle=border;c.lineWidth=lw;c.stroke();}c.restore();
+  }
+  function arrow(c,a,b,color,size=8,width=2.2){
+    const len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<1)return;
+    const ux=(b[0]-a[0])/len,uy=(b[1]-a[1])/len,head=Math.min(size,len*.5);
+    const neck=plus(b,-head*ux,-head*uy);
+    stroke(c,[a,plus(neck,ux,uy)],color,width);
+    polygon(c,[b,plus(neck,-uy*head*.52,ux*head*.52),plus(neck,uy*head*.52,-ux*head*.52)],color,null);
+  }
+  function text(c,str,p,{size=16,color=col.ink,align='left',strong=false,back=false}={}){
+    c.save();c.font=`${strong?'600':'500'} ${size}px ${font}`;c.textAlign=align;c.textBaseline='middle';
+    if(back){c.lineWidth=4.2;c.lineJoin='round';c.strokeStyle='rgba(250,251,246,.95)';c.strokeText(str,...p);}
+    c.fillStyle=color;c.fillText(str,...p);c.restore();
+  }
+  function dots(c,P,lo,hi,y0,z0,z1){
+    for(let i=Math.ceil(lo*2);i<=Math.floor(hi*2);i++)for(let j=Math.ceil(z0*2);j<=Math.floor(z1*2);j++){
+      const p=P(i*.5,y0,j*.5);dot(c,p,1.85,'#acc2b0');
+    }
+  }
+  function sectionMark(c,p){
+    dot(c,p,9.5,col.paper,col.line,2.5);
+    stroke(c,[plus(p,-4.3,-4.3),plus(p,4.3,4.3)],col.line,1.8);
+    stroke(c,[plus(p,-4.3,4.3),plus(p,4.3,-4.3)],col.line,1.8);
+  }
+  function pointAlong(part,t,y){return [lerp(part[0][0],part[1][0],t),y,lerp(part[0][1],part[1][1],t)];}
+  function plane(c,P,xz1,xz2,kind,active){
+    const a=[xz1,xz2],pt=(t,y)=>P(...pointAlong(a,t,y));
+    const tint={P:[75,135,108],Q:[104,128,173],prime:[88,151,122]}[kind];
+    const rgb=tint.join(','),edge=col[kind];
+    polygon(c,[pt(0,-yEdge),pt(1,-yEdge),pt(1,yEdge),pt(0,yEdge)],`rgba(${rgb},${active?.13:.055})`);
+    for(const k of [.125,.25,.375,.5,.625,.75,.875])stroke(c,[pt(k,-yEdge),pt(k,yEdge)],`rgba(${rgb},${active?.24:.13})`,.85);
+    for(const y of [-1.12,0,1.12])stroke(c,[pt(0,y),pt(1,y)],`rgba(${rgb},${active?.24:.14})`,.9);
+    polygon(c,[pt(0,-yEdge),pt(1,-yEdge),pt(1,yEdge),pt(0,yEdge)],null,edge,active?1.65:1,kind==='prime'?[7,4]:[]);
+  }
+  // Negative and positive sides of z=0 are drawn separately; the reference
+  // crystal plane y=y0 is displaced by b*atan2(-z,x-X)/(2*pi).
+  function atomSheet(c,P,X,y0,featured){
+    const xlo=-3.12,xhi=3.12,b=.76;
+    const xy=(x,z)=>P(x,y0+b*Math.atan2(-z,x-X)/(2*Math.PI),z);
+    const xs=Array.from({length:31},(_,i)=>lerp(xlo,xhi,i/30));
+    for(const side of [-1,1]){
+      const zs=[.015,.25,.50,.75,1,1.29].map(a=>a*side);
+      for(let j=0;j<zs.length-1;j++){
+        const lo=zs[j],hi=zs[j+1];
+        polygon(c,[...xs.map(x=>xy(x,lo)),...xs.slice().reverse().map(x=>xy(x,hi))],featured?'rgba(118,165,141,.14)':'rgba(130,153,139,.045)');
+      }
+      for(let i=0;i<xs.length;i+=2){
+        stroke(c,zs.map(z=>xy(xs[i],z)),featured?'rgba(73,119,99,.37)':'rgba(95,126,115,.17)',featured?.9:.7);
+      }
+      for(const [j,z] of zs.entries()){
+        stroke(c,xs.map(x=>xy(x,z)),featured?(j===0?'#527d69':'rgba(77,117,100,.42)'):'rgba(95,126,115,.20)',featured&&j===0?1.55:.85);
+        for(let i=0;i<xs.length;i+=2){
+          if(Math.hypot(xs[i]-X,z)>.13)dot(c,xy(xs[i],z),featured?2.2:1.45,featured?(j===0?'#739883':'#8eae99'):'#b8c8ba');
+        }
+      }
+    }
+  }
+  // One turn on a constant-radius circuit in the same right-handed screw field.
+  function helixInset(c,labels){
+    const L=604,R=776,top=69,bottom=324,cx=689,mid=200;
+    c.save();c.fillStyle='#f1f5ee';c.beginPath();c.roundRect(L,top,R-L,bottom-top,12);c.fill();c.restore();
+    const rx=41,ry=12,pitch=52;
+    const h=t=>[cx+rx*Math.cos(2*Math.PI*t),mid-ry*Math.sin(2*Math.PI*t)-pitch*(t-.5)];
+    stroke(c,[[cx,mid+66],[cx,mid-66]],'#a1b2a6',1,[4,4]);
+    for(let k=0;k<72;k++){
+      const t=(k+.5)/72,first=h(k/72),last=h((k+1)/72);
+      stroke(c,[first,last],Math.sin(t*2*Math.PI)>0?'#90a99c':col.line,Math.sin(t*2*Math.PI)>0?2.2:3.1);
+    }
+    const start=h(0),finish=h(1),mx=747;
+    dot(c,start,3.6,col.line);dot(c,finish,3.6,col.line);
+    stroke(c,[start,[mx+4,start[1]]],'#849ca4',.9,[3,3]);stroke(c,[finish,[mx+4,finish[1]]],'#849ca4',.9,[3,3]);
+    arrow(c,[mx,start[1]-1],[mx,finish[1]+1],col.b,7,1.8);
+    if(labels){text(c,'螺旋原子面',[cx,top+32],{align:'center',size:17,strong:true});text(c,'b',[mx+8,mid],{size:17,color:col.b,strong:true});text(c,'环绕位错线一周',[cx,bottom-57],{align:'center',size:15,color:col.muted});text(c,'轴向相差一个 b',[cx,bottom-32],{align:'center',size:15,color:col.muted});}
+  }
+  function activeLine(c,P,x,z,labels){
+    const a=P(x,-yEdge,z),b=P(x,yEdge,z),ref1=P(x,.33,z),ref2=P(x,1.48,z);
+    stroke(c,[a,b],'rgba(250,251,246,.90)',6.5);stroke(c,[a,b],col.line,3.3);
+    dot(c,a,3.65,col.line);dot(c,b,3.65,col.line);
+    arrow(c,plus(ref1,0,-10),plus(ref2,0,-10),col.b,8.4,2.25);
+    if(labels){
+      text(c,'b',plus(ref2,6,-17),{size:19,strong:true,color:col.b,back:true});
+      text(c,'ξ',plus(a,-7,13),{size:18,strong:true,color:col.line,align:'right',back:true});
+    }
+  }
+  function motion(c,P,center,direction,labels){
+    const [x,z]=center,[dx,dz]=direction,d=Math.hypot(dx,dz)||1;
+    const start=P(x+dx/d*.09,-.38,z+dz/d*.09),end=P(x+dx/d*.88,-.38,z+dz/d*.88);
+    stroke(c,[start,end],'rgba(250,251,246,.95)',5.4);arrow(c,start,end,col.motion,9,2.8);
+    if(labels)text(c,'v',plus(end,dx<0?-7:5,dz>0?-9:6),{size:17,color:col.motion,strong:true,back:true,align:dx<0?'right':'left'});
+  }
+  function simple(c,s){
+    const end=s.view==='end',P=project('screw',end),reverse=s.variant==='reverse',p=clamp(s.p,0,1);
+    const X=lerp(-2.36,2.36,reverse?1-p:p),xmin=-3.15,xmax=3.15;
+    if(end){
+      dots(c,P,xmin,xmax,0,-1.5,1.5);
+      stroke(c,[P(xmin,0,0),P(xmax,0,0)],col.P,2);
+      stroke(c,[P(xmin,0,0),P(X,0,0)],'rgba(174,111,69,.29)',7.5);
+      const q=P(X,0,0),delta=reverse?-1:1;
+      arrow(c,plus(q,11*delta,-15),plus(q,51*delta,-15),col.motion,8,2.5);
+      sectionMark(c,q);
+      if(s.labels){text(c,'P',plus(P(xmax,0,0),8,1),{color:col.P,strong:true});text(c,'v',plus(q,33*delta,-31),{color:col.motion,align:'center',strong:true});text(c,'沿 +b 观察，位错线指向屏内',[300,339],{size:17,color:col.muted,align:'center'});}
+    }else{
+      atomSheet(c,P,X,1.18,false);
+      plane(c,P,[xmin,0],[xmax,0],'P',true);
+      const sweep=[P(xmin,-yEdge,0),P(X,-yEdge,0),P(X,yEdge,0),P(xmin,yEdge,0)];
+      polygon(c,sweep,'rgba(199,141,82,.16)');
+      atomSheet(c,P,X,-.95,true);
+      // A pair of marks on opposite lips of the same reference atomic plane at
+      // a fixed x behind the core demonstrates the relative translation |b|.
+      const xmark=lerp(xmin,X,.31),a=P(xmark,-.95-.76/2,0),b=P(xmark,-.95+.76/2,0);
+      stroke(c,[a,b],col.b,1.9,[2.5,2.5]);dot(c,a,3.5,col.paper,col.b,1.8);dot(c,b,3.5,col.paper,col.b,1.8);
+      activeLine(c,P,X,0,s.labels);motion(c,P,[X,0],[reverse?-1:1,0],s.labels);
+      if(s.labels){
+        text(c,'P  (111)',plus(P(xmax,-yEdge,0),6,14),{color:col.P,size:16,strong:true,back:true});
+        text(c,'位错线 ξ 与 b 平行',[302,358],{size:17,color:col.muted,align:'center'});
+      }
+    }
+    helixInset(c,s.labels);
+  }
+  function sectionPlanes(c,P,isDouble,active,labels){
+    const planes=[
+      {key:'P',lo:[-3.72,0],hi:[3.65,0],name:'P  (111)'},
+      {key:'Q',lo:[-.64/root8,-.64],hi:[2.45/root8,2.45],name:'Q  (1 1 −1)'}
+    ];
+    if(isDouble)planes.push({key:'prime',lo:[-1.55,height],hi:[3.65,height],name:'P′  ∥  P'});
+    for(const [i,pl] of planes.entries()){
+      const from=P(pl.lo[0],0,pl.lo[1]),to=P(pl.hi[0],0,pl.hi[1]),color=col[pl.key];
+      stroke(c,[from,to],color,active===i?3.5:1.8,pl.key==='prime'?[7,4]:[]);
+      if(labels){const loc=pl.key==='Q'?plus(to,13,-4):plus(to,11,1);text(c,pl.name,loc,{size:16,color,strong:true,back:true});}
+    }
+  }
+  function transport(c,s){
+    const isDouble=s.mode==='double',end=s.view==='end',P=project(s.mode,end),p=clamp(s.p,0,1);
+    const nodes=isDouble?[[-2.89,0],[0,0],[height/root8,height],[2.84,height]]:[[-2.89,0],[0,0],[1.99/root8,1.99]];
+    const times=isDouble?[0,1/3,2/3,1]:[0,1/3,1];
+    const part=p<times[1]?0:isDouble&&p>=times[2]?2:1;
+    const local=clamp((p-times[part])/(times[part+1]-times[part]),0,1);
+    const cur=[lerp(nodes[part][0],nodes[part+1][0],local),lerp(nodes[part][1],nodes[part+1][1],local)];
+    const mainY=-yEdge+.37;
+    if(end)sectionPlanes(c,P,isDouble,part,s.labels);
+    else{
+      plane(c,P,[-3.72,0],[3.65,0],'P',part===0);
+      plane(c,P,[-.64/root8,-.64],[2.45/root8,2.45],'Q',part===1);
+      if(isDouble)plane(c,P,[-1.55,height],[3.65,height],'prime',part===2);
+      const cuts=isDouble?[[0,0],[height/root8,height]]:[[0,0]];
+      for(const [x,z] of cuts)stroke(c,[P(x,-yEdge,z),P(x,yEdge,z)],'#738881',1.65,[5,4]);
+      if(s.labels){
+        text(c,'P  (111)',plus(P(3.65,-yEdge,0),4,15),{size:16,color:col.P,strong:true,back:true});
+        text(c,'Q  (1 1 −1)',plus(P(2.45/root8,1.56,2.45),15,-11),{size:16,color:col.Q,strong:true,back:true});
+        if(isDouble)text(c,'P′  ∥  P',plus(P(3.65,-yEdge,height),4,13),{size:16,color:col.prime,strong:true,back:true});
+      }
+    }
+    // Every traced ribbon lies in a real slip plane. A junction is the same
+    // entire line in both sheets, so the moving segment never jumps planes.
+    for(let j=0;j<nodes.length-1;j++){
+      const u=nodes[j],v=nodes[j+1],f=clamp((p-times[j])/(times[j+1]-times[j]),0,1);
+      const x=lerp(u[0],v[0],f),z=lerp(u[1],v[1],f);
+      if(f>0&&!end)polygon(c,[P(u[0],-yEdge,u[1]),P(x,-yEdge,z),P(x,yEdge,z),P(u[0],yEdge,u[1])],'rgba(190,123,77,.13)');
+      const a=P(u[0],mainY,u[1]),b=P(v[0],mainY,v[1]),reached=P(x,mainY,z);
+      if(f<1)stroke(c,[reached,b],'#87988b',1.6,[4,5]);
+      if(f>0)stroke(c,[a,reached],col.line,2);
+      if(j>0)dot(c,a,3,col.paper,'#72877d',1.1);
+    }
+    const u=nodes[part],v=nodes[part+1],d=[v[0]-u[0],v[1]-u[1]];
+    if(end){
+      const pos=P(cur[0],0,cur[1]),norm=Math.hypot(d[0],d[1]),dx=d[0]/norm,dy=-d[1]/norm;
+      const normal=[dy,-dx];
+      const start=plus(pos,dx*11+normal[0]*13,dy*11+normal[1]*13);
+      const finish=plus(pos,dx*45+normal[0]*13,dy*45+normal[1]*13);
+      arrow(c,start,finish,col.motion,9,2.6);sectionMark(c,pos);
+      if(s.labels){text(c,'v',plus(finish,3,-12),{size:17,color:col.motion,strong:true,back:true});text(c,'沿 +b 观察，⊗ 表示位错线指向屏内',[395,363],{size:17,color:col.muted,align:'center'});}
+    }else{
+      activeLine(c,P,cur[0],cur[1],s.labels);motion(c,P,cur,d,s.labels);
+    }
+  }
+  return {draw(ctx,s){
+    ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+    if(s.mode==='screw')simple(ctx,s);else if(s.mode==='cross'||s.mode==='double')transport(ctx,s);
+    ctx.restore();
+  }};
+})();
+
+/* Plan view of a glissile circular loop, with a uniform in-plane Burgers vector. */
+const DisloLoop = (function loopScene(){
+  const colors={
+    paper:'#fafbf6', plane:'#f3f7ef', outline:'#c2d4c4', guide:'#83958a',
+    ink:'#203e36', muted:'#5a7062', slipped:'#cfe5d5', line:'#b85b37',
+    tangent:'#7d3824', force:'#3c755c', b:'#326896'
+  };
+  const chinese='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  const math='Georgia,"Times New Roman",serif';
+  const tau=2*Math.PI;
+  function segment(ctx,x1,y1,x2,y2,stroke,width=1.5,dash=[]){
+    ctx.save();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+  }
+  function arrow(ctx,x1,y1,x2,y2,color,width=2.6,head=8){
+    const d=Math.hypot(x2-x1,y2-y1);
+    if(d<0.6)return;
+    const ux=(x2-x1)/d,uy=(y2-y1)/d,size=Math.min(head,d*.68);
+    const baseX=x2-size*ux,baseY=y2-size*uy;
+    segment(ctx,x1,y1,baseX+ux,baseY+uy,color,width);
+    ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x2,y2);
+    ctx.lineTo(baseX-.47*size*uy,baseY+.47*size*ux);
+    ctx.lineTo(baseX+.47*size*uy,baseY-.47*size*ux);
+    ctx.closePath();ctx.fill();
+  }
+  function circle(ctx,x,y,r,fill,stroke,width=1,dash=[]){
+    if(r<=0)return;
+    ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,tau);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();}
+    ctx.restore();
+  }
+  function label(ctx,words,x,y,{size=17,color=colors.ink,align='left',bold=false,italic=false,halo=null}={}){
+    ctx.save();ctx.font=(italic?'italic ':'')+(bold?'600 ':'400 ')+size+'px '+(italic?math:chinese);
+    ctx.textAlign=align;ctx.textBaseline='middle';
+    if(halo){ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=halo;ctx.strokeText(words,x,y);}
+    ctx.fillStyle=color;ctx.fillText(words,x,y);ctx.restore();
+  }
+  function field(ctx){
+    const x=24,y=22,w=482,h=359;
+    ctx.fillStyle=colors.plane;ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle=colors.outline;ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+    const marks=[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]];
+    for(const [xx,yy,sx,sy] of marks){
+      segment(ctx,xx,yy,xx+15*sx,yy,'#809d88',1.8);segment(ctx,xx,yy,xx,yy+15*sy,'#809d88',1.8);
+    }
+  }
+  function character(ctx,theta,cx,cy,r,withTangent){
+    const x=cx+r*Math.cos(theta),y=cy+r*Math.sin(theta);
+    if(withTangent){
+      // Clockwise positive line sense in this view. All tangents follow that same choice.
+      const tx=-Math.sin(theta),ty=Math.cos(theta),half=Math.min(13,Math.max(6,.23*r));
+      arrow(ctx,x-half*tx,y-half*ty,x+half*tx,y+half*ty,colors.tangent,2.1,5.4);
+    }
+    circle(ctx,x,y,withTangent?3.4:2.6,colors.paper,colors.tangent,1.6);
+  }
+  function ring(ctx,rho,applied,labels){
+    const x=261,y=199,r0=73,r=rho*r0;
+    field(ctx);
+    if(r>0)circle(ctx,x,y,r,colors.slipped,null);
+    circle(ctx,x,y,r0,null,colors.guide,1.6,[4,5]);
+    if(r>0)circle(ctx,x,y,r,null,colors.line,Math.min(3.5,Math.max(1,r*.85)));
+    if(Math.abs(r-r0)<1.9)circle(ctx,x,y,r0,null,'#fff5de',1,[3,6]);
+    arrow(ctx,46,91,117,91,colors.b,2.8,9);
+    if(labels){
+      label(ctx,'滑移面俯视',44,46,{size:18,bold:true});
+      label(ctx,'b',86,76,{size:20,color:colors.b,align:'center',bold:true,italic:true});
+      if(r>55)label(ctx,'已滑移区',x,y,{align:'center',color:'#376449',size:17});
+    }
+    if(r>=17){
+      [Math.PI/2,0].forEach(t=>character(ctx,t,x,y,r,false));
+      [-Math.PI/2,Math.PI,.73].forEach(t=>character(ctx,t,x,y,r,r>=32));
+      if(labels){
+        const top=y-r,left=x-r, mx=x+r*Math.cos(.73),my=y+r*Math.sin(.73);
+        segment(ctx,x+5,top-3,x+24,top-13,colors.guide,1.2);
+        label(ctx,'螺型',x+29,top-14,{size:16,halo:colors.plane});
+        segment(ctx,left-5,y,left-18,y,colors.guide,1.2);
+        label(ctx,'刃型',left-22,y,{align:'right',size:16,halo:colors.plane});
+        segment(ctx,mx+4,my+4,mx+19,my+19,colors.guide,1.2);
+        label(ctx,'混合型',mx+23,my+19,{size:16,halo:colors.plane});
+      }
+    }
+    if(r>4){
+      const net=applied-1/rho;
+      if(Math.abs(net)>.00005){
+        const size=Math.min(23,Math.max(6,r*.39));
+        for(const theta of [-.67,2.38]){
+          const ux=Math.cos(theta),uy=Math.sin(theta),from=r+(net>0?3:1);
+          const to=net>0?from+size:Math.max(0,from-size);
+          arrow(ctx,x+from*ux,y+from*uy,x+to*ux,y+to*uy,colors.force,2.6,7);
+        }
+      }
+    }
+    if(r<=.02&&labels)label(ctx,'环已收缩至零',x,y,{align:'center',color:colors.muted,size:17});
+    if(labels){
+      segment(ctx,43,361,68,361,colors.guide,1.9,[4,4]);label(ctx,'初始轮廓',76,361,{size:16,color:colors.muted});
+      segment(ctx,178,361,204,361,colors.line,3);label(ctx,'当前环线',212,361,{size:16,color:colors.muted});
+    }
+  }
+  function forces(ctx,rho,applied,labels){
+    const cx=648,cy=173;
+    segment(ctx,523,45,523,353,colors.outline,1);
+    if(labels){
+      label(ctx,'单位长度径向力',548,64,{size:20,bold:true});
+      label(ctx,'取环右端，向外为正',548,92,{size:16,color:colors.muted});
+    }
+    if(rho<=1e-7){
+      if(labels){
+        label(ctx,'位错环已消失',cx,182,{align:'center',size:19,bold:true});
+        label(ctx,'初始轮廓保留作参照',cx,215,{align:'center',size:16,color:colors.muted});
+      }
+      return;
+    }
+    const tension=1/rho,net=applied-tension;
+    // Common scale for both opposing forces at this point. Tension is tangential;
+    // its curvature-induced resultant per unit length Γ/R points towards the centre.
+    const scale=69/Math.max(1,applied,tension);
+    const left=tension*scale,right=applied*scale;
+    ctx.beginPath();ctx.moveTo(cx-15,cy-35);ctx.bezierCurveTo(cx+5,cy-14,cx+5,cy+14,cx-15,cy+35);
+    ctx.strokeStyle=colors.line;ctx.lineWidth=2.4;ctx.stroke();
+    segment(ctx,cx-81,cy,cx+81,cy,'#aab9aa',1,[2,5]);
+    arrow(ctx,cx-3,cy,cx-3-left,cy,colors.line,3.2,9);
+    arrow(ctx,cx+3,cy,cx+3+right,cy,colors.force,3.2,9);
+    circle(ctx,cx,cy,4,colors.paper,colors.tangent,1.6);
+    if(!labels)return;
+    label(ctx,'Γ/R',cx-50,cy-26,{align:'center',size:21,italic:true,color:colors.tangent});
+    label(ctx,applied===0?'τb = 0':'τb',cx+51,cy-26,{align:'center',size:21,italic:true,color:colors.force});
+    label(ctx,'线张力合力',cx-55,cy+34,{align:'center',size:15,color:colors.muted});
+    label(ctx,'剪应力驱动',cx+57,cy+34,{align:'center',size:15,color:colors.muted});
+    segment(ctx,548,242,774,242,colors.outline,1);
+    label(ctx,'径向合力',548,269,{size:17,color:colors.muted});
+    label(ctx,'fᵣ = τb − Γ/R',548,299,{size:23,italic:true,color:colors.ink});
+    const state=Math.abs(net)<.00005?'两力平衡，环半径恒定':net>0?'合力向外，位错环扩大':'合力向内，位错环缩小';
+    label(ctx,state,548,338,{size:17,color:colors.force,bold:true});
+  }
+  return {draw(ctx,s){
+    const radius=Number(s.loopRadius),ratio=Number(s.ratio);
+    const rho=Number.isFinite(radius)?Math.min(1.95,Math.max(0,radius)):1;
+    const applied=Number.isFinite(ratio)?Math.min(2,Math.max(0,ratio)):1;
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    ring(ctx,rho,applied,s.labels!==false);forces(ctx,rho,applied,s.labels!==false);
+    ctx.restore();
+  }};
+})();
+
+const Dislocations=(function dislocationApp(){
+  const $d=id=>document.getElementById('dl-'+id);
+  const modes=DisloModel.modes, length=1200;
+  const root=()=>document.getElementById('dislocations-page');
+  const s={mode:'edge',p:0,variant:'forward',ratio:1.6,loopRadius:1,labels:true,view:'oblique'};
+  let ready=false,active=false,playing=false,teacherMode=false,revealed=false,zoom=1,expanded=false;
+  let raf=0,last=0,rate=1;
+  const rates=[1,.5,2], scales=[1,1.5,2];
+  function label(el,value){if(el.textContent!==value)el.textContent=value;}
+  function pressed(el,values,key,value){for(const b of el.querySelectorAll(values))b.setAttribute('aria-pressed',String(b.dataset[key]===value));}
+  function selector(){
+    const m=modes[s.mode];
+    pressed($d('modes'),'button','mode',s.mode);
+    $d('variant-group').hidden=!m.variants;
+    $d('ratio-group').hidden=s.mode!=='loop';
+    $d('camera-group').hidden=!['screw','cross','double'].includes(s.mode);
+    label($d('variant-title'),s.mode==='climb'?'空位交换':'剪切方向');
+    $d('variants').innerHTML=(m.variants||[]).map(([key,name])=>`<button type="button" data-variant="${key}">${name}</button>`).join('');
+    $d('frames').innerHTML=m.frames.map(([time,name])=>`<button type="button" data-tick="${Math.round(time*length)}">${name}</button>`).join('');
+    $d('legend').innerHTML=m.legend.map(([name,color])=>`<span><i style="background:${color}" aria-hidden="true"></i>${name}</span>`).join('');
+    label($d('title'),m.name);
+    label($d('condition-note'),m.note);
+    label($d('question'),m.question);
+    label($d('answer'),m.answer);
+  }
+  function teacherPanel(){
+    const masked=teacherMode&&!revealed;
+    root().classList.toggle('dl-masked',masked);
+    document.body.classList.toggle('presenting',teacherMode);
+    document.body.classList.remove('mask-readings');
+    const button=document.getElementById('teacher');
+    button.setAttribute('aria-pressed',String(teacherMode));
+    label(button.lastElementChild,teacherMode?'退出演示':'教师演示');
+    $d('teacher').hidden=!teacherMode;
+    $d('answer').hidden=!teacherMode||!revealed;
+    $d('covered').hidden=!masked;
+    label($d('reveal'),revealed?'隐藏答案':'揭示答案');
+    $d('reveal').setAttribute('aria-expanded',String(revealed));
+  }
+  function conditions(){
+    pressed($d('variants'),'button','variant',s.variant);
+    pressed($d('camera'),'button','view',s.view);
+    for(const b of $d('forces').children)b.setAttribute('aria-pressed',String(Math.abs(s.ratio-Number(b.dataset.force))<.00001));
+    $d('ratio').value=s.ratio;
+    label($d('ratio-out'),s.ratio.toFixed(2));
+    fillSlider($d('ratio'),50*s.ratio);
+    const projection=['screw','cross','double'].includes(s.mode)?(s.view==='end'?'沿 +b 观察的截面':'立体投影')+'　/　'+modes[s.mode].projection:modes[s.mode].projection;
+    label($d('projection'),projection);
+  }
+  function draw(){
+    if(!active)return;
+    const canvas=$d('canvas'),box=canvas.getBoundingClientRect();
+    if(box.width<1||box.height<1)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2),width=Math.max(1,Math.round(box.width*dpr)),height=Math.max(1,Math.round(box.height*dpr));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    const ctx=canvas.getContext('2d');
+    ctx.setTransform(width/800,0,0,height/404,0,0);
+    ctx.fillStyle='#fafbf6';ctx.fillRect(0,0,800,404);
+    const scene=s.mode==='loop'?DisloLoop:s.mode==='edge'||s.mode==='climb'?DisloEdge:DisloScrew;
+    scene.draw(ctx,{...s,labels:s.labels&&(!teacherMode||revealed)});
+  }
+  function size(){
+    if(!active)return;
+    const box=$d('window'),fig=$d('figure'),w=box.clientWidth;
+    if(!w)return;
+    const maxHeight=expanded?'none':Math.ceil(w*404/800)+'px';
+    if(box.style.maxHeight!==maxHeight)box.style.maxHeight=maxHeight;
+    const base=expanded?Math.min(w,box.clientHeight*800/404):w;
+    if(base>0){
+      const width=Math.round(base*zoom)+'px';
+      if(fig.style.width!==width)fig.style.width=width;
+    }
+    draw();
+  }
+  function render(){
+    if(!active)return;
+    s.loopRadius=s.mode==='loop'?DisloModel.loopRadius(s.ratio,s.p):1;
+    const f=DisloModel.frame(s),tick=Math.round(s.p*length),value=Math.round(s.p*100)+'%';
+    if(Number($d('time').value)!==tick)$d('time').value=tick;
+    fillSlider($d('time'),100*s.p);
+    label($d('percent'),value);
+    $d('time').setAttribute('aria-valuetext',value);
+    for(const button of $d('frames').children){
+      if(Number(button.dataset.tick)===tick)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+    }
+    label($d('law'),f.law);
+    const data=$d('readings');
+    if(!data.childElementCount){for(const row of f.readings)data.append(document.createElement('dt'),document.createElement('dd'));}
+    f.readings.forEach(([name,reading],i)=>{label(data.children[i*2],name);label(data.children[i*2+1],reading);});
+    label($d('stage-title'),f.title);
+    label($d('stage-body'),f.body);
+    label($d('alt'),teacherMode&&!revealed?modes[s.mode].question:`${modes[s.mode].name}。${f.title}。${f.body}`);
+    draw();
+  }
+  function updatePlayback(){
+    const b=$d('play'),name=playing?'暂停动画':s.p>=1?'重新播放':'播放动画';
+    label(b.querySelector('span'),name);
+    const i=b.querySelector('i');i.dataset.i=playing?'pause':'play';decorate(b);
+  }
+  function stop(){
+    cancelAnimationFrame(raf);playing=false;last=0;
+    if(ready)updatePlayback();
+  }
+  function seek(tick){
+    stop();s.p=Math.max(0,Math.min(length,tick))/length;render();updatePlayback();
+  }
+  function advance(now){
+    if(!playing||!active)return;
+    if(last)s.p=Math.min(1,s.p+Math.min(now-last,120)*rate/9500);
+    last=now;render();
+    if(s.p===1){stop();return;}
+    raf=requestAnimationFrame(advance);
+  }
+  function play(){
+    if(playing){stop();return;}
+    if(s.p>=1)s.p=0;
+    playing=true;last=0;updatePlayback();render();raf=requestAnimationFrame(advance);
+  }
+  function configure(mode,updateUrl){
+    stop();s.mode=mode;s.p=0;s.variant=modes[mode].variants?.[0][0]||'normal';
+    s.view='oblique';revealed=false;zoom=1;$d('scale').textContent='100%';
+    $d('window').scrollTo(0,0);
+    if(updateUrl){
+      const dest='#dislocations/'+mode;
+      try{history.replaceState(null,'',dest);}catch{if(location.hash!==dest)location.hash=dest;}
+    }
+    selector();conditions();teacherPanel();size();render();updatePlayback();
+  }
+  function expand(on){
+    expanded=on;document.body.classList.toggle('dl-expanded',on);
+    const b=$d('max');b.setAttribute('aria-pressed',String(on));
+    b.title=on?'退出放大视图':'放大位错演示';b.setAttribute('aria-label',b.title);
+    b.querySelector('i').dataset.i=on?'collapse':'expand';decorate(b);
+    if(active)requestAnimationFrame(size);
+  }
+  function setup(){
+    $d('modes').innerHTML=Object.entries(modes).map(([key,m])=>`<button type="button" data-mode="${key}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${m.icon}"/></svg><span>${m.name}</span></button>`).join('');
+    $d('modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(b&&b.dataset.mode!==s.mode)configure(b.dataset.mode,true);};
+    $d('variants').onclick=e=>{const b=e.target.closest('[data-variant]');if(b){stop();s.variant=b.dataset.variant;conditions();render();}};
+    $d('camera').onclick=e=>{const b=e.target.closest('[data-view]');if(b){s.view=b.dataset.view;conditions();render();}};
+    $d('ratio').oninput=e=>{stop();s.ratio=Number(e.target.value);conditions();render();};
+    $d('forces').onclick=e=>{const b=e.target.closest('[data-force]');if(b){stop();s.ratio=Number(b.dataset.force);conditions();render();}};
+    $d('frames').onclick=e=>{const b=e.target.closest('[data-tick]');if(b)seek(Number(b.dataset.tick));};
+    $d('time').oninput=e=>seek(Number(e.target.value));
+    $d('reset').onclick=()=>seek(0);
+    $d('play').onclick=play;
+    $d('rate').onclick=()=>{rate=rates[(rates.indexOf(rate)+1)%rates.length];label($d('rate'),rate+'×');};
+    $d('labels').onclick=()=>{s.labels=!s.labels;$d('labels').setAttribute('aria-pressed',String(s.labels));draw();};
+    $d('scale').onclick=()=>{zoom=scales[(scales.indexOf(zoom)+1)%scales.length];label($d('scale'),Math.round(zoom*100)+'%');size();};
+    $d('max').onclick=()=>expand(!expanded);
+    $d('reveal').onclick=()=>{revealed=!revealed;teacherPanel();render();};
+    $d('canvas').onkeydown=e=>{
+      if(e.key===' '){e.preventDefault();play();}
+      else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(Math.round(s.p*length)+(e.key==='ArrowRight'?12:-12));}
+    };
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){expand(false);$d('max').focus();}});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
+    if(typeof ResizeObserver==='function')new ResizeObserver(size).observe($d('window'));
+    window.addEventListener('resize',size);
+    ready=true;
+  }
+  return {
+    open(name,on){
+      const first=!ready;
+      if(first)setup();
+      active=true;teacherMode=!!on;
+      const mode=Object.hasOwn(modes,name)?name:(first?'edge':s.mode);
+      if(first||mode!==s.mode)configure(mode,false);
+      else{teacherPanel();conditions();render();}
+      requestAnimationFrame(size);
+    },
+    leave(){if(!ready||!active)return;stop();if(expanded)expand(false);active=false;},
+    setTeacher(on){teacherMode=!!on;revealed=false;if(active){stop();teacherPanel();render();}}
+  };
+})();
+</script></body></html>
